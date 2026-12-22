@@ -4,6 +4,10 @@
 
 A small, local-first browser audit for AI-generated interfaces. Feed it your trusted local HTML or dev-server URL. Get reproducible screenshots, numbered evidence and an agent-ready repair brief at desktop and mobile widths. No AI API key or telemetry.
 
+![Real 360px viewport evidence: before and after the checked synthetic booking fixture](docs/viewport-receipt-readme-hero.png)
+
+[Watch the 12-second evidence demo](docs/viewport-receipt-demo.mp4) · [Social preview](docs/viewport-receipt-social-preview.png)
+
 ## Real run: broken → repaired
 
 <table><tr><th>Broken — 360px viewport</th><th>Repaired — 360px viewport</th></tr><tr><td><img src="docs/before/before-360-annotated.png" alt="Audit marks on overflowing booking demo" width="460"></td><td><img src="docs/after/after-360.png" alt="Repaired mobile booking demo" width="250"></td></tr></table>
@@ -17,7 +21,7 @@ In the checked demo run, the broken page generated 17 mobile and 16 desktop find
 Requirements: Node.js 20+ and Chromium (Playwright-managed or your compatible installed binary). Clone this repository.
 
 ```sh
-git clone https://github.com/wangwei0000011111-dotcom/viewport-receipt.git viewport-receipt
+git clone https://github.com/averycraftlab/viewport-receipt.git viewport-receipt
 cd viewport-receipt
 npm ci
 npx playwright install chromium
@@ -57,6 +61,16 @@ Use `--allow-remote` only for authorized sites. For an installed browser set `CH
 | Duplicate IDs | DOM ID count | Major |
 
 A clean report is not an accessibility certification or UX approval. It audits one loaded page at two viewport widths. Without an explicit offline action script it does not test dynamic interactions. It does not evaluate closed states, visual hierarchy, all overlap or focus issues, iframes, shadow roots, full WCAG conformance, or semantic correctness. It does not score typography aesthetics. Human review remains necessary.
+
+## Use the review skill in your coding agent
+
+The bundled `viewport-receipt` skill is a focused review playbook. Discover the available skill without installing it:
+
+```sh
+DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx --yes skills add averycraftlab/viewport-receipt --list
+```
+
+Verified discovery: `viewport-receipt`. To add the playbook, follow the Skills CLI installer prompts (e.g. `npx skills add averycraftlab/viewport-receipt --skill viewport-receipt`). The browser auditor works independently; installing the playbook alone does not install the audit CLI. The optional third-party Skills CLI has its own telemetry settings; the Viewport Receipt auditor itself does not upload screenshots or reports.
 
 ## Agent workflow
 
