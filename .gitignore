@@ -1,3 +1,5 @@
-node_modules/
-audit-output/
-*.log
+.browser/
+.chrome-cache/
+.lint-cache/
+__pycache__/
+*.zip

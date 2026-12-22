@@ -1,101 +1,92 @@
-# Viewport Receipt
+# Art Direction Trials
 
-**Your AI built a beautiful screen. Did it survive a 360px viewport?**
+**Before your AI agent writes the UI, audition the design direction on the same real screen.**
 
-A small, local-first browser audit for AI-generated interfaces. Feed it your trusted local HTML or dev-server URL. Get reproducible screenshots, numbered evidence and an agent-ready repair brief at desktop and mobile widths. No AI API key or telemetry.
+A lightweight visual studio for deciding which art direction survives actual content, not just a palette swatch. Compare two directions; stress them with long text, Chinese text, empty results, or your own headline; turn the chosen visual intent into a valid, editable agent design contract.
 
-![Real 360px viewport evidence: before and after the checked synthetic booking fixture](docs/viewport-receipt-readme-hero.png)
+![Art Direction Trials — rendered offline in Chromium](docs/studio.png)
 
-[Watch the 12-second evidence demo](docs/viewport-receipt-demo.mp4) · [Social preview](docs/viewport-receipt-social-preview.png)
+## Why this exists
 
-## Real run: broken → repaired
+Collections of DESIGN.md files are useful, but reviewing unrelated screenshots makes it hard to tell whether a style actually works for your brief. Art Direction Trials uses **the same functioning event fixture in two independent visual directions**. Content and viewport are synchronized; UI behavior stays the same. A visual difference comes from the selected art direction and your edits, not a completely different app.
 
-<table><tr><th>Broken — 360px viewport</th><th>Repaired — 360px viewport</th></tr><tr><td><img src="docs/before/before-360-annotated.png" alt="Audit marks on overflowing booking demo" width="460"></td><td><img src="docs/after/after-360.png" alt="Repaired mobile booking demo" width="250"></td></tr></table>
+This is deliberately narrower than a design generator or coding agent. It doesn't invoke AI, recreate a brand, audit an arbitrary website, or claim to predict the quality of generated UI.
 
-The broken screenshot captures the entire overflowing canvas; its red boundary is the viewport. The repaired page fits the viewport.
+## Try it in 30 seconds
 
-In the checked demo run, the broken page generated 17 mobile and 16 desktop findings; the repaired page returned zero for these checks and passed the four explicit synthetic interaction steps at both sizes. The original evidence is committed: [before report](docs/before/report.json), [after report](docs/after/report.json), [repair brief](docs/before/repair.md). This is one test fixture, not a general quality score.
+1. Download or clone this repository and open `index.html` in a modern browser. No API key, account, installation, or server is needed. The app and fixture work entirely offline.
+2. Choose two of six original directions.
+3. Switch **Content stress** to longer copy, Chinese content, an empty result, or your own headline/description. Switch real preview width to 390, 640 or 1024 CSS pixels. The panes are independent, scrollable browser frames; the scale is disclosed.
+4. Select a lane and edit color, font, title size, weight, body size, corner radius or spacing. The visual controls and editable token JSON are linked. Paste an exported token tree to restore a direction and its values.
+5. Try the actual fixture filters and save buttons. Record what should be preserved, then download **DESIGN.md**, **tokens.json**, or **tokens.css** for the selected direction.
 
-## Try it in two minutes
+The token values in both exported formats are from the same current state. Exported files never claim that the resulting third-party implementation has been tested.
 
-Requirements: Node.js 20+ and Chromium (Playwright-managed or your compatible installed binary). Clone this repository.
+## One brief. Different directions.
 
-```sh
-git clone https://github.com/averycraftlab/viewport-receipt.git viewport-receipt
-cd viewport-receipt
-npm ci
-npx playwright install chromium
-node audit.cjs examples/before.html
-```
-
-Then open the output directory `audit-output/`:
-
-- `report.json` — exact browser version, viewport, findings, evidence, geometry and suggested repair.
-- `repair.md` — readable findings to hand directly to a coding agent.
-- raw and annotated full-page PNGs — pair the numbered marks with the report for the same viewport.
-
-The synthetic booking demo has both a deliberately broken and a repaired version. Compare them with exactly the same checks:
-
-```sh
-node audit.cjs examples/before.html --screens audit-output/before --output audit-output/before/report.json --brief audit-output/before/repair.md
-node audit.cjs examples/after.html --screens audit-output/after --output audit-output/after/report.json --brief audit-output/after/repair.md
-```
-
-## Audit your own project
-
-```sh
-node audit.cjs /path/to/index.html
-node audit.cjs http://localhost:5173 --fail-on-major
-```
-
-Use `--allow-remote` only for authorized sites. For an installed browser set `CHROMIUM_PATH` to its executable. Browser scripts run in a fresh Playwright context. Local HTML audits are offline; URL mode must load the target server. Off-origin HTTP requests and WebSockets are blocked by design, so sites relying on external assets may render differently. Never run untrusted HTML; browser contexts are not a guarantee of isolation. This tool does not upload screenshots or reports. Review them before sharing; they can contain private information.
-
-| Check | Evidence | Interpretation |
+| | Direction | Visual premise |
 |---|---|---|
-| Horizontal overflow | viewport and document widths | Major; confirm intended horizontal scrollers |
-| Clipped leaf text | box vs scroll dimensions | Review; truncation may be intentional |
-| Solid-color contrast | CSS color estimate | Review; gradients, translucency, effects and imagery skipped, not pixel sampled |
-| Small control | CSS rectangle | Review; spacing exceptions not evaluated |
-| Missing name | simple markup heuristic | Review in accessibility tree, not full name computation |
-| Missing alt / document language | DOM attribute | Moderate |
-| Duplicate IDs | DOM ID count | Major |
+| 01 | [Paper Trail](examples/paper-trail/DESIGN.md) | Warm paper, high-contrast editorial titles, ruled surfaces. |
+| 02 | [Grid Current](examples/grid-current/DESIGN.md) | Precise dark interface, compact rhythm, luminous accents. |
+| 03 | [Pebble](examples/pebble/DESIGN.md) | Gentle spacing, quiet shapes, rounded cards. |
+| 04 | [Form Yard](examples/form-yard/DESIGN.md) | Tactile warmth, restrained shapes and serif typography. |
+| 05 | [Field Notes](examples/field-notes/DESIGN.md) | Graphic event-poster energy and sharp forms. |
+| 06 | [Stackline](examples/stackline/DESIGN.md) | Crisp technical structure and software-product clarity. |
 
-A clean report is not an accessibility certification or UX approval. It audits one loaded page at two viewport widths. Without an explicit offline action script it does not test dynamic interactions. It does not evaluate closed states, visual hierarchy, all overlap or focus issues, iframes, shadow roots, full WCAG conformance, or semantic correctness. It does not score typography aesthetics. Human review remains necessary.
+Each downloadable example is a sample from the same production export path. All presets and decorative assets are original fictional studies.
 
-## Use the review skill in your coding agent
+## Stress-test the content, not the screenshot
 
-The bundled `viewport-receipt` skill is a focused review playbook. Discover the available skill without installing it:
+![Both candidates with longer content at real 390px viewport width](docs/stress.png)
 
-```sh
-DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx --yes skills add averycraftlab/viewport-receipt --list
+The fixture can also render [Chinese content](docs/chinese.png); the exact font fallback depends on locally installed fonts. The viewport dimension is measured in CSS pixels even where the displayed frame is reduced to fit the workspace. Scroll each frame to inspect its full content. The app measures horizontal overflow and five explicit foreground/background contrast pairs. These checks are intentionally limited and are **not full accessibility or usability certification**. Look for poor wraps, orphaned characters and competing hierarchy yourself.
+
+## Give the selected direction to your agent
+
+Keep the downloaded `DESIGN.md` and `tokens.json` in your own project root. Example:
+
+> Read DESIGN.md and tokens.json before designing the UI. Follow the selected visual intent, colors, typography, shapes and component guidance. Apply them to my actual brief, not the fictional event content. Preserve real requirements. Verify the first output at desktop and phone widths with normal, expanded and localized copy. Do not claim that visual correctness or accessibility is verified until the actual result is tested.
+
+The export uses the [Google Labs DESIGN.md format specification](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md): YAML front matter holds structured tokens and ordered Markdown sections provide reasoning. The six bundled exports were validated with official `@google/design.md@0.5.0`: **zero errors and zero warnings**. Edited colors can intentionally fail contrast; lint your final chosen file and inspect the live product.
+
+```bash
+npx @google/design.md@0.5.0 lint DESIGN.md
 ```
 
-Verified discovery: `viewport-receipt`. To add the playbook, follow the Skills CLI installer prompts (e.g. `npx skills add averycraftlab/viewport-receipt --skill viewport-receipt`). The browser auditor works independently; installing the playbook alone does not install the audit CLI. The optional third-party Skills CLI has its own telemetry settings; the Viewport Receipt auditor itself does not upload screenshots or reports.
+The normalized `tokens.json` mirrors the parsed front matter; it is not a claim of universal Design Tokens Community Group interoperability. The studio imports its own bounded token-tree subset (known preset names, supported hex colors, built-in fonts and bounded integer dimensions), not arbitrary external DESIGN.md YAML. Decision text is exported as prose, not in the token JSON. Import restores token values, not decision prose or fixture state.
 
-## Agent workflow
+## Verify and develop
 
-Feed `repair.md` and the relevant PNG to your agent and say: “Verify the evidence, change only what is supported, preserve the accepted design, then rerun Viewport Receipt.” Optional `skills/viewport-receipt/SKILL.md` is a standalone review playbook; copy that directory into your agent’s project skills directory if supported, or ask your agent to read it. The tool itself is the primary deliverable.
+Plain HTML/CSS/JS. No runtime dependencies or third-party artwork. Open directly from disk or serve the directory from any static host.
 
-## Test
+Optional browser tests:
 
-```sh
-npm test
+```bash
+python -m pip install playwright pyyaml
+python -m playwright install chromium
+python tests/browser_check.py
 ```
 
-Optional explicit fixture check, run only with trusted offline local HTML and synthetic values:
+Set `CHROMIUM_PATH` to use an existing Chromium binary. The test runner opens the app with an offline Chromium context, checks 72 preset × viewport × predefined content combinations (6 × 3 × 4), confirms identical brief content, independent filters and saves, custom shared copy, live token edits, invalid JSON rejection, actual downloads and import round-trip, and checks the mobile workspace shell. It regenerates the sample exports and screenshot evidence. The test suite passed in Chromium on the development environment; other browser engines, full keyboard/screen-reader behavior, persistence across reloads, and general app accessibility were not verified.
 
-```sh
-node audit.cjs examples/after.html --actions examples/booking-flow.json
+```bash
+for f in examples/*/DESIGN.md; do
+  npx @google/design.md@0.5.0 lint "$f" --format json
+done
 ```
 
-This checks selection, text input, clicking the named button, and the expected confirmation text at each width. A failed step stops that viewport's flow and returns exit code 1. No spontaneous clicking or inferred behavior checks are performed. Remote/server URL action scripts are intentionally disallowed. The JSON reports each attempted step.
+Tests require Python, Playwright, Chromium, and PyYAML. Only validation needs those packages; the app itself does not. The screenshots are captured from the real running app. CI configuration is supplied but has not been run on a remote GitHub repository.
 
-The browser integration tests exercise the deliberately broken and repaired pages, including a synthetic booking action. A separate command-line test checks invalid inputs and flags. Do not count an unexecuted browser test as a pass.
+## Deliberate limitations
 
-## 中文速览
+- One common, fictional fixture: no site import, prompt-to-code generation, or Figma connection.
+- Session-local state. Download edited tokens before refreshing.
+- Frames have a fixed disclosed viewport height and scroll, so screenshot appearance alone does not prove the entire page fits.
+- Only selected role pairs are measured for contrast; no automated claim of WCAG conformance.
+- The preset direction combines structured tokens with authored style guidance. CSS export contains variables, not class rules or a generated UI.
 
-这是一个无 AI API 依赖的界面验收工具。输入可信的本地 HTML 或本机开发地址，一次执行可以得到手机、桌面两个尺寸的原始截图、编号标注截图、JSON 检查结果，以及可直接交给编程智能体的修复说明。检查结果是可验证线索，并非整体 UX 评分或无障碍认证。
+## Contribute
 
-## License
+A useful contribution improves the same-screen comparison, expands content stress testing, or adds an original direction that is meaningfully different. Include test evidence and avoid brand clones, copied UI assets, and real customer data.
 
-MIT. The demo is fictional; no payment or real booking occurs.
+MIT license. Original synthetic examples. If you found it useful, a Star makes it easier to find later, and genuine feedback about which decisions the studio helped you make is especially welcome.
