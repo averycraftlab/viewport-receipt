@@ -149,8 +149,12 @@ async function audit(file, options = {}) {
 
 async function main() {
   const args = process.argv.slice(2);
-  if (!args.length || args.includes('--help')) {
-    console.log('Usage: node audit.cjs <local.html|http://localhost:PORT> [--screens DIR] [--output report.json] [--brief repair.md] [--allow-remote] [--actions trusted-flow.json] [--fail-on-major]');
+  if (args.length === 1 && (args[0] === '--version' || args[0] === '-v')) {
+    console.log(require('./package.json').version);
+    return;
+  }
+  if (!args.length || args.includes('--help') || (args.length === 1 && args[0] === '-h')) {
+    console.log('Usage: viewport-receipt <local.html|http://localhost:PORT> [--screens DIR] [--output report.json] [--brief repair.md] [--allow-remote] [--actions trusted-flow.json] [--fail-on-major]');
     return;
   }
   const [file,...flags] = args;
