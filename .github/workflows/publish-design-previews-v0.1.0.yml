@@ -1,0 +1,39 @@
+name: Publish independent design source previews
+on:
+  push:
+    branches:
+      - publish-design-previews-v0.1.0
+permissions: {}
+jobs:
+  release:
+    if: github.repository == 'averycraftlab/viewport-receipt'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish fixed, verified source snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! gh release view art-direction-trials-v0.1.0-preview --repo averycraftlab/viewport-receipt >/dev/null 2>&1; then
+            cat > /tmp/art-release-notes.md <<'NOTES'
+          Independent project source preview, hosted temporarily in this repository separately from Viewport Receipt.
+
+          Compare two original art directions on identical content and real viewport widths; stress-test with long/Chinese/empty/custom copy; tune design tokens and export DESIGN.md, JSON or CSS.
+
+          Open the downloaded source index.html offline. Six original directions, 72 controlled Chromium combinations, and six official DESIGN.md lint checks with zero errors and warnings. These verify the controlled studio and exports, not AI-agent adherence or a model quality score. MIT.
+          NOTES
+            gh release create art-direction-trials-v0.1.0-preview --repo averycraftlab/viewport-receipt --target 1b3ff992af791e0d2f0bd140ad5dc1be81297af2 --title "Art Direction Trials v0.1.0 - Independent source preview" --notes-file /tmp/art-release-notes.md --prerelease --latest=false
+          fi
+          if ! gh release view cutrange-proof-v0.1.0-preview --repo averycraftlab/viewport-receipt >/dev/null 2>&1; then
+            cat > /tmp/cut-release-notes.md <<'NOTES'
+          Independent project source preview, hosted temporarily in this repository separately from Viewport Receipt.
+
+          Compare revised video against explicit locked frame ranges with FFmpeg; obtain offline HTML and JSON evidence, aligned matched stills and exact change intervals.
+
+          Reproducible 72-frame synthetic fixtures: the approved candidate changes 24 allowed frames with no locked violations; the deliberately bad revision changes five unauthorized frames. Nine CLI tests passed; both HTML reports verified in Chromium. Picture verification only; no judgement of aesthetics, audio, rights, or all color-managed output. MIT.
+          NOTES
+            gh release create cutrange-proof-v0.1.0-preview --repo averycraftlab/viewport-receipt --target 394d1ca4860d5b0e68047c63c5977b85ed4f66b0 --title "CutRange Proof v0.1.0 - Independent source preview" --notes-file /tmp/cut-release-notes.md --prerelease --latest=false
+          fi
