@@ -1,0 +1,42 @@
+name: Publish verified CutRange sample reports
+on:
+  push:
+    branches: [publish-cutrange-proof-reports]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python3 tests/test_cli.py -v
+      - name: Prepare the original self-contained sample reports
+        run: |
+          cp examples/positive-report/report.html cutrange-proof-pass.html
+          cp examples/negative-report/report.html cutrange-proof-fail.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cutrange-proof-sample-reports
+          path: |
+            cutrange-proof-pass.html
+            cutrange-proof-fail.html
+          if-no-files-found: error
+  upload:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cutrange-proof-sample-reports
+      - name: Attach authentic test samples to existing prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload cutrange-proof-v0.1.0-preview cutrange-proof-pass.html cutrange-proof-fail.html --repo averycraftlab/viewport-receipt
