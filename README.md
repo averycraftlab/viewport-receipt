@@ -96,6 +96,13 @@ The browser integration tests exercise the deliberately broken and repaired page
 
 这是一个无 AI API 依赖的界面验收工具。输入可信的本地 HTML 或本机开发地址，一次执行可以得到手机、桌面两个尺寸的原始截图、编号标注截图、JSON 检查结果，以及可直接交给编程智能体的修复说明。检查结果是可验证线索，并非整体 UX 评分或无障碍认证。
 
+## Independent design tools (source previews)
+
+Two standalone projects are available as separate source trees while their dedicated repositories are being prepared. They are independent of Viewport Receipt; each has its own README, MIT license and reproducible examples.
+
+- [Art Direction Trials](https://github.com/averycraftlab/viewport-receipt/tree/art-direction-trials) — compare original art directions on the same real content and viewport, tune tokens, and export spec-valid DESIGN.md. Browser-tested across 72 controlled combinations; not a model-adherence benchmark.
+- [CutRange Proof](https://github.com/averycraftlab/viewport-receipt/tree/cutrange-proof) — check revised video against locked frame ranges and inspect matched-frame evidence in an offline HTML report. Verified on synthetic positive and negative fixtures; no aesthetic or rights certification.
+
 ## License
 
 MIT. The demo is fictional; no payment or real booking occurs.
