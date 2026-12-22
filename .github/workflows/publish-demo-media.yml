@@ -1,0 +1,35 @@
+name: Attach real Art Direction Trials demo video
+on:
+  push:
+    branches: [publish-art-direction-demo-media]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          printf '%s  %s\n' d2804ff97cac0c7f0466d7d674b23717aea49a25d47e281ea941cba95b276821 docs/Art-Direction-Trials-demo.mp4 369c0eefc1c4a4544bb4729388b0c2b459789882fbd0587157b86444f44c8a7d docs/Art-Direction-Trials-poster.png | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: art-direction-demo
+          path: |
+            docs/Art-Direction-Trials-demo.mp4
+            docs/Art-Direction-Trials-poster.png
+          if-no-files-found: error
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: art-direction-demo
+      - name: Upload tested video and poster to existing preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload art-direction-trials-v0.1.0-preview Art-Direction-Trials-demo.mp4 Art-Direction-Trials-poster.png --repo averycraftlab/viewport-receipt
