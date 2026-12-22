@@ -39,9 +39,9 @@ python3 cutrange.py examples/baseline.mkv examples/negative.mkv \
 ```
 
 Expected: **FAIL** — 24 allowed changed frames; 5 unauthorized at [60,65).
-The checked-in example reports can also be opened directly:
-[passing report](examples/positive-report/report.html) ·
-[failing report](examples/negative-report/report.html).
+The original test reports are available as self-contained HTML downloads; no tools or installation needed to view them:
+[Download passing report](https://github.com/averycraftlab/viewport-receipt/releases/download/cutrange-proof-v0.1.0-preview/cutrange-proof-pass.html) ·
+[Download failing report](https://github.com/averycraftlab/viewport-receipt/releases/download/cutrange-proof-v0.1.0-preview/cutrange-proof-fail.html). Open the downloaded files in your browser. The checked-in reports are [pass](examples/positive-report/report.html) and [fail](examples/negative-report/report.html).
 
 ## Use with your project's baseline
 
