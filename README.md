@@ -10,6 +10,13 @@ This is an independent revision verifier—not a video generator, visual quality
 
 ## Try the real demo
 
+Download the **[CutRange Proof source ZIP](https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/cutrange-proof-v0.1.0-preview.zip)** and extract it, or clone just this independent source-preview branch:
+
+```bash
+git clone --single-branch --branch cutrange-proof https://github.com/averycraftlab/viewport-receipt.git cutrange-proof
+cd cutrange-proof
+```
+
 The original, synthetic kinetic-typography example is a 3 s clip at 24 fps:
 72 frames. We lock frames 0–23 and 48–71; only frames 24–47 may change.
 
@@ -96,6 +103,6 @@ The test suite uses the checked-in original clips:
 python3 tests/test_cli.py -v
 ```
 
-Includes pass/fail, seconds, no-lock, gap/overlap, frame-count, FPS and dimensions mismatches.
+Includes pass/fail, seconds, no-lock, gap/overlap, frame-count, FPS and dimensions mismatches. All nine tests also passed in [GitHub Actions](https://github.com/averycraftlab/viewport-receipt/actions/runs/51068702060).
 
 MIT · Independent open-source project.
