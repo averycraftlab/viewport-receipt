@@ -4,7 +4,9 @@
 
 A lightweight visual studio for deciding which art direction survives actual content, not just a palette swatch. Compare two directions; stress them with long text, Chinese text, empty results, or your own headline; turn the chosen visual intent into a valid, editable agent design contract.
 
-![Art Direction Trials — rendered offline in Chromium](docs/studio.png)
+[![Watch the 17-second real offline browser demo](docs/Art-Direction-Trials-poster.png)](docs/Art-Direction-Trials-demo.mp4)
+
+[Watch the real browser demo (MP4, 17 seconds)](docs/Art-Direction-Trials-demo.mp4) · [Download the offline HTML and try it](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.1.0-preview/art-direction-trials.html) · [Original full workspace screenshot](docs/studio.png)
 
 ## Why this exists
 
@@ -91,6 +93,12 @@ Tests require Python, Playwright, Chromium, and PyYAML. Only validation needs th
 - Frames have a fixed disclosed viewport height and scroll, so screenshot appearance alone does not prove the entire page fits.
 - Only selected role pairs are measured for contrast; no automated claim of WCAG conformance.
 - The preset direction combines structured tokens with authored style guidance. CSS export contains variables, not class rules or a generated UI.
+
+## 中文速览
+
+面向 UI 设计师与 AI 编程智能体的设计方向实验台：把**同一份真实界面内容**放入两种原创设计方向，在桌面和手机宽度下对比，切换长文案、中文文案、空状态，再调整颜色、字体、圆角与间距。确定方向后导出可编辑的 `DESIGN.md`、JSON 和 CSS 设计变量，交给你的智能体继续开发。
+
+[下载单文件 HTML](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.1.0-preview/art-direction-trials.html)，用浏览器打开即可，无需安装或登录。当前是固定原创示例，不是 AI 生成器，不承诺其他项目的生成质量或无障碍合规。
 
 ## Contribute
 
