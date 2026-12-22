@@ -110,6 +110,12 @@ PASS with all 72 frames locked. A sound change itself is not a lock violation.
 This does **not** validate sound content, volume, timing or audio/video sync;
 verify those separately.
 
+## 中文速览
+
+面向 AI 视频创作与后期团队的**画面修订验收工具**。先锁定不能改动的帧范围，再标记允许修改的范围，比较两个时间轴一致的成片：任何锁定范围内的规范化解码画面像素发生变化都会被记录，报告标出越界帧和对照图。时间轴不兼容时拒绝比较，而不是误判通过。
+
+直接下载原创合成样例的 [通过报告](https://github.com/averycraftlab/viewport-receipt/releases/download/cutrange-proof-v0.1.0-preview/cutrange-proof-pass.html) 和 [失败报告](https://github.com/averycraftlab/viewport-receipt/releases/download/cutrange-proof-v0.1.0-preview/cutrange-proof-fail.html)，浏览器离线打开即可。它不是视频生成器，不评价美学、声音、音画同步或版权；重新有损编码也可能触发精确画面差异。
+
 ## Tests and source
 
 The included clips are original abstractions generated via
