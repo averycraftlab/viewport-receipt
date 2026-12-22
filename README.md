@@ -43,18 +43,18 @@ node audit.cjs examples/after.html --screens audit-output/after --output audit-o
 
 ## Run from GitHub source without cloning
 
-Viewport Receipt is not published to npm. After release v0.1.1, npm can install the tagged GitHub source in its execution cache:
+Viewport Receipt is not published to npm. npm can install the tagged GitHub source archive in its execution cache:
 
 ```sh
-npm exec --yes --package=github:averycraftlab/viewport-receipt#v0.1.1 -- viewport-receipt --version
-npm exec --yes --package=github:averycraftlab/viewport-receipt#v0.1.1 -- viewport-receipt --help
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.1.1.tar.gz -- viewport-receipt --version
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.1.1.tar.gz -- viewport-receipt --help
 ```
 
 You can use a compatible installed Chromium or Chrome by setting `CHROMIUM_PATH` to its executable path. Otherwise install the matching Playwright-managed Chromium explicitly:
 
 ```sh
 npm exec --yes --package=playwright@1.66.1 -- playwright install chromium
-npm exec --yes --package=github:averycraftlab/viewport-receipt#v0.1.1 -- viewport-receipt /path/to/index.html
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.1.1.tar.gz -- viewport-receipt /path/to/index.html
 ```
 
 The initial npm execution can fetch the GitHub source and its runtime dependency. The audit itself never installs a browser. Local HTML audits remain offline; a URL audit follows the network restrictions described below.
