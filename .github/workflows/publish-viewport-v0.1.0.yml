@@ -1,0 +1,35 @@
+name: Publish tested Viewport Receipt v0.1.0
+on:
+  push:
+    branches:
+      - publish-viewport-v0.1.0
+permissions: {}
+jobs:
+  release:
+    if: github.repository == 'averycraftlab/viewport-receipt'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish verified fixed commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v0.1.0 --repo averycraftlab/viewport-receipt >/dev/null 2>&1; then
+            echo "Release already exists; leaving it unchanged."
+            exit 0
+          fi
+          cat > /tmp/viewport-release-notes.md <<'NOTES'
+          Evidence-first UI QA for AI-generated apps. Run on trusted local HTML or a dev server to get desktop and mobile screenshots, numbered findings, structured JSON and a repair brief. Optional explicit offline action checks distinguish appearance from behavior.
+
+          - Tested fixture: 17 mobile and 16 desktop findings before repair, zero measured findings after repair.
+          - Four explicit synthetic actions completed at both viewport widths.
+          - Seven real Chrome tests passed; GitHub Test workflow passed on this commit.
+          - MIT; local auditor has no AI API key or telemetry requirement.
+
+          These are bounded checks, not a general quality or accessibility certification.
+          See the README for setup and optional agent skill discovery.
+          NOTES
+          gh release create v0.1.0 --repo averycraftlab/viewport-receipt --target 4de28d44d3d0740a33ca31d8d34c24c65efa52c2 --title "Viewport Receipt v0.1.0 - Evidence before vibes" --notes-file /tmp/viewport-release-notes.md
