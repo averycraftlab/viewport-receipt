@@ -1,0 +1,68 @@
+{
+  "status": "FAIL",
+  "baseline": "baseline.mkv",
+  "revised": "negative.mkv",
+  "baseline_sha256": "facbbd6294c461b882f7725f8a089a03df9ca9043931caa89bd6bec2cd316c7c",
+  "revised_sha256": "daa1f852d9be31df4de4fad35bde76d6de55421e0b2858dbba9307cb344855e1",
+  "frame_count": 72,
+  "revised_frame_count": 72,
+  "baseline_metadata": {
+    "width": 720,
+    "height": 405,
+    "pix_fmt": "bgr0",
+    "avg_frame_rate": "24/1",
+    "sample_aspect_ratio": "unknown",
+    "color_space": "gbr",
+    "color_transfer": "unknown",
+    "color_primaries": "unknown",
+    "color_range": "pc",
+    "field_order": "progressive"
+  },
+  "revised_metadata": {
+    "width": 720,
+    "height": 405,
+    "pix_fmt": "bgr0",
+    "avg_frame_rate": "24/1",
+    "sample_aspect_ratio": "unknown",
+    "color_space": "gbr",
+    "color_transfer": "unknown",
+    "color_primaries": "unknown",
+    "color_range": "pc",
+    "field_order": "progressive"
+  },
+  "issues": [],
+  "locked": [
+    [
+      0,
+      24
+    ],
+    [
+      48,
+      72
+    ]
+  ],
+  "allowed": [
+    [
+      24,
+      48
+    ]
+  ],
+  "unauthorized": [
+    [
+      60,
+      65
+    ]
+  ],
+  "changed_allowed": [
+    [
+      24,
+      48
+    ]
+  ],
+  "allowed_changed_count": 24,
+  "unauthorized_count": 5,
+  "baseline_start": "0",
+  "revised_start": "0",
+  "baseline_end": "2999/1000",
+  "revised_end": "2999/1000"
+}

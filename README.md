@@ -1,101 +1,101 @@
-# Viewport Receipt
+# CutRange Proof
 
-**Your AI built a beautiful screen. Did it survive a 360px viewport?**
+**Tell your editing agent what is allowed to change. Verify what actually changed.**
 
-A small, local-first browser audit for AI-generated interfaces. Feed it your trusted local HTML or dev-server URL. Get reproducible screenshots, numbered evidence and an agent-ready repair brief at desktop and mobile widths. No AI API key or telemetry.
+CutRange Proof compares a baseline and revised video against an explicit picture edit contract. It analyzes every decoded video frame, reports any unauthorized changes and writes an offline, self-contained HTML report with paired stills and a JSON result.
 
-![Real 360px viewport evidence: before and after the checked synthetic booking fixture](docs/viewport-receipt-readme-hero.png)
+![Actual report evidence: approved 24 frames and five unauthorized changed frames](examples/proof-preview.png)
 
-[Watch the 12-second evidence demo](docs/viewport-receipt-demo.mp4) · [Social preview](docs/viewport-receipt-social-preview.png)
+This is an independent revision verifier—not a video generator, visual quality assessor, or rights clearance tool.
 
-## Real run: broken → repaired
+## Try the real demo
 
-<table><tr><th>Broken — 360px viewport</th><th>Repaired — 360px viewport</th></tr><tr><td><img src="docs/before/before-360-annotated.png" alt="Audit marks on overflowing booking demo" width="460"></td><td><img src="docs/after/after-360.png" alt="Repaired mobile booking demo" width="250"></td></tr></table>
+The original, synthetic kinetic-typography example is a 3 s clip at 24 fps:
+72 frames. We lock frames 0–23 and 48–71; only frames 24–47 may change.
 
-The broken screenshot captures the entire overflowing canvas; its red boundary is the viewport. The repaired page fits the viewport.
+Requirements: Python 3.9+, FFmpeg and ffprobe on PATH (tested with FFmpeg 7.1.6).
+No Python packages are needed for comparison. All comparison runs locally,
+without API keys, telemetry or network calls.
 
-In the checked demo run, the broken page generated 17 mobile and 16 desktop findings; the repaired page returned zero for these checks and passed the four explicit synthetic interaction steps at both sizes. The original evidence is committed: [before report](docs/before/report.json), [after report](docs/after/report.json), [repair brief](docs/before/repair.md). This is one test fixture, not a general quality score.
-
-## Try it in two minutes
-
-Requirements: Node.js 20+ and Chromium (Playwright-managed or your compatible installed binary). Clone this repository.
-
-```sh
-git clone https://github.com/averycraftlab/viewport-receipt.git viewport-receipt
-cd viewport-receipt
-npm ci
-npx playwright install chromium
-node audit.cjs examples/before.html
+```bash
+python3 cutrange.py examples/baseline.mkv examples/positive.mkv \
+  --lock 0:24 --allow 24:48 --lock 48:72 --out proof
 ```
 
-Then open the output directory `audit-output/`:
+Expected: **PASS** — 24 allowed changed frames; 0 unauthorized.
+Open `proof/report.html` offline. The paired image samples are extracted from
+the actual video files, not hand-drawn mockups.
 
-- `report.json` — exact browser version, viewport, findings, evidence, geometry and suggested repair.
-- `repair.md` — readable findings to hand directly to a coding agent.
-- raw and annotated full-page PNGs — pair the numbered marks with the report for the same viewport.
-
-The synthetic booking demo has both a deliberately broken and a repaired version. Compare them with exactly the same checks:
-
-```sh
-node audit.cjs examples/before.html --screens audit-output/before --output audit-output/before/report.json --brief audit-output/before/repair.md
-node audit.cjs examples/after.html --screens audit-output/after --output audit-output/after/report.json --brief audit-output/after/repair.md
+```bash
+python3 cutrange.py examples/baseline.mkv examples/negative.mkv \
+  --lock 0:24 --allow 24:48 --lock 48:72 --out rejected
 ```
 
-## Audit your own project
+Expected: **FAIL** — 24 allowed changed frames; 5 unauthorized at [60,65).
+The checked-in example reports can also be opened directly:
+[passing report](examples/positive-report/report.html) ·
+[failing report](examples/negative-report/report.html).
 
-```sh
-node audit.cjs /path/to/index.html
-node audit.cjs http://localhost:5173 --fail-on-major
+## Use with your project's baseline
+
+1. Export and retain the exact approved baseline.
+2. Decide allowed and protected ranges before rerendering.
+3. Export the candidate using the same presentation timeline and stream settings.
+4. Run the comparison above using your own paths and intervals.
+5. Inspect the HTML evidence. Treat a failure as a cue to review or repair,
+   rather than an automatic rejection of the creative work.
+
+Frames are zero-indexed; ranges are half-open `start:end` (start inclusive,
+end exclusive). Every baseline frame must be either locked or allowed, never
+both; the locked set cannot be empty. Repeat `--lock` or `--allow` as needed.
+For time-relative-to-first-picture boundaries, add `--units seconds` and
+specify decimal times, e.g. `--lock 0:1 --allow 1:2 --lock 2:2.999` in this
+synthetic clip. Time ranges select based on frame presentation start timestamps.
+For precise cuts, prefer frame indices.
+
+Exit codes: 0 = locked canonical picture samples equal (PASS); 1 = unauthorized
+changed frames (FAIL); 2 = incompatible streams, invalid contract or failure
+to verify. Treat errors as non-passing. Incompatible streams produce a report;
+invalid arguments/decoding errors produce an error instead. Use a fresh output
+directory for every compare (or reports from earlier runs may remain on error).
+
+## Method / limits
+
+- FFprobe reads decoded presentation timestamps; frame count, average FPS,
+  exact timestamps/end, stream dimensions, pixel format, basic color metadata,
+  sample aspect ratio, field order and orientation must agree.
+- FFmpeg decodes the first video stream to **canonical 8-bit RGBA**, using
+  passthrough timing and no autorotation. Each frame is hashed with SHA-256.
+  This is exact equality of those decoded canonical samples, **not** original
+  compressed bytes, native high-bit-depth pixels or a proof of color-managed
+  equivalence. Different lossy encodes can flag visible or invisible changes.
+- Source SHA-256 hashes identify the files involved; they are not signatures.
+  Report JSON includes changed intervals and counts. HTML embeds representative
+  matched stills (one per applicable category), not every frame.
+- No automatic shift/resync, motion quality scoring, aesthetics, anti-tampering,
+  audio checks, other stream checks or legal compliance. Variable geometry/
+  pixel formats and missing end timestamps are rejected. Dynamic per-frame
+  color metadata, HDR tone mapping and output-device interpretation are not
+  assessed; compare SDR/8-bit like-for-like exports for this MVP.
+- A PASS does not require edits inside allowed ranges, only that locked ranges
+  retain their canonical samples with the verified alignment.
+- Offline files may contain confidential imagery; review before sharing a report.
+
+Use alongside AI motion/video editors like [HyperFrames](https://github.com/heygen-com/hyperframes)
+or conventional editing software. CutRange Proof verifies revision boundaries
+after export, rather than generating, remaking or grading a film. It has no
+integration dependency or affiliation with those products.
+
+## Tests and source
+
+The included clips are original abstractions generated via
+`examples/generate.py`. To regenerate, install Pillow and run it with Python 3.
+The test suite uses the checked-in original clips:
+
+```bash
+python3 tests/test_cli.py -v
 ```
 
-Use `--allow-remote` only for authorized sites. For an installed browser set `CHROMIUM_PATH` to its executable. Browser scripts run in a fresh Playwright context. Local HTML audits are offline; URL mode must load the target server. Off-origin HTTP requests and WebSockets are blocked by design, so sites relying on external assets may render differently. Never run untrusted HTML; browser contexts are not a guarantee of isolation. This tool does not upload screenshots or reports. Review them before sharing; they can contain private information.
+Includes pass/fail, seconds, no-lock, gap/overlap, frame-count, FPS and dimensions mismatches.
 
-| Check | Evidence | Interpretation |
-|---|---|---|
-| Horizontal overflow | viewport and document widths | Major; confirm intended horizontal scrollers |
-| Clipped leaf text | box vs scroll dimensions | Review; truncation may be intentional |
-| Solid-color contrast | CSS color estimate | Review; gradients, translucency, effects and imagery skipped, not pixel sampled |
-| Small control | CSS rectangle | Review; spacing exceptions not evaluated |
-| Missing name | simple markup heuristic | Review in accessibility tree, not full name computation |
-| Missing alt / document language | DOM attribute | Moderate |
-| Duplicate IDs | DOM ID count | Major |
-
-A clean report is not an accessibility certification or UX approval. It audits one loaded page at two viewport widths. Without an explicit offline action script it does not test dynamic interactions. It does not evaluate closed states, visual hierarchy, all overlap or focus issues, iframes, shadow roots, full WCAG conformance, or semantic correctness. It does not score typography aesthetics. Human review remains necessary.
-
-## Use the review skill in your coding agent
-
-The bundled `viewport-receipt` skill is a focused review playbook. Discover the available skill without installing it:
-
-```sh
-DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx --yes skills add averycraftlab/viewport-receipt --list
-```
-
-Verified discovery: `viewport-receipt`. To add the playbook, follow the Skills CLI installer prompts (e.g. `npx skills add averycraftlab/viewport-receipt --skill viewport-receipt`). The browser auditor works independently; installing the playbook alone does not install the audit CLI. The optional third-party Skills CLI has its own telemetry settings; the Viewport Receipt auditor itself does not upload screenshots or reports.
-
-## Agent workflow
-
-Feed `repair.md` and the relevant PNG to your agent and say: “Verify the evidence, change only what is supported, preserve the accepted design, then rerun Viewport Receipt.” Optional `skills/viewport-receipt/SKILL.md` is a standalone review playbook; copy that directory into your agent’s project skills directory if supported, or ask your agent to read it. The tool itself is the primary deliverable.
-
-## Test
-
-```sh
-npm test
-```
-
-Optional explicit fixture check, run only with trusted offline local HTML and synthetic values:
-
-```sh
-node audit.cjs examples/after.html --actions examples/booking-flow.json
-```
-
-This checks selection, text input, clicking the named button, and the expected confirmation text at each width. A failed step stops that viewport's flow and returns exit code 1. No spontaneous clicking or inferred behavior checks are performed. Remote/server URL action scripts are intentionally disallowed. The JSON reports each attempted step.
-
-The browser integration tests exercise the deliberately broken and repaired pages, including a synthetic booking action. A separate command-line test checks invalid inputs and flags. Do not count an unexecuted browser test as a pass.
-
-## 中文速览
-
-这是一个无 AI API 依赖的界面验收工具。输入可信的本地 HTML 或本机开发地址，一次执行可以得到手机、桌面两个尺寸的原始截图、编号标注截图、JSON 检查结果，以及可直接交给编程智能体的修复说明。检查结果是可验证线索，并非整体 UX 评分或无障碍认证。
-
-## License
-
-MIT. The demo is fictional; no payment or real booking occurs.
+MIT · Independent open-source project.
