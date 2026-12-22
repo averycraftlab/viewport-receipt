@@ -17,7 +17,7 @@ In the checked demo run, the broken page generated 17 mobile and 16 desktop find
 Requirements: Node.js 20+ and Chromium (Playwright-managed or your compatible installed binary). Clone this repository.
 
 ```sh
-git clone https://github.com/wangwei0000011111-dotcom/crispy-train.git viewport-receipt
+git clone https://github.com/wangwei0000011111-dotcom/viewport-receipt.git viewport-receipt
 cd viewport-receipt
 npm ci
 npx playwright install chromium
