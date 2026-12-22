@@ -22,3 +22,8 @@ jobs:
           for f in examples/*/DESIGN.md; do
             npx --yes @google/design.md@0.5.0 lint "$f" --format json
           done
+      - name: Test literal designer rationale in source and standalone
+        run: |
+          python scripts/build_standalone.py
+          npm install --prefix .lint-cache --no-audit --no-fund @google/design.md@0.5.0 micromark@4.0.3
+          MARKDOWN_RENDERER_PATH="$PWD/.lint-cache/node_modules/micromark/index.js" DESIGN_MD_LINTER="$PWD/.lint-cache/node_modules/.bin/design.md" python tests/rationale_export.py --standalone art-direction-trials.html

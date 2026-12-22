@@ -6,7 +6,7 @@ A lightweight visual studio for deciding which art direction survives actual con
 
 [![Watch the 17-second real offline browser demo](docs/Art-Direction-Trials-poster.png)](docs/Art-Direction-Trials-demo.mp4)
 
-[Watch the real browser demo (MP4, 17 seconds)](docs/Art-Direction-Trials-demo.mp4) · [Download the offline HTML and try it](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.1.0-preview/art-direction-trials.html) · [Original full workspace screenshot](docs/studio.png)
+[Watch the real browser demo (MP4, 17 seconds, v0.1.0 workflow)](docs/Art-Direction-Trials-demo.mp4) · [Download the offline HTML and try it](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.1.1-preview/art-direction-trials.html) · [Original full workspace screenshot](docs/studio.png)
 
 ## Why this exists
 
@@ -16,7 +16,7 @@ This is deliberately narrower than a design generator or coding agent. It doesn'
 
 ## Try it in 30 seconds
 
-1. **[Download Art Direction Trials as one standalone HTML file](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.1.0-preview/art-direction-trials.html)** and open it directly in a modern browser. Or download the **[Art Direction Trials source ZIP](https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/art-direction-trials-v0.1.0-preview.zip)**, extract it, and open `index.html` in a modern browser. No API key, account, installation, or server is needed. The app and fixture work entirely offline.
+1. **[Download Art Direction Trials as one standalone HTML file](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.1.1-preview/art-direction-trials.html)** and open it directly in a modern browser. Or download the **[Art Direction Trials source ZIP](https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/art-direction-trials-v0.1.1-preview.zip)**, extract it, and open `index.html` in a modern browser. No API key, account, installation, or server is needed. The app and fixture work entirely offline.
 2. Choose two of six original directions.
 3. Switch **Content stress** to longer copy, Chinese content, an empty result, or your own headline/description. Switch real preview width to 390, 640 or 1024 CSS pixels. The panes are independent, scrollable browser frames; the scale is disclosed.
 4. Select a lane and edit color, font, title size, weight, body size, corner radius or spacing. The visual controls and editable token JSON are linked. Paste an exported token tree to restore a direction and its values.
@@ -55,11 +55,11 @@ The export uses the [Google Labs DESIGN.md format specification](https://github.
 npx @google/design.md@0.5.0 lint DESIGN.md
 ```
 
-The normalized `tokens.json` mirrors the parsed front matter; it is not a claim of universal Design Tokens Community Group interoperability. The studio imports its own bounded token-tree subset (known preset names, supported hex colors, built-in fonts and bounded integer dimensions), not arbitrary external DESIGN.md YAML. Decision text is exported as prose, not in the token JSON. Import restores token values, not decision prose or fixture state.
+The normalized `tokens.json` mirrors the parsed front matter; it is not a claim of universal Design Tokens Community Group interoperability. The studio imports its own bounded token-tree subset (known preset names, supported hex colors, built-in fonts and bounded integer dimensions), not arbitrary external DESIGN.md YAML. Decision text is exported as literal Markdown prose, not in token JSON. In v0.1.1, comparison operators, ampersands, multiline notes and Unicode are retained rather than silently removed or shortened. Markdown character references keep the original text from becoming headings, links or HTML; a Markdown renderer displays the literal rationale. Each lane retains its own note. Import restores token values, not decision prose or fixture state.
 
 ## Verify and develop
 
-This is a standalone source preview, currently distributed from a dedicated branch. The single-file download passed the [full offline browser suite after removing all adjacent runtime files](https://github.com/averycraftlab/viewport-receipt/actions/runs/51071710231). To clone just this project:
+This is a standalone source preview, currently distributed from a dedicated branch. The standalone download is built from the same source. The release workflow checks actual offline downloads with no adjacent runtime files. To clone just this project:
 
 ```bash
 git clone --single-branch --branch art-direction-trials https://github.com/averycraftlab/viewport-receipt.git art-direction-trials
@@ -84,6 +84,16 @@ for f in examples/*/DESIGN.md; do
 done
 ```
 
+The rationale regression tests actual `DESIGN.md` downloads from both source and the standalone HTML, including a 2,017-character bilingual note with comparison signs, Markdown/HTML syntax and independent A/B notes. It verifies literal rendering in a separate CommonMark renderer, no injected elements, and official lint. Run:
+
+```bash
+python scripts/build_standalone.py
+npm install --prefix .lint-cache --no-audit --no-fund @google/design.md@0.5.0 micromark@4.0.3
+MARKDOWN_RENDERER_PATH="$PWD/.lint-cache/node_modules/micromark/index.js" \
+DESIGN_MD_LINTER="$PWD/.lint-cache/node_modules/.bin/design.md" \
+python tests/rationale_export.py --standalone art-direction-trials.html
+```
+
 Tests require Python, Playwright, Chromium, and PyYAML. Only validation needs those packages; the app itself does not. The screenshots are captured from the real running app. The [GitHub Actions browser and DESIGN.md validation](https://github.com/averycraftlab/viewport-receipt/actions/runs/51067914456) also passed for the source preview.
 
 ## Deliberate limitations
@@ -98,7 +108,7 @@ Tests require Python, Playwright, Chromium, and PyYAML. Only validation needs th
 
 面向 UI 设计师与 AI 编程智能体的设计方向实验台：把**同一份真实界面内容**放入两种原创设计方向，在桌面和手机宽度下对比，切换长文案、中文文案、空状态，再调整颜色、字体、圆角与间距。确定方向后导出可编辑的 `DESIGN.md`、JSON 和 CSS 设计变量，交给你的智能体继续开发。
 
-[下载单文件 HTML](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.1.0-preview/art-direction-trials.html)，用浏览器打开即可，无需安装或登录。当前是固定原创示例，不是 AI 生成器，不承诺其他项目的生成质量或无障碍合规。
+[下载单文件 HTML](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.1.1-preview/art-direction-trials.html)，用浏览器打开即可，无需安装或登录。当前是固定原创示例，不是 AI 生成器，不承诺其他项目的生成质量或无障碍合规。
 
 ## Contribute
 

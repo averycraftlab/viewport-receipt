@@ -1,5 +1,6 @@
 """Run from anywhere: python tests/browser_check.py. Requires Chromium and Python Playwright & PyYAML."""
 import json, os
+from html import unescape
 from pathlib import Path
 import tempfile
 from playwright.sync_api import sync_playwright
@@ -66,7 +67,7 @@ with sync_playwright() as p:
     page.locator('#decision').fill('Keep the expressive primary color.')
     with page.expect_download() as info: page.locator('#export-md').click()
     doc=Path(info.value.path()).read_text()
-    assert doc.startswith('---\n') and 'Keep the expressive primary color.' in doc
+    assert doc.startswith('---\n') and 'Keep the expressive primary color.' in unescape(doc)
     tokens=yaml.safe_load(doc.split('---',2)[1])
     assert tokens['colors']['primary']=='#663399' and tokens['rounded']['md']=='18px'
     with page.expect_download() as info: page.locator('#export-json').click()
