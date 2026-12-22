@@ -1,0 +1,43 @@
+name: Build and verify single-file Art Direction Trials
+on:
+  push:
+    branches: [build-art-direction-standalone]
+permissions:
+  contents: read
+jobs:
+  build-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/build_standalone.py
+      - run: python -m pip install playwright pyyaml
+      - run: python -m playwright install --with-deps chromium
+      - name: Test single-file app with no adjacent runtime files
+        run: |
+          cp art-direction-trials.html index.html
+          rm studio.css directions.js fixture-style.js studio.js fixture.css
+          python tests/browser_check.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: art-direction-trials-standalone
+          path: art-direction-trials.html
+          if-no-files-found: error
+  upload:
+    needs: build-check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: art-direction-trials-standalone
+      - name: Attach verified standalone HTML to existing source preview release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload art-direction-trials-v0.1.0-preview art-direction-trials.html --repo averycraftlab/viewport-receipt
