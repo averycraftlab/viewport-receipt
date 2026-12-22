@@ -1,0 +1,6 @@
+[
+  {"action":"check","selector":"input[value='Sunday, 2pm']"},
+  {"action":"fill","selector":"#email","value":"demo@example.test"},
+  {"action":"click","selector":"#reserve"},
+  {"action":"expectText","selector":"#confirmation","value":"Sunday, 2pm"}
+]

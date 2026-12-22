@@ -1,0 +1,42 @@
+---
+name: viewport-receipt
+description: Review a UI, screenshot, local prototype, or frontend implementation and prioritize specific visual, UX, responsive and accessibility repairs. Use for evidence-based critique, first-render QA and before/after comparisons.
+---
+
+# Viewport Receipt — design review
+
+Be a reviewer before being a decorator. A polished screen with a wrong interaction is not ready.
+
+## Loop
+
+1. Identify the intended audience, primary task, and exact artifact/version. If unavailable, state a bounded assumption. Do not invent a product requirement.
+2. Inspect the current screen at a realistic viewing size. For runnable UI, capture desktop and narrow viewport screenshots, then actually perform the primary task once (and a cancel/back path where applicable). Record viewport, starting state, and observed outcome. For a static screenshot, interaction is **not verified**.
+3. If the artifact is trusted local HTML and this kit is available, run the optional `node audit.cjs path/to/screen.html --screens audit-output`. Findings are review candidates, not proof of compliance. Never upload private visual evidence or run untrusted HTML with this tool.
+4. Inspect in this order:
+   - Intent: identify what the reader should understand and do first; check action and label match.
+   - Structure: grouping, hierarchy, alignment, readable order, spacing rhythm and meaningful contrast.
+   - Interaction: visible action, actual destination/state, keyboard focus, feedback, errors, undo or cancellation.
+   - Adaptation: narrow viewport, long/localized text, overflow, clipping, readable sizing.
+5. Report only supported findings. For each: **severity / location / observed evidence / impact / targeted repair / retest**. State whether it was observed, inferred, or untested. Prioritize blockers, then major issues, then refinements. Report three strongest issues first; do not pad a list or invent a numerical quality score.
+6. If asked to edit, lock the accepted content and visual elements, repair the scoped issues, and capture the same viewports again. Test behavior separately from visual improvement. Preserve raw first result. If asked for critique only, do not change the artifact.
+
+## Severity
+
+- Blocker: prevents primary task or hides essential information.
+- Major: materially risks a wrong action, unreadable content, or broken responsive layout.
+- Moderate: increases friction without blocking completion.
+- Review: possible issue needing human or browser-level verification.
+
+Do not mark the entire experience accessible based on screenshots or automated checks.
+
+## Report template
+
+- Scope and exact target:
+- First-glance result (one sentence):
+- Findings (up to five initially):
+  - Severity / evidence / effect / smallest correction / retest
+- Behavior observed:
+- Unverified:
+- Next recommended change:
+
+If a redesign is requested, test fidelity, usability, and functional behavior independently. Preserve facts, required labels, and any protected baseline.

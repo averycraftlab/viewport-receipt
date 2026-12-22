@@ -1,0 +1,64 @@
+{
+  "target": "after.html",
+  "browser": "159.0.8154.113",
+  "viewports": [
+    {
+      "width": 360,
+      "height": 800,
+      "findings": [],
+      "screenshot": "after-360.png",
+      "annotated": "after-360-annotated.png",
+      "functional": [
+        {
+          "action": "check",
+          "selector": "input[value='Sunday, 2pm']",
+          "outcome": "pass"
+        },
+        {
+          "action": "fill",
+          "selector": "#email",
+          "outcome": "pass"
+        },
+        {
+          "action": "click",
+          "selector": "#reserve",
+          "outcome": "pass"
+        },
+        {
+          "action": "expectText",
+          "selector": "#confirmation",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "findings": [],
+      "screenshot": "after-1280.png",
+      "annotated": "after-1280-annotated.png",
+      "functional": [
+        {
+          "action": "check",
+          "selector": "input[value='Sunday, 2pm']",
+          "outcome": "pass"
+        },
+        {
+          "action": "fill",
+          "selector": "#email",
+          "outcome": "pass"
+        },
+        {
+          "action": "click",
+          "selector": "#reserve",
+          "outcome": "pass"
+        },
+        {
+          "action": "expectText",
+          "selector": "#confirmation",
+          "outcome": "pass"
+        }
+      ]
+    }
+  ]
+}

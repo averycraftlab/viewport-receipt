@@ -1,0 +1,87 @@
+# Viewport Receipt
+
+**Your AI built a beautiful screen. Did it survive a 360px viewport?**
+
+A small, local-first browser audit for AI-generated interfaces. Feed it your trusted local HTML or dev-server URL. Get reproducible screenshots, numbered evidence and an agent-ready repair brief at desktop and mobile widths. No AI API key or telemetry.
+
+## Real run: broken → repaired
+
+<table><tr><th>Broken — 360px viewport</th><th>Repaired — 360px viewport</th></tr><tr><td><img src="docs/before/before-360-annotated.png" alt="Audit marks on overflowing booking demo" width="460"></td><td><img src="docs/after/after-360.png" alt="Repaired mobile booking demo" width="250"></td></tr></table>
+
+The broken screenshot captures the entire overflowing canvas; its red boundary is the viewport. The repaired page fits the viewport.
+
+In the checked demo run, the broken page generated 17 mobile and 16 desktop findings; the repaired page returned zero for these checks and passed the four explicit synthetic interaction steps at both sizes. The original evidence is committed: [before report](docs/before/report.json), [after report](docs/after/report.json), [repair brief](docs/before/repair.md). This is one test fixture, not a general quality score.
+
+## Try it in two minutes
+
+Requirements: Node.js 20+ and Chromium (Playwright-managed or your compatible installed binary). Clone this repository.
+
+```sh
+git clone https://github.com/wangwei0000011111-dotcom/crispy-train.git viewport-receipt
+cd viewport-receipt
+npm ci
+npx playwright install chromium
+node audit.cjs examples/before.html
+```
+
+Then open the output directory `audit-output/`:
+
+- `report.json` — exact browser version, viewport, findings, evidence, geometry and suggested repair.
+- `repair.md` — readable findings to hand directly to a coding agent.
+- raw and annotated full-page PNGs — pair the numbered marks with the report for the same viewport.
+
+The synthetic booking demo has both a deliberately broken and a repaired version. Compare them with exactly the same checks:
+
+```sh
+node audit.cjs examples/before.html --screens audit-output/before --output audit-output/before/report.json --brief audit-output/before/repair.md
+node audit.cjs examples/after.html --screens audit-output/after --output audit-output/after/report.json --brief audit-output/after/repair.md
+```
+
+## Audit your own project
+
+```sh
+node audit.cjs /path/to/index.html
+node audit.cjs http://localhost:5173 --fail-on-major
+```
+
+Use `--allow-remote` only for authorized sites. For an installed browser set `CHROMIUM_PATH` to its executable. Browser scripts run in a fresh Playwright context. Local HTML audits are offline; URL mode must load the target server. Off-origin HTTP requests and WebSockets are blocked by design, so sites relying on external assets may render differently. Never run untrusted HTML; browser contexts are not a guarantee of isolation. This tool does not upload screenshots or reports. Review them before sharing; they can contain private information.
+
+| Check | Evidence | Interpretation |
+|---|---|---|
+| Horizontal overflow | viewport and document widths | Major; confirm intended horizontal scrollers |
+| Clipped leaf text | box vs scroll dimensions | Review; truncation may be intentional |
+| Solid-color contrast | CSS color estimate | Review; gradients, translucency, effects and imagery skipped, not pixel sampled |
+| Small control | CSS rectangle | Review; spacing exceptions not evaluated |
+| Missing name | simple markup heuristic | Review in accessibility tree, not full name computation |
+| Missing alt / document language | DOM attribute | Moderate |
+| Duplicate IDs | DOM ID count | Major |
+
+A clean report is not an accessibility certification or UX approval. It audits one loaded page at two viewport widths. Without an explicit offline action script it does not test dynamic interactions. It does not evaluate closed states, visual hierarchy, all overlap or focus issues, iframes, shadow roots, full WCAG conformance, or semantic correctness. It does not score typography aesthetics. Human review remains necessary.
+
+## Agent workflow
+
+Feed `repair.md` and the relevant PNG to your agent and say: “Verify the evidence, change only what is supported, preserve the accepted design, then rerun Viewport Receipt.” Optional `skills/viewport-receipt/SKILL.md` is a standalone review playbook; copy that directory into your agent’s project skills directory if supported, or ask your agent to read it. The tool itself is the primary deliverable.
+
+## Test
+
+```sh
+npm test
+```
+
+Optional explicit fixture check, run only with trusted offline local HTML and synthetic values:
+
+```sh
+node audit.cjs examples/after.html --actions examples/booking-flow.json
+```
+
+This checks selection, text input, clicking the named button, and the expected confirmation text at each width. A failed step stops that viewport's flow and returns exit code 1. No spontaneous clicking or inferred behavior checks are performed. Remote/server URL action scripts are intentionally disallowed. The JSON reports each attempted step.
+
+The browser integration tests exercise the deliberately broken and repaired pages, including a synthetic booking action. A separate command-line test checks invalid inputs and flags. Do not count an unexecuted browser test as a pass.
+
+## 中文速览
+
+这是一个无 AI API 依赖的界面验收工具。输入可信的本地 HTML 或本机开发地址，一次执行可以得到手机、桌面两个尺寸的原始截图、编号标注截图、JSON 检查结果，以及可直接交给编程智能体的修复说明。检查结果是可验证线索，并非整体 UX 评分或无障碍认证。
+
+## License
+
+MIT. The demo is fictional; no payment or real booking occurs.
