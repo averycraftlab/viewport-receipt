@@ -14,7 +14,7 @@ This is deliberately narrower than a design generator or coding agent. It doesn'
 
 ## Try it in 30 seconds
 
-1. Download the **[Art Direction Trials source ZIP](https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/art-direction-trials-v0.1.0-preview.zip)**, extract it, and open `index.html` in a modern browser. No API key, account, installation, or server is needed. The app and fixture work entirely offline.
+1. **[Download Art Direction Trials as one standalone HTML file](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.1.0-preview/art-direction-trials.html)** and open it directly in a modern browser. Or download the **[Art Direction Trials source ZIP](https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/art-direction-trials-v0.1.0-preview.zip)**, extract it, and open `index.html` in a modern browser. No API key, account, installation, or server is needed. The app and fixture work entirely offline.
 2. Choose two of six original directions.
 3. Switch **Content stress** to longer copy, Chinese content, an empty result, or your own headline/description. Switch real preview width to 390, 640 or 1024 CSS pixels. The panes are independent, scrollable browser frames; the scale is disclosed.
 4. Select a lane and edit color, font, title size, weight, body size, corner radius or spacing. The visual controls and editable token JSON are linked. Paste an exported token tree to restore a direction and its values.
@@ -57,14 +57,14 @@ The normalized `tokens.json` mirrors the parsed front matter; it is not a claim 
 
 ## Verify and develop
 
-This is a standalone source preview, currently distributed from a dedicated branch. To clone just this project:
+This is a standalone source preview, currently distributed from a dedicated branch. The single-file download passed the [full offline browser suite after removing all adjacent runtime files](https://github.com/averycraftlab/viewport-receipt/actions/runs/51071710231). To clone just this project:
 
 ```bash
 git clone --single-branch --branch art-direction-trials https://github.com/averycraftlab/viewport-receipt.git art-direction-trials
 cd art-direction-trials
 ```
 
-Plain HTML/CSS/JS. No runtime dependencies or third-party artwork. Open directly from disk or serve the directory from any static host.
+Plain HTML/CSS/JS. No runtime dependencies or third-party artwork. Open directly from disk or serve the directory from any static host. To generate the standalone HTML file from source, run `python scripts/build_standalone.py`.
 
 Optional browser tests:
 
