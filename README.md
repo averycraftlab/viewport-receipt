@@ -88,10 +88,27 @@ directory for every compare (or reports from earlier runs may remain on error).
   retain their canonical samples with the verified alignment.
 - Offline files may contain confidential imagery; review before sharing a report.
 
-Use alongside AI motion/video editors like [HyperFrames](https://github.com/heygen-com/hyperframes)
-or conventional editing software. CutRange Proof verifies revision boundaries
-after export, rather than generating, remaking or grading a film. It has no
-integration dependency or affiliation with those products.
+Use alongside motion/video editors or conventional editing software. HyperFrames
+[documents its own diff command](https://github.com/heygen-com/hyperframes/blob/main/docs/packages/cli.mdx#diff),
+including SSIM thresholds, frame/time range comparisons, per-segment verdicts
+and audio-offset checks. Those tools answer similarity/alignment questions.
+CutRange Proof answers a narrower question: did **any canonical decoded picture
+sample in an explicitly locked range change**? It requires a complete frame
+partition and does not use a perceptual tolerance or attempt to realign shifted
+videos. It does not replace SSIM, audio/sync checks or editorial review, and
+there is no integration dependency or affiliation.
+
+### Sound-only revisions
+
+To change sound while preserving picture, keep the video stream untouched and
+lock the whole picture timeline. For the 72-frame synthetic example, run
+`python3 cutrange.py before.mkv after.mkv --lock 0:72 --out audio-edit-proof`.
+The sound-only regression muxes the same example video with 440 Hz and 880 Hz
+tones, independently decodes the two PCM audio tracks and checks their hashes
+differ, independently compares decoded picture hashes, then requires a picture
+PASS with all 72 frames locked. A sound change itself is not a lock violation.
+This does **not** validate sound content, volume, timing or audio/video sync;
+verify those separately.
 
 ## Tests and source
 
@@ -103,6 +120,6 @@ The test suite uses the checked-in original clips:
 python3 tests/test_cli.py -v
 ```
 
-Includes pass/fail, seconds, no-lock, gap/overlap, frame-count, FPS and dimensions mismatches. All nine tests also passed in [GitHub Actions](https://github.com/averycraftlab/viewport-receipt/actions/runs/51068702060).
+Eleven CLI tests include pass/fail, seconds, no-lock, gap/overlap, frame-count, FPS and dimensions mismatches, same-count presentation timestamp shift, and an independently checked sound-only edit. See the [GitHub Actions test runs](https://github.com/averycraftlab/viewport-receipt/actions?query=branch%3Acutrange-proof).
 
 MIT · Independent open-source project.
