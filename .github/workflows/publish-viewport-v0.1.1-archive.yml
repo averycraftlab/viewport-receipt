@@ -1,0 +1,39 @@
+name: Publish Viewport Receipt v0.1.1 (source archive)
+on:
+  push:
+    branches: [publish-viewport-v0.1.1-archive]
+permissions:
+  contents: read
+jobs:
+  install-candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install from public GitHub source archive at verified commit
+        run: |
+          test "$(npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/0790c71b7d5ec77850d76b5a95f3ea1af48f21e5.tar.gz -- viewport-receipt --version)" = 0.1.1
+          npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/0790c71b7d5ec77850d76b5a95f3ea1af48f21e5.tar.gz -- viewport-receipt --help
+  publish:
+    needs: install-candidate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Release exact tested source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.1 --repo averycraftlab/viewport-receipt --target 0790c71b7d5ec77850d76b5a95f3ea1af48f21e5 --title "Viewport Receipt v0.1.1" --notes "Installable CLI from the GitHub source archive, pinned runtime dependency, executable entry point, and version/help commands. Eight CLI/browser tests passed. No npm registry publication."
+  verify-tag:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check documented public installation
+        run: |
+          test "$(npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.1.1.tar.gz -- viewport-receipt --version)" = 0.1.1
+          npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.1.1.tar.gz -- viewport-receipt --help
