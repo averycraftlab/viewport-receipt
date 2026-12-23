@@ -1,0 +1,45 @@
+name: Publish tested Viewport Receipt v0.2.0
+on:
+  push:
+    branches: [publish-viewport-v0.2.0]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8e4383a12710ec0e64b19b2a9fa061e609ccd73e
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: test "$(git rev-parse HEAD)" = '8e4383a12710ec0e64b19b2a9fa061e609ccd73e'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Generate and verify both Copy Proof examples
+        shell: bash
+        run: |
+          set +e
+          node audit.cjs copy-proof examples/copy-proof/before.json --out copy-before
+          rc=$?
+          set -e
+          test "$rc" -eq 1
+          node audit.cjs copy-proof examples/copy-proof/after.json --out copy-after
+          node -e 'const assert=require("node:assert/strict");const before=require("./copy-before/copy-proof.json"),after=require("./copy-after/copy-proof.json");assert.deepEqual(before.artifacts.flatMap(a=>a.results.map(r=>r.status)),["pass","pass","pass","stale","pass","clipped","pass","pass","hidden"]);assert.deepEqual(after.artifacts.flatMap(a=>a.results.map(r=>r.status)),Array(9).fill("pass"))'
+          mkdir -p release-assets
+          cp copy-before/copy-proof.html release-assets/copy-proof-before.html
+          cp copy-after/copy-proof.html release-assets/copy-proof-after.html
+          cp copy-before/copy-proof.json release-assets/copy-proof-before.json
+          cp copy-after/copy-proof.json release-assets/copy-proof-after.json
+          sha256sum release-assets/*
+      - name: Publish tested source and evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          test "$(node audit.cjs --version)" = '0.2.0'
+          gh release create v0.2.0 release-assets/* --repo 'averycraftlab/viewport-receipt' --target '8e4383a12710ec0e64b19b2a9fa061e609ccd73e' --title 'Viewport Receipt v0.2.0 — Copy Proof' --latest --notes 'New: Copy Proof for explicitly approved copy across static HTML design frames. Actual synthetic website/flyer/presentation example: three stale, clipped or hidden fields, repaired to nine measured passes. Reports are self-contained HTML (download and open locally) plus JSON. Scoped to trusted static local HTML and initial-frame geometry; no native PPTX, OCR, semantic truth, contrast or occlusion claims. Existing viewport audit remains available.'
