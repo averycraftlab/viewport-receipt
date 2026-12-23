@@ -151,3 +151,16 @@ Two standalone projects are available as separate source trees while their dedic
 ## License
 
 MIT. The demo is fictional; no payment or real booking occurs.
+
+## Copy Proof: keep approved copy intact across design frames
+
+A pretty redesign can still show a superseded event date, hide a required condition or drop a fact. Copy Proof checks an explicit approved-copy contract across **trusted static local HTML design frames**. Each rule names one field (CSS selector), an exact whitespace-normalized phrase and optional stale phrases. It captures fixed-size screenshots and returns a self-contained HTML review plus machine-readable JSON.
+
+```sh
+node audit.cjs copy-proof examples/copy-proof/before.json --out copy-before
+node audit.cjs copy-proof examples/copy-proof/after.json --out copy-after
+```
+
+![Copy Proof: actual browser screenshots with three flagged copy problems](docs/copy-proof/preview.webp)
+
+The fictional design-conference example compares three static HTML frames against one approved brief. The initial run checks 9 rules and flags 3 (stale date, cropped access condition, hidden access condition). All 9 measured rules pass after the targeted repairs. A non-pass returns exit 1; malformed input or capture failure returns exit 2. Copy Proof is deliberately not OCR or semantic fact-checking; it does not prove contrast, occlusion, text in artwork, browser compatibility, print fidelity or arbitrary complex CSS. It measures explicit initial-frame text geometry, disables page scripts and network requests during capture, and requires visual review before release. Use only trusted static local HTML and bundled local styles.

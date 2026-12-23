@@ -14,3 +14,17 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - name: Generate Copy Proof reports
+        run: |
+          set +e
+          node audit.cjs copy-proof examples/copy-proof/before.json --out copy-before
+          rc=$?
+          set -e
+          test "$rc" -eq 1
+          node audit.cjs copy-proof examples/copy-proof/after.json --out copy-after
+      - uses: actions/upload-artifact@v4
+        with:
+          name: copy-proof-evidence
+          path: |
+            copy-before/
+            copy-after/

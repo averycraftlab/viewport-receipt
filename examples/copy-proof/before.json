@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "title": "One brief. Three formats.",
+  "artifacts": [
+    {
+      "label": "Website",
+      "file": "website.html",
+      "width": 500,
+      "height": 560,
+      "rules": [
+        {
+          "id": "Event date",
+          "selector": "[data-copy=\"date\"]",
+          "expected": "May 21, 2027",
+          "stale": [
+            "May 18, 2027"
+          ]
+        },
+        {
+          "id": "Booth",
+          "selector": "[data-copy=\"booth\"]",
+          "expected": "Booth C08",
+          "stale": [
+            "Booth C03"
+          ]
+        },
+        {
+          "id": "Access condition",
+          "selector": "[data-copy=\"condition\"]",
+          "expected": "Registration required"
+        }
+      ]
+    },
+    {
+      "label": "Print flyer",
+      "file": "flyer.html",
+      "width": 420,
+      "height": 580,
+      "rules": [
+        {
+          "id": "Event date",
+          "selector": "[data-copy=\"date\"]",
+          "expected": "May 21, 2027",
+          "stale": [
+            "May 18, 2027"
+          ]
+        },
+        {
+          "id": "Booth",
+          "selector": "[data-copy=\"booth\"]",
+          "expected": "Booth C08",
+          "stale": [
+            "Booth C03"
+          ]
+        },
+        {
+          "id": "Access condition",
+          "selector": "[data-copy=\"condition\"]",
+          "expected": "Registration required"
+        }
+      ]
+    },
+    {
+      "label": "Presentation",
+      "file": "slide.html",
+      "width": 720,
+      "height": 470,
+      "rules": [
+        {
+          "id": "Event date",
+          "selector": "[data-copy=\"date\"]",
+          "expected": "May 21, 2027",
+          "stale": [
+            "May 18, 2027"
+          ]
+        },
+        {
+          "id": "Booth",
+          "selector": "[data-copy=\"booth\"]",
+          "expected": "Booth C08",
+          "stale": [
+            "Booth C03"
+          ]
+        },
+        {
+          "id": "Access condition",
+          "selector": "[data-copy=\"condition\"]",
+          "expected": "Registration required"
+        }
+      ]
+    }
+  ]
+}
