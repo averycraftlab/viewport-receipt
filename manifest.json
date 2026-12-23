@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "description": "Fictional static demo files from public releases; SHA-256 proves byte identity to published asset digests.",
+  "assets": [
+    {
+      "file": "demos/art-direction-trials.html",
+      "source": "https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.3.2-preview/art-direction-trials.html",
+      "sha256": "19ec5375c04f17c3c734204afc809c9c7ebc1650c470c3e3fe5dcb07ad83f8ff",
+      "bytes": 64726
+    },
+    {
+      "file": "demos/art-direction-trial-example.json",
+      "source": "https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.3.2-preview/art-direction-trial-example.json",
+      "sha256": "19e198002b32bdd460f0fc6d869f90677ed4dc5b8af95a5591335758c8547488",
+      "bytes": 1535
+    },
+    {
+      "file": "demos/pdf-proof.html",
+      "source": "https://github.com/averycraftlab/viewport-receipt/releases/download/v0.4.0/pdf-proof.html",
+      "sha256": "20d60628abb698d3ad44dc53cb1fe5e67eba81545581da5e2268072ee59a6939",
+      "bytes": 159369
+    },
+    {
+      "file": "demos/copy-review.html",
+      "source": "https://github.com/averycraftlab/viewport-receipt/releases/download/v0.3.0/copy-review-regressed.html",
+      "sha256": "5d19bdc2c2dd22dc95906c2b6624f2c263b17e46e89c9d949468ce951b3d89e7",
+      "bytes": 255284
+    },
+    {
+      "file": "demos/cutrange-proof.html",
+      "source": "https://github.com/averycraftlab/viewport-receipt/releases/download/cutrange-proof-v0.2.0-preview/cutrange-proof-required-missing.html",
+      "sha256": "8b2c9c97d6527de37e4d07ba5bf5757a2661b7ba541184eb6175d5da75c35a62",
+      "bytes": 305101
+    }
+  ]
+}

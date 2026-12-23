@@ -1,0 +1,504 @@
+<!--
+MIT License
+
+Copyright (c) 2026 Art Direction Trials contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Generated from original Art Direction Trials sources.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Audition design directions on the same real screen, edit design tokens, and export an agent-ready DESIGN.md."><title>Art Direction Trials</title><style>
+:root{--ink:#272821;--muted:#5c5e52;--line:#d8d9d1;--paper:#f3f2ed;--surface:#fff;--green:#315c46}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.45 system-ui,-apple-system,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{background:white;border:1px solid #aaa99e;border-radius:7px;padding:8px 12px;font-weight:650}button:hover{background:#eceee7}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #286c9e;outline-offset:3px}a{color:inherit}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 32px;border-bottom:1px solid var(--line);background:var(--surface);min-height:62px}.wordmark{font-weight:800;letter-spacing:-.035em;font-size:20px;text-decoration:none;display:flex;gap:8px;align-items:center}.brandmark{display:grid;place-items:center;width:29px;height:29px;border-radius:8px;background:var(--ink);color:#f2efe3;font:800 24px/1 Georgia,serif}.version,.local-pill{font:700 10px/1.2 ui-monospace,monospace;letter-spacing:.08em;color:var(--muted)}.version{border:1px solid var(--line);padding:4px 5px;border-radius:4px}.local-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#40804f;margin-right:6px}main{max-width:1650px;margin:auto;padding:30px 32px}.intro{display:grid;grid-template-columns:1.7fr 1fr;gap:30px;align-items:end;padding:12px 0 24px}.overline{font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.12em;color:var(--muted);margin:0 0 6px}.intro h1{font:500 clamp(42px,5.1vw,76px)/.98 Georgia,serif;letter-spacing:-.047em;margin:0}.intro h1 em{font-style:normal;color:#56745f}.intro p:not(.overline){max-width:710px;color:var(--muted);font-size:15px;margin:15px 0 0}.note{border-left:1px solid #b8c2b6;padding:16px 0 12px 25px}.note h2{margin:6px 0;font-size:24px;letter-spacing:-.03em}.note p:not(.overline){margin:0;font-size:13px}.toolbar{display:flex;align-items:end;gap:16px;padding:13px 16px;background:#e7e9df;border:1px solid #c5cbbd;border-radius:10px;margin-bottom:18px}.toolbar div:not(.toolbar-info){display:grid;gap:5px}.toolbar label,label,.title-group label{font:700 10px/1.2 ui-monospace,monospace;letter-spacing:.06em;color:var(--muted)}select{border:1px solid #bfc3b8;background:white;border-radius:6px;padding:8px;min-width:150px}.toolbar-info{margin-left:auto;font-size:12px;color:var(--muted);display:grid;text-align:right}.toolbar-info b{color:var(--ink)}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:18px;align-items:start}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lane{background:#fff;border:1px solid var(--line);border-radius:12px;min-width:0;overflow:hidden}.lane.active{border-color:#53765c;box-shadow:0 0 0 1px #53765c}.lane-top{display:flex;gap:9px;padding:12px;align-items:center}.lane-id{background:#33392f;color:#fff;font-weight:750;padding:10px 12px;border-radius:6px}.title-group{display:grid;gap:3px;min-width:0;flex:1}.title-group select{font-weight:700;font-size:15px;border:0;padding:0 3px;min-width:0;width:100%}.edit-lane{font-size:11px}.frame-meta{padding:8px 12px;border-top:1px solid var(--line);font:11px/1.4 ui-monospace,monospace;color:var(--muted);display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap}.frame-shell{padding:10px;background:#E8EAE4;min-height:200px}.frame-holder{position:relative;margin:auto;overflow:hidden;background:white;border:1px solid #b7bbb0;box-shadow:0 4px 12px #2528210d}.frame-holder iframe{position:absolute;top:0;left:0;transform-origin:top left;border:0;background:white}.evidence{display:grid;gap:6px;padding:12px;font-size:11px;color:var(--muted)}.evidence b{font-weight:800;color:#315c46}.warning{color:#a43e2e!important}.inspector{background:white;border:1px solid var(--line);border-radius:12px;padding:18px}.inspector-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.inspector h2{font-size:21px;letter-spacing:-.035em;margin:0}.seg{display:flex;gap:3px}.seg button{padding:6px 12px}.seg button[aria-pressed=true],.tabs button[aria-pressed=true]{color:white;background:#315c46;border-color:#315c46}.intent{color:#565c50;font-size:13px;margin:10px 0 14px;min-height:36px}.tabs{display:flex;gap:6px;margin-bottom:16px}.tabs button{font-size:12px;flex:1}.inspector h3{font-size:13px;margin:16px 0 8px}.color-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.color-field{display:grid;gap:4px;min-width:0}.color-field>span{display:flex;align-items:center;gap:5px}.color-field input[type=color]{padding:0;width:26px;height:27px;border:1px solid #c2c1b9;background:transparent;cursor:pointer;border-radius:4px;overflow:hidden}.color-field input[type=text]{min-width:0;width:100%;border:1px solid #d4d4c9;font:11px ui-monospace,monospace;padding:7px 4px;border-radius:4px;text-transform:uppercase}.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.type-grid>label{display:grid;gap:5px}.type-grid select,.type-grid input{min-width:0;width:100%;border:1px solid #d4d4c9;padding:6px;border-radius:4px;font-size:12px}.type-grid select{font-size:11px}.reset-row{margin-top:14px}.reset-row button{font-weight:500;font-size:12px}.export{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.export label{display:block;margin:12px 0 5px}.inspector textarea{border:1px solid #c6c9bf;border-radius:6px;padding:8px;resize:vertical;width:100%;font-size:12px}.inspector textarea#source-json{font:11px/1.5 ui-monospace,monospace}.export button{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:12px;text-align:left}.primary{background:var(--ink);color:white;border-color:var(--ink)}.primary:hover{background:#3a4034}.secondary{background:#fff}.hint,#export-status,.error{font-size:11px;color:var(--muted);line-height:1.45}.error{color:#a22c21}.export #export-status:empty{display:none}.export .hint{margin-bottom:0}footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:22px;margin:28px 0 0;padding:20px 0;color:var(--muted);font-size:12px}footer b{color:var(--ink);font:600 17px Georgia,serif;flex-shrink:0}[hidden]{display:none!important}
+@media(max-width:1200px){.workspace{grid-template-columns:1fr}.inspector{max-width:none}.type-grid,.color-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:740px){.top{padding:12px 16px}.wordmark{font-size:16px}.version{display:none}.local-pill{font-size:8px}main{padding:18px 14px}.intro{grid-template-columns:1fr;gap:10px}.note{padding:10px 0 10px 15px}.toolbar{flex-wrap:wrap;gap:9px}.toolbar-info{margin-left:0;text-align:left}.compare{grid-template-columns:1fr}.color-grid,.type-grid{grid-template-columns:1fr 1fr}footer{flex-direction:column}}
+
+.custom-copy{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;background:white;padding:14px;border:1px solid var(--line);border-radius:10px;margin-bottom:18px}.custom-copy label{display:grid;gap:7px}.custom-copy input,.custom-copy textarea{border:1px solid #bfc3b8;border-radius:6px;padding:8px;min-width:0;width:100%;font:14px/1.4 system-ui,sans-serif}.custom-copy textarea{resize:vertical}.custom-copy button{min-height:40px}@media(max-width:740px){.custom-copy{grid-template-columns:1fr}}
+
+.review-export{border-top:1px solid var(--line,#d9ded9);margin-top:20px;padding-top:16px}.review-export h3{margin:6px 0 8px}.review-export button:disabled{opacity:.5;cursor:not-allowed}.review-export #review-status{font-size:12px;color:#40644c;overflow-wrap:anywhere}
+
+.review-export select{width:100%;margin:5px 0 10px}
+
+.session-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;margin:-8px 0 18px;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:white}.session-bar .overline{margin-bottom:4px}.session-bar .hint{margin:4px 0 0;max-width:660px}.session-actions{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;align-items:center}.session-actions button{font-size:12px;white-space:nowrap}#trial-status{grid-column:1/-1;margin:0;font-size:12px;color:#315c46;overflow-wrap:anywhere}#trial-status:empty{display:none}#trial-status.error{color:#a22c21}@media(max-width:740px){.session-bar{grid-template-columns:1fr}.session-actions{justify-content:flex-start}.session-actions button{white-space:normal}}
+
+.review-download-link{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;margin-top:7px;padding:8px 12px;border-radius:7px;background:#315c46;color:white;font-size:12px;font-weight:650;text-decoration:none}.review-download-link:hover{background:#254936}.review-download-link[hidden]{display:none}
+
+</style></head>
+<body>
+<header class="top"><a href="#" class="wordmark" aria-label="Art Direction Trials home"><span class="brandmark" aria-hidden="true">∥</span> Art Direction Trials<span class="version">V0.3.0</span></a><span class="local-pill"><i></i> LOCAL / NO AI CALLS</span></header>
+<main>
+<section class="intro"><div><p class="overline">01 — THE DECISION BEFORE THE BUILD</p><h1>Test the taste.<br><em>Then give it to agents.</em></h1><p>Put two art directions through the exact same brief, viewport and content. Refine the one that stands up to reality. Export the design intent, not just a screenshot.</p></div><aside class="note"><p class="overline">CURRENT TRIAL</p><h2>Northline Fair</h2><p>Fictional cultural event · browse, filter, select a session. Same content and behavior in both lanes.</p></aside></section>
+<section class="toolbar" aria-label="Trial controls">
+ <div><label for="scenario">CONTENT STRESS</label><select id="scenario"><option value="standard">01 · Standard copy</option><option value="long">02 · Longer copy</option><option value="zh">03 · 中文内容</option><option value="empty">04 · Empty results</option><option value="custom">05 · Your headline</option></select></div>
+ <div><label for="viewport">REAL FRAME WIDTH</label><select id="viewport"><option value="390">390 · Phone</option><option value="640" selected>640 · Compact</option><option value="1024">1024 · Desktop</option></select></div>
+ <div class="toolbar-info"><b>Same test, two directions.</b><span>Only the edited visual contract differs. Frame scale is shown on each card.</span></div>
+</section>
+<section class="session-bar" aria-label="Editable trial file">
+ <div><p class="overline">TRIAL FILE / LOCAL JSON</p><b>Pause here. Pick up later.</b><p class="hint">Save both applied directions and notes. Open a trial to continue editing on another device; review its preference again. Unapplied drafts are not saved. The backup includes both notes and last applied custom copy, even in another case. Review before sharing.</p></div>
+ <div class="session-actions"><button id="save-trial" type="button">Save editable trial</button><button id="open-trial" type="button">Open trial JSON</button><input id="trial-file" type="file" accept=".json,application/json" hidden><button id="restore-trial" type="button" class="primary" hidden>Replace current trial</button><button id="cancel-trial" type="button" hidden>Cancel</button></div>
+ <p id="trial-status" role="status" aria-live="polite"></p>
+</section>
+<section id="custom-copy" class="custom-copy" hidden><label>Your shared headline<input id="custom-title" type="text" maxlength="160" value="A new perspective on making"></label><label>Your shared description<textarea id="custom-description" rows="2" maxlength="420">Bring your own copy to both directions before making a decision.</textarea></label><button id="apply-copy">Apply to both previews</button></section>
+<div class="workspace">
+<section class="compare" aria-label="Compare visual directions">
+ <article class="lane" id="lane-a"><header class="lane-top"><span class="lane-id">A</span><div class="title-group"><label for="preset-a">DIRECTION A</label><select id="preset-a"></select></div><button type="button" class="edit-lane" data-lane="a">Edit A</button></header><div class="frame-meta"><span class="dimensions"></span><span class="result" aria-live="polite">Rendering…</span></div><div class="frame-shell"><div class="frame-holder"><iframe title="Direction A, interactive event fixture" id="frame-a" sandbox="allow-same-origin"></iframe></div></div><div class="evidence"><span class="contrast"></span><span class="frame-note"></span></div></article>
+ <article class="lane" id="lane-b"><header class="lane-top"><span class="lane-id">B</span><div class="title-group"><label for="preset-b">DIRECTION B</label><select id="preset-b"></select></div><button type="button" class="edit-lane" data-lane="b">Edit B</button></header><div class="frame-meta"><span class="dimensions"></span><span class="result" aria-live="polite">Rendering…</span></div><div class="frame-shell"><div class="frame-holder"><iframe title="Direction B, interactive event fixture" id="frame-b" sandbox="allow-same-origin"></iframe></div></div><div class="evidence"><span class="contrast"></span><span class="frame-note"></span></div></article>
+</section>
+<aside class="inspector" aria-label="Edit and export selected direction">
+ <div class="inspector-head"><div><p class="overline">02 — REFINE A DIRECTION</p><h2 id="editing-title">Edit A</h2></div><div class="seg"><button id="choose-a" type="button" aria-pressed="true">A</button><button id="choose-b" type="button" aria-pressed="false">B</button></div></div>
+ <p id="direction-intent" class="intent"></p>
+ <div class="tabs" role="group" aria-label="Inspector view"><button id="tab-controls" aria-pressed="true">Controls</button><button id="tab-source" aria-pressed="false">Token JSON</button></div>
+ <section id="controls"><h3>Paint</h3><div id="colors" class="color-grid"></div><h3>Type &amp; rhythm</h3><div id="typography" class="type-grid"></div></section>
+ <section id="source" hidden><p class="hint">Edit any value in this draft token JSON, or paste an exported tokens.json tree, then apply. The controls, preview and exported spec all use the same state.</p><label for="source-json">TOKEN JSON</label><textarea id="source-json" spellcheck="false" rows="16"></textarea><button id="apply-json">Apply JSON to preview</button><p id="source-error" class="error" role="alert"></p></section>
+ <div class="reset-row"><button id="reset" type="button">Reset selected direction</button></div>
+ <section class="export"><p class="overline">03 — AGENT HANDOFF</p><h2>Commit the direction.</h2><label for="decision">WHY THIS DIRECTION? (OPTIONAL)</label><textarea id="decision" rows="2" placeholder="What should your agent preserve?"></textarea><button id="export-md" class="primary">Download DESIGN.md <span>&gt;</span></button><button id="export-json" class="secondary">Download tokens.json <span>&gt;</span></button><button id="export-css" class="secondary">Download tokens.css <span>&gt;</span></button><p id="export-status" aria-live="polite"></p><div class="review-export"><p class="overline">04 — DESIGN REVIEW</p><h3>Share both directions.</h3><p class="hint">One offline HTML sheet includes the applied copy, fixed frame widths, both edited directions, checks and rationale. Contains your current trial text; review before sharing.</p><label for="review-preferred">PREFERRED DIRECTION</label><select id="review-preferred"><option value="">Not decided</option><option value="a">Direction A</option><option value="b">Direction B</option></select><p id="preference-status" class="hint" aria-live="polite">Choose a preference only after reviewing both current frames.</p><button id="export-review" class="secondary" disabled>Prepare review sheet <span>&gt;</span></button><a id="review-download-link" class="review-download-link" download="art-direction-review.html" hidden>Download prepared HTML sheet <span>&gt;</span></a><p id="review-status" aria-live="polite"></p></div><p class="hint">DESIGN.md follows the documented Google Labs token front-matter structure. JSON is the same normalized token tree. No model output is evaluated here.</p></section>
+</aside>
+</div>
+<footer><b>Make a decision, not another moodboard.</b><span>Original fictional fixtures and presets. Basic contrast / horizontal overflow checks only; not a full accessibility or usability audit.</span></footer>
+</main><script>
+window.DIRECTIONS = [
+  {
+    "id": "paper-trail",
+    "name": "Paper Trail",
+    "intent": "Editorial calm, high-contrast serif titles and ruled surfaces.",
+    "tokens": {
+      "bg": "#F3EFE6",
+      "surface": "#FBF9F3",
+      "ink": "#292C24",
+      "muted": "#5F6257",
+      "accent": "#A3442E",
+      "accentInk": "#FFFFFF",
+      "line": "#CDC6B8",
+      "font": "Georgia, Times, serif",
+      "display": "Georgia, Times, serif",
+      "radius": 0,
+      "space": 24,
+      "titleSize": 42,
+      "titleWeight": 700,
+      "bodySize": 15
+    }
+  },
+  {
+    "id": "grid-current",
+    "name": "Grid Current",
+    "intent": "Technical rhythm, dense information and luminous accents.",
+    "tokens": {
+      "bg": "#121918",
+      "surface": "#1C2825",
+      "ink": "#ECF3EE",
+      "muted": "#A3B9AE",
+      "accent": "#C8F46D",
+      "accentInk": "#142018",
+      "line": "#354740",
+      "font": "system-ui, sans-serif",
+      "display": "system-ui, sans-serif",
+      "radius": 12,
+      "space": 18,
+      "titleSize": 36,
+      "titleWeight": 700,
+      "bodySize": 15
+    }
+  },
+  {
+    "id": "pebble",
+    "name": "Pebble",
+    "intent": "Gentle human-centered spacing, quiet rounded cards.",
+    "tokens": {
+      "bg": "#EDEDE8",
+      "surface": "#FFFFFF",
+      "ink": "#262D29",
+      "muted": "#58655B",
+      "accent": "#315C46",
+      "accentInk": "#FFFFFF",
+      "line": "#CDD3CC",
+      "font": "system-ui, sans-serif",
+      "display": "system-ui, sans-serif",
+      "radius": 22,
+      "space": 22,
+      "titleSize": 36,
+      "titleWeight": 650,
+      "bodySize": 15
+    }
+  },
+  {
+    "id": "form-yard",
+    "name": "Form Yard",
+    "intent": "Tactile retail atmosphere, serif typography and warm neutrals.",
+    "tokens": {
+      "bg": "#F7F2EC",
+      "surface": "#F0E8DF",
+      "ink": "#302823",
+      "muted": "#655A51",
+      "accent": "#8D4835",
+      "accentInk": "#FFFFFF",
+      "line": "#D1C2B5",
+      "font": "system-ui, sans-serif",
+      "display": "Georgia, Times, serif",
+      "radius": 4,
+      "space": 24,
+      "titleSize": 40,
+      "titleWeight": 600,
+      "bodySize": 15
+    }
+  },
+  {
+    "id": "field-notes",
+    "name": "Field Notes",
+    "intent": "Poster-like energy, bold forms and sharp geometry.",
+    "tokens": {
+      "bg": "#F1EFDC",
+      "surface": "#F9F8EB",
+      "ink": "#25281F",
+      "muted": "#535649",
+      "accent": "#1749D0",
+      "accentInk": "#FFFFFF",
+      "line": "#B9BCAC",
+      "font": "system-ui, sans-serif",
+      "display": "system-ui, sans-serif",
+      "radius": 0,
+      "space": 20,
+      "titleSize": 52,
+      "titleWeight": 800,
+      "bodySize": 15
+    }
+  },
+  {
+    "id": "stackline",
+    "name": "Stackline",
+    "intent": "Precise software product language, engineering-friendly rhythm.",
+    "tokens": {
+      "bg": "#F1F4F8",
+      "surface": "#FFFFFF",
+      "ink": "#172539",
+      "muted": "#4D6078",
+      "accent": "#315BCE",
+      "accentInk": "#FFFFFF",
+      "line": "#C8D3E0",
+      "font": "system-ui, sans-serif",
+      "display": "system-ui, sans-serif",
+      "radius": 8,
+      "space": 20,
+      "titleSize": 38,
+      "titleWeight": 700,
+      "bodySize": 15
+    }
+  }
+];
+
+</script><script>
+window.FIXTURE_CSS = "*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:var(--body-size)/1.5 var(--font);overflow-wrap:anywhere}button{font:inherit;cursor:pointer;color:inherit;min-height:40px}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px var(--space);border-bottom:1px solid var(--line)}.logo{font-weight:800;letter-spacing:-.04em;font-size:18px}.head-label,.eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted)}main{max-width:1120px;margin:auto;padding:var(--space)}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--space);align-items:stretch}.hero-content{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}h1,h2,p{margin:0}h1{font:var(--title-weight) var(--title-size)/1.04 var(--display);letter-spacing:-.045em;margin:12px 0;color:var(--ink)}.intro-copy{color:var(--muted);margin:0 0 16px}.hero-art{background:var(--accent);color:var(--accent-ink);min-height:198px;position:relative;border-radius:var(--radius);isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:17px}.hero-art:before,.hero-art:after{content:\"\";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;left:12%;top:25%;background:var(--accent-ink);opacity:.16;z-index:-1}.hero-art:after{left:34%;top:5%;width:65%;border-radius:10%;transform:rotate(35deg);opacity:.25}.hero-art small{font:700 11px/1.3 ui-monospace,monospace;letter-spacing:.08em}.hero-art strong{font:700 clamp(30px,8vw,72px)/.85 var(--display);letter-spacing:-.05em}.cta{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:var(--radius);padding:10px 14px;font-weight:700}\n.section{margin-top:calc(var(--space) * 1.3)}.section-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px}.section h2{font:700 24px/1.15 var(--display);letter-spacing:-.025em}.filters{display:flex;flex-wrap:wrap;gap:7px}.filters button{padding:6px 10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-size:12px}.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:clamp(10px,var(--space),20px);display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}.item .meta{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.06em}.item h3{font:700 18px/1.2 var(--display);margin:0;color:var(--ink)}.item p{color:var(--muted);font-size:13px}.item button{margin-top:auto;background:transparent;border:1px solid var(--line);border-radius:var(--radius);padding:7px 12px;min-height:40px;font-size:12px;font-weight:700}.item button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.empty-state{border:1px dashed var(--line);background:var(--surface);padding:var(--space);grid-column:1/-1;border-radius:var(--radius)}.empty-state h3{margin:0}.summary{border-top:1px solid var(--line);margin-top:var(--space);padding:14px 0;color:var(--muted);font-size:12px}.summary b{color:var(--ink)}\nbody[data-style=grid-current] .hero{grid-template-columns:1.25fr .75fr}body[data-style=grid-current] .item{border-left:3px solid var(--accent)}\nbody[data-style=grid-current] .hero-art:before{border-radius:0;width:90%;height:60%;transform:skewX(-21deg)}body[data-style=pebble] .hero-art:before{border-radius:50%;width:100%;transform:none;left:5%}body[data-style=form-yard] .hero-art:before{left:19%;width:55%;border-radius:48% 48% 35% 35%;opacity:.45}body[data-style=field-notes] .hero-art:before{top:7%;left:14%;opacity:.28;border-radius:0 90% 0 0}body[data-style=field-notes] .hero-art:after{border-radius:0;transform:rotate(45deg);background:var(--bg);opacity:.35}body[data-style=stackline] .hero-art:before{border-radius:0;transform:rotate(-20deg);width:60%;left:25%}body[data-style=paper-trail] .item{border:0;border-radius:0;border-top:1px solid var(--line);background:transparent}\n@media(max-width:640px){.hero,body[data-style=grid-current] .hero{grid-template-columns:1fr}.hero-art{min-height:144px}.hero-art strong{font-size:42px}.section{margin-top:var(--space)}}\n@media(max-width:420px){.cards{grid-template-columns:1fr}.hero-art{min-height:130px}h1{font-size:calc(var(--title-size) * .87)}.head-label{font-size:9px}}\n";
+
+</script><script>
+"use strict";
+(() => {
+ const $ = (id) => document.getElementById(id);
+ const clone = x => JSON.parse(JSON.stringify(x));
+ const presets = window.DIRECTIONS;
+ const reviewReady={a:false,b:false};
+ const lanes = {a: {preset:0,tokens:clone(presets[0].tokens),note:"",filter:"all",saved:[]},b:{preset:1,tokens:clone(presets[1].tokens),note:"",filter:"all",saved:[]}};
+ // One allowlisted built-in case only; never serialize or restore user copy in the URL.
+ const namedChinesePhoneCase = location.hash === "#case=zh390";
+ let active = "a", scenario=namedChinesePhoneCase?"zh":"standard", viewport=namedChinesePhoneCase?390:640, tab="controls";
+ const fields = {bg:"Background",surface:"Surface",ink:"Text",muted:"Muted text",accent:"Primary",accentInk:"On primary",line:"Border"};
+ const fontOptions = ["system-ui, sans-serif","Georgia, Times, serif","ui-monospace, monospace","Arial, sans-serif"];
+ const limits = {titleSize:[26,64],titleWeight:[400,900],bodySize:[13,20],radius:[0,30],space:[10,36]};
+ const otherFields = {font:"Body family",display:"Heading family",titleSize:"Title size (px)",titleWeight:"Title weight",bodySize:"Body size (px)",radius:"Corner (px)",space:"Gap (px)"};
+ const en={
+ name:"Northline Fair",label:"CULTURE & MAKING / 2027",eyebrow:"JUNE 18—19 · NORTH HALL",title:"Good ideas meet here.",desc:"Two days of conversation, small objects and hands-on making. A gathering for curious people.",cta:"Browse sessions",art:"18—19",artLabel:"NORTH HALL / EDITION 05",section:"Sessions",filters:["All","Talks","Workshops"],save:"Save",saved:"Saved",count:"Saved sessions",emptyTitle:"No sessions match.",emptyText:"Try a different filter or change the content case.",items:[
+ ["talk","09:30","The shape of an idea","Opening conversation about making useful things."],
+ ["workshop","11:00","Print, fold, repeat","Hands-on paper studio for complete beginners."],
+ ["talk","14:30","Objects with a story","Three makers share their creative practice."],
+ ["workshop","16:00","Build a little zine","Give a small story a physical form."]]
+ };
+ const zh={name:"北线创意市集",label:"文化与手作 / 2027",eyebrow:"6月18—19日 · 北厅",title:"让好想法在这里相遇。",desc:"两天的创意对话、艺术小物与手作体验，为保持好奇心的人而设。",cta:"浏览活动",art:"18—19",artLabel:"北厅 / 第五届",section:"活动安排",filters:["全部","讲座","工坊"],save:"收藏",saved:"已收藏",count:"已收藏活动",emptyTitle:"没有匹配的活动。",emptyText:"试试其他筛选条件或切换内容场景。",items:[
+ ["talk","09:30","一个想法的形状","关于如何创造有用之物的开场对谈。"],["workshop","11:00","印刷、折叠、重复","零基础纸艺工作坊，欢迎首次体验。"],["talk","14:30","有故事的物件","三位创作者分享他们的灵感与实践。"],["workshop","16:00","制作一本小志","将短小故事做成能被阅读的实体作品。"]]};
+ const long=clone(en);long.title="A weekend for thoughtful making, honest conversations, and unexpectedly good ideas.";long.desc="Northline is a fictional gathering for anyone who is curious about design, objects, and how working together changes our perspective. Explore an accessible introduction to each activity, from first-time makers to experienced creative practitioners.";long.items[0][2]="The shape of an idea: designing for everyday situations and unexpected constraints";long.items[1][2]="Print, fold, repeat: building a small publication from a single sheet of paper";long.items[2][3]="Three independent makers share their creative practice, the obstacles that shaped their work, and the lessons they wish someone had told them sooner.";
+ let custom = {...clone(en),title:$("custom-title").value,desc:$("custom-description").value};
+ const data=()=>scenario==="zh"?zh:scenario==="long"?long:scenario==="custom"?custom:en;
+ // A preference belongs to the actual compared inputs, not the active editing control.
+ // Keep working notes; changing a comparison only reopens the choice.
+ let preferredSnapshot=null,preferenceReopened=false,reviewURL=null,preparedSignature=null;
+ const comparisonFingerprint=()=>JSON.stringify({scenario,viewport,content:data(),lanes:["a","b"].map(k=>{const a=lanes[k];return {preset:presets[a.preset].id,tokens:Object.fromEntries(Object.keys(a.tokens).sort().map(key=>[key,a.tokens[key]])),filter:a.filter,saved:[...a.saved].sort((x,y)=>x-y)};})});
+ const reviewSignature=()=>JSON.stringify([comparisonFingerprint(),lanes.a.note,lanes.b.note,$("review-preferred").value]);
+ function clearPreparedReview(){
+  if(!reviewURL)return;
+  const oldURL=reviewURL;reviewURL=null;preparedSignature=null;
+  const link=$("review-download-link");link.hidden=true;link.removeAttribute("href");
+  // Avoid revoking a Blob immediately after the user clicks Download.
+  setTimeout(()=>URL.revokeObjectURL(oldURL),60000);
+  $("review-status").textContent="Current comparison changed. Prepare a new review sheet.";
+ }
+ function syncPreference(){
+  const select=$("review-preferred"),value=select.value;
+  if(value&&(!preferredSnapshot||preferredSnapshot.lane!==value||preferredSnapshot.fingerprint!==comparisonFingerprint())){
+   select.value="";preferredSnapshot=null;preferenceReopened=true;
+   $("preference-status").textContent="Comparison changed — please confirm a preference again. Working notes are kept.";
+  }
+  if(preparedSignature&&preparedSignature!==reviewSignature())clearPreparedReview();
+ }
+ $("review-preferred").addEventListener("change",()=>{
+  const lane=$("review-preferred").value;
+  preferredSnapshot=lane?{lane,fingerprint:comparisonFingerprint()}:null;
+  preferenceReopened=false;
+  if(preparedSignature&&preparedSignature!==reviewSignature())clearPreparedReview();
+  $("preference-status").textContent=lane?"Preference recorded for the current comparison.":"Decision open. Choose a preference after reviewing both current frames.";
+ });
+ const esc=x=>String(x).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ function normalise(v){
+  const keys=Object.keys(presets[0].tokens);
+  if(!v || typeof v!=="object" || Array.isArray(v) || Object.keys(v).length!==keys.length || keys.some(k=>!Object.prototype.hasOwnProperty.call(v,k))) throw Error("Use exactly the token keys shown in the editor.");
+  const t={};for(const k of keys){
+   const value=v[k];
+   if(k in fields){if(typeof value!=="string"||!/^#[0-9a-f]{6}$/i.test(value))throw Error(k+" must be a 6-digit hex color.");t[k]=value.toUpperCase();}
+   else if(k==="font"||k==="display"){if(!fontOptions.includes(value))throw Error(k+" must use a font family from the Controls menu.");t[k]=value;}
+   else if(k in limits){const [min,max]=limits[k];if(!Number.isInteger(value)||value<min||value>max)throw Error(k+" must be an integer between "+min+" and "+max+".");t[k]=value;}
+  }
+  return t;
+ }
+ // Portable, local-only editable session. Validate all fields before touching
+ // the current trial, and require an explicit replacement after file selection.
+ const TRIAL_MAX=1024*1024;
+ let pendingTrial=null,trialReadTicket=0;
+ const trialStatus=(message,error=false)=>{const el=$("trial-status");el.textContent=message;el.classList.toggle("error",error);};
+ const exactKeys=(v,keys)=>v&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.prototype.hasOwnProperty.call(v,k));
+ function trialSnapshot(){
+  syncPreference();
+  return {format:"art-direction-trials",version:1,scenario,viewport,active,custom:{title:custom.title,desc:custom.desc},priorPreference:$("review-preferred").value,lanes:Object.fromEntries(["a","b"].map(k=>[k,{preset:presets[lanes[k].preset].id,tokens:clone(lanes[k].tokens),note:lanes[k].note,filter:lanes[k].filter,saved:[...lanes[k].saved]}]))};
+ }
+ function validateTrial(v){
+  if(!exactKeys(v,["format","version","scenario","viewport","active","custom","priorPreference","lanes"])||v.format!=="art-direction-trials"||v.version!==1)throw Error("Not a supported Art Direction Trials session (version 1).");
+  if(!["standard","long","zh","empty","custom"].includes(v.scenario)||![390,640,1024].includes(v.viewport)||!["a","b"].includes(v.active)||!["","a","b"].includes(v.priorPreference))throw Error("Invalid scenario, frame width, lane or recorded preference.");
+  if(!exactKeys(v.custom,["title","desc"])||typeof v.custom.title!=="string"||!v.custom.title.trim()||v.custom.title.length>160||typeof v.custom.desc!=="string"||!v.custom.desc.trim()||v.custom.desc.length>420)throw Error("Invalid applied custom copy.");
+  if(!exactKeys(v.lanes,["a","b"]))throw Error("Two complete directions are required.");
+  const parsed={};
+  for(const k of ["a","b"]){
+   const a=v.lanes[k];
+   if(!exactKeys(a,["preset","tokens","note","filter","saved"])||typeof a.note!=="string"||!["all","talk","workshop"].includes(a.filter)||!Array.isArray(a.saved)||a.saved.some(x=>!Number.isInteger(x)||x<0||x>=4)||new Set(a.saved).size!==a.saved.length)throw Error("Invalid lane "+k.toUpperCase()+" state.");
+   const index=presets.findIndex(p=>p.id===a.preset);
+   if(index<0)throw Error("Unknown lane "+k.toUpperCase()+" direction.");
+   parsed[k]={preset:index,tokens:normalise(a.tokens),note:a.note,filter:a.filter,saved:[...a.saved]};
+  }
+  return {scenario:v.scenario,viewport:v.viewport,active:v.active,custom:{title:v.custom.title,desc:v.custom.desc},priorPreference:v.priorPreference,lanes:parsed};
+ }
+ function clearPending(){pendingTrial=null; $("restore-trial").hidden=true; $("cancel-trial").hidden=true;}
+ $("save-trial").addEventListener("click",()=>{
+  try{
+   const value=trialSnapshot(),contents=JSON.stringify(value,null,2)+"\n";
+   if(new Blob([contents]).size>TRIAL_MAX)throw Error("Trial exceeds the 1 MB local-file limit; shorten your notes before exporting.");
+   validateTrial(value);
+   const url=URL.createObjectURL(new Blob([contents],{type:"application/json"})),link=document.createElement("a");
+   link.href=url;link.download="art-direction-trial.json";document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   trialStatus("Saved working backup: both editable token sets, notes and last applied custom text (even in another case). Review it before sharing.");
+  }catch(err){trialStatus(err.message,true);}
+ });
+ $("open-trial").addEventListener("click",()=>{$("trial-file").value="";$("trial-file").click();});
+ $("cancel-trial").addEventListener("click",()=>{trialReadTicket++;clearPending();trialStatus("Import cancelled; current trial kept.");});
+ $("trial-file").addEventListener("change",async()=>{
+  const ticket=++trialReadTicket;clearPending();const file=$("trial-file").files?.[0];if(!file)return;trialStatus("Reading local trial…");
+  try{
+   if(file.size>TRIAL_MAX)throw Error("Choose a trial JSON file under 1 MB.");
+   const parsed=validateTrial(JSON.parse(await file.text()));
+   if(ticket!==trialReadTicket)return;
+   pendingTrial=parsed;$("restore-trial").hidden=false;$("cancel-trial").hidden=false;
+   trialStatus("Ready: "+presets[parsed.lanes.a.preset].name+" vs "+presets[parsed.lanes.b.preset].name+" · "+parsed.viewport+" CSS px · "+parsed.scenario+". Replace the current trial to continue editing.");
+  }catch(err){if(ticket===trialReadTicket){clearPending();trialStatus("Could not open trial. "+err.message+" Current trial kept.",true);}}
+ });
+ $("restore-trial").addEventListener("click",()=>{
+  if(!pendingTrial)return;
+  const next=pendingTrial;clearPending();trialReadTicket++;
+  scenario=next.scenario;viewport=next.viewport;tab="controls";
+  custom={...clone(en),title:next.custom.title,desc:next.custom.desc};
+  $("scenario").value=scenario;$("viewport").value=String(viewport);
+  $("custom-copy").hidden=scenario!=="custom";
+  $("custom-title").value=custom.title;$("custom-description").value=custom.desc;
+  $("review-preferred").value="";preferredSnapshot=null;preferenceReopened=false;
+  $("preference-status").textContent=next.priorPreference?"File's prior preference: lane "+next.priorPreference.toUpperCase()+". Review the restored frames and confirm again.":"Decision open. Review the restored frames before choosing.";
+  for(const k of ["a","b"]){lanes[k]=next.lanes[k];$("preset-"+k).value=String(lanes[k].preset);renderFixture(k);}
+  choose(next.active);updateTabs();$("review-status").textContent="";
+  trialStatus("Restored both applied directions and notes. Preference reopened for this browser.");
+ });
+ const cssVars=t=>({"bg":t.bg,surface:t.surface,ink:t.ink,muted:t.muted,accent:t.accent,"accent-ink":t.accentInk,line:t.line,font:t.font,display:t.display,radius:t.radius+"px",space:t.space+"px","title-size":t.titleSize+"px","title-weight":t.titleWeight,"body-size":t.bodySize+"px"});
+ function relLum(hex){
+  const [r,g,b]=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+  return .2126*r+.7152*g+.0722*b;
+ }
+ function contrast(a,b){const x=relLum(a),y=relLum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+ const ratios=t=>[["text/background",contrast(t.ink,t.bg)],["muted/background",contrast(t.muted,t.bg)],["text/surface",contrast(t.ink,t.surface)],["muted/surface",contrast(t.muted,t.surface)],["primary action",contrast(t.accentInk,t.accent)]];
+ function summary(k,doc){
+  const a=lanes[k],d=data(),visible=scenario==="empty"?[]:d.items.map((item,i)=>({item,i})).filter(x=>a.filter==="all"||x.item[0]===a.filter);
+  doc.querySelector(".cards").innerHTML=visible.length?visible.map(({item,i})=>'<article class="item"><span class="meta">'+esc(item[1])+' / '+esc(d.filters[item[0]==="talk"?1:2])+'</span><h3>'+esc(item[2])+'</h3><p>'+esc(item[3])+'</p><button type="button" data-save="'+i+'" aria-pressed="'+String(a.saved.includes(i))+'">'+esc(a.saved.includes(i)?d.saved:d.save)+'</button></article>').join(""):'<div class="empty-state"><h3>'+esc(d.emptyTitle)+'</h3><p>'+esc(d.emptyText)+'</p></div>';
+  doc.querySelector(".summary b").textContent=a.saved.length;
+  doc.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===a.filter)));
+ }
+ function renderFixture(k){
+  const a=lanes[k],d=data(),frame=$("frame-"+k);
+  syncPreference();reviewReady[k]=false;$("export-review").disabled=true;
+  const html='<!doctype html><html lang="'+(scenario==="zh"?"zh-CN":"en")+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+window.FIXTURE_CSS+'</style><body data-style="'+presets[a.preset].id+'"><header><b class="logo">'+esc(d.name)+'</b><span class="head-label">'+esc(d.label)+'</span></header><main><section class="hero"><div class="hero-content"><span class="eyebrow">'+esc(d.eyebrow)+'</span><h1>'+esc(d.title)+'</h1><p class="intro-copy">'+esc(d.desc)+'</p><button type="button" class="cta" data-browse>'+esc(d.cta)+' &gt;</button></div><div class="hero-art" role="img" aria-label="'+esc(d.artLabel)+'"><small>'+esc(d.artLabel)+'</small><strong>'+esc(d.art)+'</strong></div></section><section class="section" id="sessions"><div class="section-top"><h2>'+esc(d.section)+'</h2><div class="filters" role="group" aria-label="'+esc(d.section)+'">'+["all","talk","workshop"].map((f,i)=>'<button type="button" data-filter="'+f+'" aria-pressed="'+String(a.filter===f)+'">'+esc(d.filters[i])+'</button>').join("")+'</div></div><div class="cards"></div><p class="summary" aria-live="polite">'+esc(d.count)+' · <b>0</b></p></section></main></body></html>';
+  frame.onload=()=>{
+   const doc=frame.contentDocument;
+   summary(k,doc);refreshFrame(k);
+   reviewReady[k]=true;$("export-review").disabled=!Object.values(reviewReady).every(Boolean);
+   doc.addEventListener("click",event=>{
+    const b=event.target.closest("button");if(!b)return;
+    if(b.dataset.filter){a.filter=b.dataset.filter;summary(k,doc);}
+    else if(b.dataset.save!==undefined){const i=Number(b.dataset.save);a.saved=a.saved.includes(i)?a.saved.filter(v=>v!==i):[...a.saved,i];summary(k,doc);doc.querySelector('[data-save="'+i+'"]')?.focus();}
+    else if(b.hasAttribute("data-browse")) doc.getElementById("sessions").scrollIntoView({block:"start"});
+    syncPreference();paintEvidence(k);
+   });
+  };
+  frame.srcdoc=html;
+ }
+ function sizeFrame(k){
+  const article=$("lane-"+k),frame=$("frame-"+k),shell=article.querySelector(".frame-shell"),holder=article.querySelector(".frame-holder");
+  const available=Math.max(50,shell.clientWidth-22),scale=Math.min(1,available/viewport),height=viewport<=420?900:780;
+  frame.style.width=viewport+"px";frame.style.height=height+"px";frame.style.transform="scale("+scale+")";
+  holder.style.width=(viewport*scale+2)+"px";holder.style.height=(height*scale+2)+"px";
+  article.querySelector(".dimensions").textContent=viewport+" × "+height+" CSS px · "+Math.round(scale*100)+"% display";
+  requestAnimationFrame(()=>paintEvidence(k));
+ }
+ function paintEvidence(k){
+  const pane=$("lane-"+k),doc=$("frame-"+k).contentDocument;
+  if(!doc?.documentElement||!doc.querySelector("main"))return;
+  const rs=ratios(lanes[k].tokens),bad=rs.filter(x=>x[1]<4.5),width=doc.documentElement.clientWidth,overflow=doc.documentElement.scrollWidth>width+1;
+  const result=pane.querySelector(".result");
+  result.textContent=overflow?"Horizontal overflow":"No horizontal overflow";result.className="result"+(overflow?" warning":"");
+  // Only the five explicit text pair ratios are measured; no universal WCAG pass is asserted.
+  const ctr=pane.querySelector(".contrast");ctr.textContent="Text contrast: "+rs.map(x=>x[0]+" "+x[1].toFixed(2)).join(" · ");ctr.classList.toggle("warning",bad.length>0);
+  pane.querySelector(".frame-note").textContent=bad.length?bad.length+" of 5 pairs below 4.5:1; inspect in context.":"5 of 5 sampled pairs ≥ 4.5:1; not a full audit.";
+ }
+ function refreshFrame(k){
+  syncPreference();
+  const doc=$("frame-"+k).contentDocument;if(doc?.documentElement){for(const [key,val] of Object.entries(cssVars(lanes[k].tokens)))doc.documentElement.style.setProperty("--"+key,val);}
+  sizeFrame(k);paintEvidence(k);
+ }
+ function updateTabs(){
+  $("tab-controls").setAttribute("aria-pressed",String(tab==="controls"));$("tab-source").setAttribute("aria-pressed",String(tab==="source"));
+  $("controls").hidden=tab!=="controls";$("source").hidden=tab!=="source";
+ }
+ function buildControls(){
+  const t=lanes[active].tokens;
+  $("colors").innerHTML=Object.entries(fields).map(([k,label])=>'<label class="color-field">'+label+'<span><input aria-label="'+label+' color picker" type="color" data-color="'+k+'" value="'+t[k]+'"><input aria-label="'+label+' hex" type="text" maxlength="7" spellcheck="false" data-hex="'+k+'" value="'+t[k]+'"></span></label>').join("");
+  $("typography").innerHTML=Object.entries(otherFields).map(([k,label])=>'<label>'+label+(k==="font"||k==="display"?'<select data-field="'+k+'">'+fontOptions.map(f=>'<option '+(t[k]===f?'selected':'')+'>'+esc(f)+'</option>').join("")+'</select>':'<input data-field="'+k+'" type="number" min="'+limits[k][0]+'" max="'+limits[k][1]+'" step="'+(k==="titleWeight"?50:1)+'" value="'+t[k]+'">')+'</label>').join("");
+  $("source-json").value=JSON.stringify(t,null,2);
+  $("source-error").textContent="";
+ }
+ function choose(k){
+  active=k;["a","b"].forEach(l=>{$("lane-"+l).classList.toggle("active",k===l);$("choose-"+l).setAttribute("aria-pressed",String(k===l));});
+  $("editing-title").textContent="Edit "+k.toUpperCase();$("direction-intent").textContent=presets[lanes[k].preset].intent;
+  $("decision").value=lanes[k].note;$("export-status").textContent="";buildControls();
+ }
+ function updateToken(k,value){
+  const t=lanes[active].tokens;
+  const next=normalise({...t,[k]:value});
+  lanes[active].tokens=next;$("source-json").value=JSON.stringify(next,null,2);refreshFrame(active);
+ }
+ $("colors").addEventListener("input",e=>{
+  if(e.target.dataset.color){const k=e.target.dataset.color;updateToken(k,e.target.value);$("colors").querySelector('[data-hex="'+k+'"]').value=lanes[active].tokens[k];}
+  if(e.target.dataset.hex){const k=e.target.dataset.hex;if(/^#[0-9a-f]{6}$/i.test(e.target.value)){e.target.setCustomValidity("");updateToken(k,e.target.value);$("colors").querySelector('[data-color="'+k+'"]').value=lanes[active].tokens[k];}else e.target.setCustomValidity("Enter #RRGGBB");}
+ });
+ $("colors").addEventListener("change",e=>{if(e.target.dataset.hex&&!e.target.validity.valid){e.target.reportValidity();e.target.value=lanes[active].tokens[e.target.dataset.hex];e.target.setCustomValidity("");}});
+ $("typography").addEventListener("input",e=>{
+  const k=e.target.dataset.field;if(!k)return;try{updateToken(k,e.target.type==="number"?Number(e.target.value):e.target.value);e.target.setCustomValidity("");}catch(err){e.target.setCustomValidity(err.message);}
+ });
+ $("typography").addEventListener("change",e=>{if(e.target.dataset.field&&!e.target.validity.valid){e.target.reportValidity();e.target.value=lanes[active].tokens[e.target.dataset.field];e.target.setCustomValidity("");}});
+ $("tab-controls").addEventListener("click",()=>{tab="controls";updateTabs();});$("tab-source").addEventListener("click",()=>{tab="source";updateTabs();});
+ $("apply-json").addEventListener("click",()=>{
+  try{
+   const supplied=JSON.parse($("source-json").value);
+   if(supplied && supplied.colors && supplied.typography){
+    const idx=presets.findIndex(p=>p.name===supplied.name);
+    if(idx<0)throw Error("Import supports token trees exported by Art Direction Trials. Choose a known direction.");
+    const c=supplied.colors,ty=supplied.typography,px=x=>typeof x==="string"&&/^\d+px$/.test(x)?Number(x.slice(0,-2)):NaN;
+    const t=normalise({bg:c.neutral,surface:c.surface,ink:c["on-surface"],muted:c["text-muted"],accent:c.primary,accentInk:c["on-primary"],line:c.outline,font:ty["body-md"].fontFamily,display:ty["headline-display"].fontFamily,radius:px(supplied.rounded.md),space:px(supplied.spacing.base),titleSize:px(ty["headline-display"].fontSize),titleWeight:ty["headline-display"].fontWeight,bodySize:px(ty["body-md"].fontSize)});
+    lanes[active].preset=idx;lanes[active].tokens=t;$("preset-"+active).value=idx;renderFixture(active);choose(active);
+   } else {lanes[active].tokens=normalise(supplied);buildControls();refreshFrame(active);}
+   $("source-error").textContent="Applied successfully.";
+  }catch(err){$("source-error").textContent=err.message;}
+ });
+ $("reset").addEventListener("click",()=>{lanes[active].tokens=clone(presets[lanes[active].preset].tokens);buildControls();refreshFrame(active);});
+ $("decision").addEventListener("input",()=>{lanes[active].note=$("decision").value;if(preparedSignature&&preparedSignature!==reviewSignature())clearPreparedReview();});
+ $("scenario").addEventListener("change",e=>{scenario=e.target.value;$("custom-copy").hidden=scenario!=="custom";for(const l of ["a","b"]){lanes[l].filter="all";lanes[l].saved=[];renderFixture(l);}});
+ $("apply-copy").addEventListener("click",()=>{custom={...clone(en),title:$("custom-title").value.trim()||en.title,desc:$("custom-description").value.trim()||en.desc};for(const l of ["a","b"]){lanes[l].filter="all";lanes[l].saved=[];renderFixture(l);}});
+ $("viewport").addEventListener("change",e=>{viewport=Number(e.target.value);syncPreference();for(const l of ["a","b"])sizeFrame(l);});
+ for(const l of ["a","b"]){
+  const select=$("preset-"+l);select.innerHTML=presets.map((p,i)=>'<option value="'+i+'">'+esc(p.name)+'</option>').join("");select.value=lanes[l].preset;
+  select.addEventListener("change",()=>{lanes[l].preset=Number(select.value);lanes[l].tokens=clone(presets[lanes[l].preset].tokens);renderFixture(l);if(l===active)choose(l);});
+  $("choose-"+l).addEventListener("click",()=>choose(l));document.querySelector('[data-lane="'+l+'"]').addEventListener("click",()=>choose(l));
+  new ResizeObserver(()=>sizeFrame(l)).observe($("lane-"+l).querySelector(".frame-shell"));
+ }
+ function tree(a){
+  const t=a.tokens,p=presets[a.preset];
+  return {version:"alpha",name:p.name,description:p.intent,colors:{primary:t.accent,"on-primary":t.accentInk,neutral:t.bg,surface:t.surface,"on-surface":t.ink,"text-muted":t.muted,outline:t.line},typography:{"headline-display":{fontFamily:t.display,fontSize:t.titleSize+"px",fontWeight:t.titleWeight,lineHeight:1.04,letterSpacing:"-0.045em"},"body-md":{fontFamily:t.font,fontSize:t.bodySize+"px",fontWeight:400,lineHeight:1.5},"label-sm":{fontFamily:t.font,fontSize:"11px",fontWeight:700,lineHeight:1.5},"headline-md":{fontFamily:t.display,fontSize:"24px",fontWeight:700,lineHeight:1.15},"headline-sm":{fontFamily:t.display,fontSize:"18px",fontWeight:700,lineHeight:1.2}},rounded:{md:t.radius+"px"},spacing:{base:t.space+"px",sm:"8px",md:"12px"},motion:{"state-change":{duration:"0ms",timingFunction:"linear"}},components:{"page":{backgroundColor:"{colors.neutral}",textColor:"{colors.on-surface}",padding:"{spacing.base}"},"metadata":{textColor:"{colors.text-muted}",typography:"{typography.label-sm}"},"button-primary":{backgroundColor:"{colors.primary}",textColor:"{colors.on-primary}",rounded:"{rounded.md}",padding:"10px"},"card":{backgroundColor:"{colors.surface}",textColor:"{colors.on-surface}",rounded:"{rounded.md}"}}};
+ }
+ function yaml(obj,depth=0){
+  const indent="  ".repeat(depth);
+  return Object.entries(obj).map(([k,v])=>v && typeof v==="object"?indent+k+":\n"+yaml(v,depth+1):indent+k+": "+JSON.stringify(v)).join("\n");
+ }
+ // Character references are parsed as text, not as new Markdown syntax.
+ // Preserve the whole designer rationale without silently stripping or truncating it.
+ function literalMarkdown(value){
+  const entities={"&":"&amp;","<":"&lt;",">":"&gt;"};
+  return value.replace(/[\u0009-\u000D\u0021-\u002F\u003A-\u0040\u005B-\u0060\u007B-\u007E]/g,c=>entities[c]||("&#"+c.charCodeAt(0)+";"))
+   .replace(/^ +| +$/g,spaces=>"&#32;".repeat(spaces.length));
+ }
+ function markdown(a){
+  const tr=tree(a),p=presets[a.preset],n=a.note.trim()?literalMarkdown(a.note):"";
+  return ["---",yaml(tr),"---","","# "+p.name,"","## Overview",p.intent,n?"Designer decision: "+n:"Use this direction as a reference, adapting it to the requirements of the actual product.","","## Colors","Use primary for the main action with on-primary text. Neutral is the page background; surface is the card fill. On-surface and text-muted distinguish primary and secondary text. Use outline for dividers. Verify contrast if a color is applied in a new pairing.","","## Typography","Use headline-display for the main heading, headline-md for major sections, headline-sm for card headings, body-md for content and label-sm for supplementary metadata. Do not let the large title dominate a narrow layout.","","## Layout","Apply the base gap to main padding and major groups. Stack the large hero columns at compact widths and use one card column at phone widths. Preserve reading order, especially when copy expands or changes language.","","## Elevation & Depth","Separate content through tone, rules and hierarchy rather than relying on heavy shadows.","","## Shapes","Use rounded.md consistently for generic surfaces and action controls. "+({ "paper-trail":"For editorial cards use top rules and no fill.", "grid-current":"Use a compact grid and restrained accent borders.", "pebble":"Favor visibly rounded surfaces and softened edges.", "form-yard":"Keep forms simple with warm shapes and subtle radius.", "field-notes":"Use strong rectangular geometry and a concentrated accent.", "stackline":"Maintain precise modular panels and technical hierarchy."}[p.id])+" Keep decorative geometry subordinate to actual text.","","## Motion & Micro-interaction","State changes are immediate. Keep visible focus and reduce nonessential motion.","","## Voice & Content Strategy","Use short action labels and accurate content. Allow translations and long content to wrap. Empty states explain the next step. Use actual dates and labels instead of inventing information.","","## Components","Primary buttons use the primary and on-primary pair. Cards use a surface or transparent variant where the direction calls for ruled editorial content. Preserve interactive semantics, visible state and readable text.","","## Do's and Don'ts","- Do keep all user-provided facts and functional interaction requirements.","- Do test the rendered result with normal, long and localized content at real viewport widths.","- Do verify any new contrast combinations and check keyboard navigation.","- Don't treat the fixture as a production site or use its fictional content in a real product.","- Don't claim the exported design system guarantees the quality of AI-generated UI.",""].join("\n");
+ }
+ function download(name,contents,type,review=false){const blob=new Blob([contents],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);if(review)$("review-status").textContent="Downloaded both directions and their current applied content.";else $("export-status").textContent="Downloaded "+name+" for direction "+active.toUpperCase()+".";}
+
+ // Freeze an offline review sheet from the two rendered, current fixture DOMs.
+ // The recipient's browser re-renders these static frames rather than receiving a screenshot.
+ function reviewSheet(){
+  syncPreference();
+  const d=data(),height=viewport<=420?900:780,preferred=$("review-preferred").value;
+  const snapshots=["a","b"].map(k=>{
+   const a=lanes[k],doc=$("frame-"+k).contentDocument,p=presets[a.preset],t=a.tokens;
+   if(!reviewReady[k]||!doc?.querySelector("main")||doc.querySelector("h1")?.textContent!==d.title||doc.body.dataset.style!==p.id||doc.defaultView.innerWidth!==viewport||doc.defaultView.innerHeight!==height||Object.entries(cssVars(t)).some(([key,value])=>doc.documentElement.style.getPropertyValue("--"+key)!==String(value)))throw Error("The frames are updating. Try again after the previews finish.");
+   const checks=ratios(t),contentWidth=doc.documentElement.clientWidth,overflow=doc.documentElement.scrollWidth>contentWidth+1;
+   const snapshot=doc.documentElement.cloneNode(true);
+   // Static only; copied content came from our own escaped, script-free fixture.
+   snapshot.querySelectorAll("script,iframe,object,embed").forEach(node=>node.remove());
+   snapshot.querySelectorAll("button").forEach(b=>{b.tabIndex=-1;b.setAttribute("aria-disabled","true")});
+   return {k,a,p,t,checks,overflow,contentWidth,html:"<!doctype html>"+snapshot.outerHTML};
+  });
+  const caseName=$("scenario").selectedOptions[0].textContent,statesEqual=snapshots[0].a.filter===snapshots[1].a.filter&&JSON.stringify([...snapshots[0].a.saved].sort())===JSON.stringify([...snapshots[1].a.saved].sort());
+  const css=`*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#e9e9e3;color:#1d2622;font:15px/1.55 system-ui,sans-serif}main{max-width:1260px;padding:40px 26px 54px;margin:auto}header{border-bottom:1px solid #9da9a0;padding-bottom:22px;margin-bottom:25px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.15em;color:#456855;text-transform:uppercase}h1{font-size:clamp(36px,6vw,65px);line-height:1.02;letter-spacing:-.055em;margin:8px 0 10px}h2{font-size:27px;line-height:1.13;margin:0;letter-spacing:-.035em}h3{font-size:14px;margin:19px 0 8px}p{margin:5px 0;color:#52635a}.case{padding:12px 15px;border:1px solid #b5bfb7;border-radius:9px;background:#f9faf6;text-align:left}.case strong{font-size:22px;display:block}.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:#fcfcf8;border:1px solid #b8c2b9;border-radius:12px;overflow:hidden;min-width:0}.card.selected{border:2px solid #21664a}.heading{padding:18px 19px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.tag{font-size:11px;letter-spacing:.08em;background:#daeadc;color:#1f5739;padding:4px 7px;border-radius:3px}.stage{background:#e2e7de;margin:0 12px;border:1px solid #cbd5cb;border-radius:6px;padding:10px;display:flex;justify-content:center;overflow:hidden}.holder{position:relative;flex:0 0 auto}.holder iframe{position:absolute;left:0;top:0;transform-origin:top left;border:0;background:white;display:block;pointer-events:none}.body{padding:13px 19px 22px}.evidence{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0 15px}.chip{background:#e7efe4;color:#31583c;padding:4px 8px;border-radius:4px;font-size:11px;font-weight:700}.review{background:#f9e4d1;color:#8a4927}.pairs{display:grid;grid-template-columns:1fr 1fr;gap:6px;font:12px ui-monospace,monospace;color:#405147}.pairs span{overflow-wrap:anywhere}.rationale{white-space:pre-wrap;overflow-wrap:anywhere;background:#edeee8;padding:12px 13px;border-radius:5px;color:#26372e;font-size:13px;min-height:52px}.palette{display:flex;gap:5px;flex-wrap:wrap}.swatch{height:31px;width:31px;border:1px solid #0002;border-radius:3px}.token-row{display:flex;gap:6px;flex-wrap:wrap;color:#475d50;font-size:12px;margin-top:8px}details{border-top:1px solid #d1dcd1;margin-top:17px;padding-top:10px}summary{cursor:pointer;font-weight:700;font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf0e9;border-radius:4px;padding:12px;font:12px/1.5 ui-monospace,monospace}.foot{border-top:1px solid #aab6ad;margin-top:24px;padding-top:13px;font-size:12px}.scope{margin:0 0 16px;font-size:12px}@media(max-width:720px){main{padding:23px 12px 35px}.comparison{grid-template-columns:1fr}.heading{padding:15px}.body{padding:12px 15px 19px}.case{text-align:left}.stage{margin:0 7px}.pairs{grid-template-columns:1fr 1fr}}`;
+  const script="(()=>{const fit=()=>{document.querySelectorAll('.stage').forEach(stage=>{const h=stage.querySelector('.holder'),f=h.querySelector('iframe'),w=Number(f.getAttribute('width')),v=Number(f.getAttribute('height')),s=Math.min(1,Math.max(1,stage.clientWidth-20)/w);h.style.width=w*s+'px';h.style.height=v*s+'px';f.style.transform='scale('+s+')';stage.parentElement.querySelector('.scale').textContent=' · '+Math.round(s*100)+'% display'})};addEventListener('resize',fit);fit()})();";
+  return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Art Direction Trials — Review sheet</title><style>'+css+'</style><main><header><div><div class="eyebrow">Art Direction Trials / Design Review</div><h1>Two directions.<br>One decision.</h1><p>Applied copy, independent art direction and measured evidence.</p></div><div class="case"><span class="eyebrow">'+esc(caseName)+'</span><strong>'+viewport+' × '+height+' CSS px</strong><p>'+(preferred?'Preferred lane '+preferred.toUpperCase():(preferenceReopened?'Decision open — comparison changed':'Decision open'))+' · static offline review</p></div></header><p class="scope">'+(statesEqual?'Both lanes have the same filter and saved session state.':'Interaction states differ between lanes; compare like for like before deciding.')+' Previews re-render the initial frame, not screenshots; system fonts and scrollbars can differ on other devices. Horizontal overflow compares document scroll width to actual content width.</p><div class="comparison">'+snapshots.map(({k,a,p,t,checks,overflow,contentWidth,html})=>{const lane=k.toUpperCase(),bad=checks.filter(x=>x[1]<4.5).length;return '<section class="card '+(k===preferred?'selected':'')+'"><div class="heading"><div><div class="eyebrow">Direction '+lane+'</div><h2>'+esc(p.name)+'</h2><p>'+esc(p.intent)+'</p></div>'+(k===preferred?'<span class="tag">Preferred</span>':'')+'</div><div class="stage"><div class="holder"><iframe title="Static frame '+lane+'" sandbox="" width="'+viewport+'" height="'+height+'" style="width:'+viewport+'px;height:'+height+'px" srcdoc="'+esc(html)+'"></iframe></div></div><div class="body"><p>'+viewport+' × '+height+' CSS px<span class="scale"></span> · source content width '+contentWidth+' CSS px · filter: '+esc(a.filter)+' · saved '+a.saved.length+'</p><div class="evidence"><span class="chip'+(overflow?' review':'')+'">'+(overflow?'Horizontal overflow':'No horizontal overflow')+'</span><span class="chip'+(bad?' review':'')+'">'+(5-bad)+'/5 sampled text pairs ≥ 4.5:1</span></div><div class="pairs">'+checks.map(x=>'<span>'+esc(x[0])+': '+x[1].toFixed(2)+':1</span>').join("")+'</div><h3>Designer rationale</h3><div class="rationale" id="rationale-'+k+'">'+esc(a.note||"No rationale entered.")+'</div><h3>Design tokens</h3><div class="palette">'+Object.entries(fields).map(([key,label])=>'<span class="swatch" style="background:'+t[key]+'" title="'+esc(label+' '+t[key])+'" aria-label="'+esc(label+' '+t[key])+'"></span>').join("")+'</div><div class="token-row"><span>Title '+t.titleSize+' px / '+t.titleWeight+'</span><span>· Body '+t.bodySize+' px</span><span>· Radius '+t.radius+' px</span><span>· Gap '+t.space+' px</span></div><details><summary>Complete token tree · JSON</summary><pre id="tokens-'+k+'">'+esc(JSON.stringify(tree(a),null,2))+'</pre></details><details><summary>Agent handoff · DESIGN.md</summary><pre id="design-'+k+'">'+esc(markdown(a))+'</pre></details></div></section>'}).join("")+'</div><div class="foot">Local static review generated from Art Direction Trials. The fixture is fictional. Sampled contrast and overflow are not a full accessibility or design quality audit. This is not evidence of model compliance or production implementation. No server or external assets are needed. Review your content before sharing.</div></main><scr'+'ipt>'+script+'</scr'+'ipt></html>';
+ }
+ $("export-review").addEventListener("click",()=>{
+  try{
+   const contents=reviewSheet();clearPreparedReview();
+   reviewURL=URL.createObjectURL(new Blob([contents],{type:"text/html;charset=utf-8"}));preparedSignature=reviewSignature();
+   const link=$("review-download-link");link.href=reviewURL;link.hidden=false;
+   $("review-status").textContent="Review prepared. Use the download link below the Prepare button to save the current HTML sheet.";
+  }catch(err){clearPreparedReview();$("review-status").textContent=err.message;}
+ });
+ $("review-download-link").addEventListener("click",e=>{
+  if(!preparedSignature||preparedSignature!==reviewSignature()){e.preventDefault();clearPreparedReview();return;}
+  $("review-status").textContent="Download requested. Check your browser’s downloads; the prepared link stays available.";
+ });
+ $("export-md").addEventListener("click",()=>download("DESIGN.md",markdown(lanes[active]),"text/markdown;charset=utf-8"));
+ $("export-json").addEventListener("click",()=>download("tokens.json",JSON.stringify(tree(lanes[active]),null,2)+"\n","application/json"));
+ $("export-css").addEventListener("click",()=>download("tokens.css",":root {\n"+Object.entries(cssVars(lanes[active].tokens)).map(([k,v])=>"  --"+k+": "+v+";").join("\n")+"\n}\n","text/css"));
+ $("scenario").value=scenario;$("viewport").value=String(viewport);
+ choose("a");renderFixture("a");renderFixture("b");
+})();
+
+</script></body></html>

@@ -1,0 +1,58 @@
+{
+  "format": "art-direction-trials",
+  "version": 1,
+  "scenario": "zh",
+  "viewport": 390,
+  "active": "b",
+  "custom": {
+    "title": "A new perspective on making",
+    "desc": "Bring your own copy to both directions before making a decision."
+  },
+  "priorPreference": "b",
+  "lanes": {
+    "a": {
+      "preset": "paper-trail",
+      "tokens": {
+        "bg": "#F3EFE6",
+        "surface": "#FBF9F3",
+        "ink": "#292C24",
+        "muted": "#5F6257",
+        "accent": "#A3442E",
+        "accentInk": "#FFFFFF",
+        "line": "#CDC6B8",
+        "font": "Georgia, Times, serif",
+        "display": "Georgia, Times, serif",
+        "radius": 0,
+        "space": 24,
+        "titleSize": 42,
+        "titleWeight": 700,
+        "bodySize": 15
+      },
+      "note": "Editorial rhythm, but the Chinese headline wraps at this width.",
+      "filter": "all",
+      "saved": []
+    },
+    "b": {
+      "preset": "grid-current",
+      "tokens": {
+        "bg": "#121918",
+        "surface": "#1C2825",
+        "ink": "#ECF3EE",
+        "muted": "#A3B9AE",
+        "accent": "#C8F46D",
+        "accentInk": "#142018",
+        "line": "#354740",
+        "font": "system-ui, sans-serif",
+        "display": "system-ui, sans-serif",
+        "radius": 12,
+        "space": 18,
+        "titleSize": 36,
+        "titleWeight": 700,
+        "bodySize": 15
+      },
+      "note": "Keep the complete phrase together in this captured browser; verify again when opening on another device.",
+      "filter": "all",
+      "saved": []
+    }
+  }
+}
