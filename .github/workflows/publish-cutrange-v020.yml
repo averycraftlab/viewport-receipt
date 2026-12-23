@@ -1,0 +1,45 @@
+name: Publish CutRange v0.2.0 preview
+on:
+  push:
+    branches: [cutrange-v020-release-stage]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'badb0ec1b12a9be9328ddecf964e5ec0ca7ecb5d'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Verify CLI and generate real reports
+        run: |
+          python3 tests/test_cli.py -v
+          mkdir -p release-assets
+          set +e
+          python3 cutrange.py examples/baseline.mkv examples/baseline.mkv --lock 0:24 --allow 24:48 --lock 48:72 --require-change 24:36 --require-change 36:48 --out missing
+          rc=$?
+          set -e
+          test "$rc" = 1
+          python3 cutrange.py examples/baseline.mkv examples/positive.mkv --lock 0:24 --allow 24:48 --lock 48:72 --require-change 24:36 --require-change 36:48 --out pass
+          python3 - <<'PY'
+          import json
+          a=json.load(open("missing/report.json"));b=json.load(open("pass/report.json"))
+          assert a["status"]=="FAIL" and a["untouched_required_count"]==2 and a["unauthorized_count"]==0
+          assert b["status"]=="PASS" and b["untouched_required_count"]==0 and b["unauthorized_count"]==0
+          assert [w["changed_count"] for w in b["required_windows"]]==[12,12]
+          PY
+          cp missing/report.html release-assets/cutrange-proof-required-missing.html
+          cp pass/report.html release-assets/cutrange-proof-required-pass.html
+          cp missing/report.json release-assets/cutrange-proof-required-missing.json
+          cp pass/report.json release-assets/cutrange-proof-required-pass.json
+          sha256sum release-assets/* > release-assets/SHA256SUMS.txt
+      - name: Publish verified prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create cutrange-proof-v0.2.0-preview release-assets/* --target 'badb0ec1b12a9be9328ddecf964e5ec0ca7ecb5d' --prerelease --latest=false --title 'CutRange Proof v0.2.0 · Requested picture changes' --notes 'Adds an opt-in required-picture-change gate for each explicit edit window. A no-op fails when required windows remain untouched, even with zero lock violations. Default picture-lock and sound-only behavior remain unchanged. This detects observed canonical picture differences, not creative correctness or audio quality. Includes actual offline reports and JSON from lossless synthetic fixtures; 20 CLI regression tests gate this release.'
