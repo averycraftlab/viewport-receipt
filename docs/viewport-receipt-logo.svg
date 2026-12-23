@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Viewport Receipt</title>
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="#164E35"/>
+  <rect x="15" y="12" width="34" height="40" rx="5" fill="none" stroke="#F1F7EE" stroke-width="3"/>
+  <path d="M15 21h34M22 16.5h4M22 30h9M22 36h7M22 43h9" fill="none" stroke="#F1F7EE" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m33 37 4.8 4.8 8.2-10" fill="none" stroke="#A7E8A8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

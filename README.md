@@ -1,5 +1,7 @@
 # Viewport Receipt
 
+<img src="docs/viewport-receipt-logo.svg" alt="Viewport Receipt project mark" width="56" height="56">
+
 **Your AI built a beautiful screen. Did it survive a 360px viewport?**
 
 A small, local-first browser audit for AI-generated interfaces. Feed it your trusted local HTML or dev-server URL. Get reproducible screenshots, numbered evidence and an agent-ready repair brief at desktop and mobile widths. No AI API key or telemetry.
@@ -18,7 +20,7 @@ In the checked demo run, the broken page generated 17 mobile and 16 desktop find
 
 ## Try it in two minutes
 
-Requirements: Node.js 20+ and Chromium (Playwright-managed or your compatible installed binary). Clone this repository.
+Requirements: Node.js 20+ and Chromium (Playwright-managed or your compatible installed binary). The local CLI requires no account, payment card, or AI API key. There is no hosted-service usage quota for local HTML audits. Clone this repository.
 
 ```sh
 git clone https://github.com/averycraftlab/viewport-receipt.git viewport-receipt
