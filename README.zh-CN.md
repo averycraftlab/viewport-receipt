@@ -10,7 +10,7 @@ Viewport Receipt 是一套本地优先的设计验收工具，面向使用 AI �
 
 ## 先体验，不安装
 
-[下载 Design Proof Lab（ZIP）](https://github.com/averycraftlab/viewport-receipt/archive/64d7cbe012fbcdd22b614830f2136d9f961e4149.zip)，解压后用浏览器打开根目录的 `index.html`。可以比较设计方向、查看真实修订回归报告和 PDF 交付证据、检查视频锁定区间。无需账号或安装；目前是离线演示，不是托管网站。
+[下载 Design Proof Lab（ZIP）](https://github.com/averycraftlab/viewport-receipt/archive/9246c837c092eb0f51f1959257ce7c4c770dc033.zip)，解压后用浏览器打开根目录的 `index.html`。可以比较设计方向、查看真实修订回归报告和 PDF 交付证据、检查视频锁定区间。无需账号或安装；目前是离线演示，不是托管网站。
 
 | 设计阶段 | 实际可体验的证据 |
 | --- | --- |
@@ -91,7 +91,7 @@ node audit.cjs pdf-proof docs/export-boundary/pdf-contract.json --out final-pdf-
 
 ## 两个独立设计工具预览
 
-- **[Art Direction Trials](https://github.com/averycraftlab/viewport-receipt/tree/art-direction-trials)**：同一真实测试内容上比较 6 种原创设计方向，切换中英文长文案、视口和 token，保存可继续编辑的试验并导出 DESIGN.md。72 个受控浏览器组合经过测试，不等于模型遵守设计规范的实测排行。[下载单文件预览](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.3.2-preview/art-direction-trials.html)；部分自动浏览器下载测试仍存在间歇失败，详见项目说明。
+- **[Art Direction Trials](https://github.com/averycraftlab/viewport-receipt/tree/art-direction-trials)**：同一真实测试内容上比较 6 种原创设计方向，切换中英文长文案、视口和 token，保存可继续编辑的试验并导出 DESIGN.md。72 个受控浏览器组合经过测试，不等于模型遵守设计规范的实测排行。[下载单文件预览](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.3.3-preview/art-direction-trials.html)；支持不下载、直接在新标签页查看当前评审报告；浏览器下载启动仍存在间歇失败，详见项目说明。
 - **[CutRange Proof](https://github.com/averycraftlab/viewport-receipt/tree/cutrange-proof)**：基于匹配时间线的逐帧画面证据，找出 AI 视频修订中锁定范围被改动、指定修订范围没有发生帧变化的问题。[实际未改动失败报告](https://github.com/averycraftlab/viewport-receipt/releases/download/cutrange-proof-v0.2.0-preview/cutrange-proof-required-missing.html)。不评价声音或画面美感。
 
 两者均为同一仓库中独立源码预览，拥有各自的项目说明、MIT 许可和案例。
