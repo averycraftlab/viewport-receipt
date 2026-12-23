@@ -146,7 +146,7 @@ The browser integration tests exercise the deliberately broken and repaired page
 Two standalone projects are available as separate source trees while their dedicated repositories are being prepared. They are independent of Viewport Receipt; each has its own README, MIT license and reproducible examples.
 
 - [Art Direction Trials](https://github.com/averycraftlab/viewport-receipt/tree/art-direction-trials) — compare original art directions on the same real content and viewport, tune tokens, and export spec-valid DESIGN.md. Browser-tested across 72 controlled combinations; not a model-adherence benchmark. [Download the single-file offline demo](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.1-preview/art-direction-trials.html). [Download a two-direction offline review sheet example](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.1-preview/art-direction-review-example.html).
-- [CutRange Proof](https://github.com/averycraftlab/viewport-receipt/tree/cutrange-proof) — check revised video against locked frame ranges and inspect matched-frame evidence in an offline HTML report. Verified on synthetic positive and negative fixtures; no aesthetic or rights certification.
+- [CutRange Proof](https://github.com/averycraftlab/viewport-receipt/tree/cutrange-proof) — verify locked picture ranges and detect untouched requested edit windows. [View the actual no-op failure report](https://github.com/averycraftlab/viewport-receipt/releases/download/cutrange-proof-v0.2.0-preview/cutrange-proof-required-missing.html). Local matched-frame evidence; no aesthetic, audio or rights assessment.
 
 ## License
 
