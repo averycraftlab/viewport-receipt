@@ -59,6 +59,8 @@ npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archi
 
 The initial npm execution can fetch the GitHub source and its runtime dependency. The audit itself never installs a browser. Local HTML audits remain offline; a URL audit follows the network restrictions described below.
 
+[Cold-start verification on a clean Node 22 runner](https://github.com/averycraftlab/viewport-receipt/actions/runs/51216262501): installed from the public v0.1.1 archive without cloning, ran the real Chromium audit on the synthetic example with all four actions at both widths, and validated screenshots, JSON and repair brief. An intentionally wrong final expectation returned exit 1 with the first three steps passing and last failing at both widths. The positive fixture had zero findings for the implemented checks; this is not general UX certification.
+
 ## Audit your own project
 
 ```sh
