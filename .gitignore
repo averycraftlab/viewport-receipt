@@ -1,5 +1,0 @@
-.browser/
-.chrome-cache/
-.lint-cache/
-__pycache__/
-*.zip
