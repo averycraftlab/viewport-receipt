@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "title": "Print-only omission · controlled flyer",
+  "artifacts": [
+    {
+      "label": "control",
+      "file": "control.html",
+      "width": 420,
+      "height": 580,
+      "rules": [
+        {
+          "id": "Event date",
+          "selector": "[data-copy=\"date\"]",
+          "expected": "May 21, 2027",
+          "match": "exact"
+        },
+        {
+          "id": "Booth",
+          "selector": "[data-copy=\"booth\"]",
+          "expected": "Booth C08",
+          "match": "exact"
+        },
+        {
+          "id": "Access condition",
+          "selector": "[data-copy=\"condition\"]",
+          "expected": "Registration required",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "label": "negative",
+      "file": "negative.html",
+      "width": 420,
+      "height": 580,
+      "rules": [
+        {
+          "id": "Event date",
+          "selector": "[data-copy=\"date\"]",
+          "expected": "May 21, 2027",
+          "match": "exact"
+        },
+        {
+          "id": "Booth",
+          "selector": "[data-copy=\"booth\"]",
+          "expected": "Booth C08",
+          "match": "exact"
+        },
+        {
+          "id": "Access condition",
+          "selector": "[data-copy=\"condition\"]",
+          "expected": "Registration required",
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

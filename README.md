@@ -208,3 +208,18 @@ change, establish a new baseline rather than comparing mismatched contracts.
 中文：设计智能体迭代时把原需求与验收项固定下来。新版不能通过删掉检查项
 或修改预期来制造“通过”。同一合同分别实测两版 HTML，标明修复、回归、
 待检查与保持通过的字段，并给出真实前后截图；不代替视觉审查。
+
+
+### A passing design canvas is not a passing PDF
+
+The existing screen checks can pass while print CSS removes an approved line
+from the exported file. In this controlled fictional flyer, both HTML screens
+look identical and pass 3/3 checks; the control PDF contains the required access
+condition, while the negative PDF is missing it from page 1. Both have one page,
+the same dimensions, and the same other two facts.
+
+![Actual screen and exported PDF page evidence](docs/export-boundary/preview.webp)
+
+[See the actual PDFs, text evidence and reproducible example](docs/export-boundary/README.md).
+The demonstration is intentionally separate from Copy Proof and Copy Review:
+those commands have not been extended to general PDF or print preflight.
