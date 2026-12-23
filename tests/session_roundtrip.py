@@ -2,7 +2,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright, TimeoutError
-import copy,json,os
+import copy,json,os,hashlib,time
 ROOT=Path(__file__).resolve().parents[1]
 title='Test <img src=x onerror="alert(1)"> 中文'
 note_a='First direction < & 中文\n'+('Keep the hierarchy. ' * 108)
@@ -24,8 +24,8 @@ def assert_frames(app,expected_title):
         assert app.frame_locator('#frame-'+k).locator('h1').inner_text()==expected_title
 
 with sync_playwright() as p, TemporaryDirectory() as tmp:
-    folder=Path(tmp);classic=os.environ.get('ART_CLASSIC_SCROLLBARS')=='1'
-    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox']+(['--disable-features=OverlayScrollbar'] if classic else []),ignore_default_args=['--hide-scrollbars'] if classic else None)
+    folder=Path(tmp);downloads=folder/"downloads";downloads.mkdir();classic=os.environ.get('ART_CLASSIC_SCROLLBARS')=='1'
+    browser=p.chromium.launch(downloads_path=downloads,executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox']+(['--disable-features=OverlayScrollbar'] if classic else []),ignore_default_args=['--hide-scrollbars'] if classic else None)
     for source,target in [('index.html','art-direction-trials.html'),('art-direction-trials.html','index.html')]:
         source_ctx=browser.new_context(viewport={'width':1440,'height':1000},offline=True,accept_downloads=True)
         app=source_ctx.new_page();app.goto((ROOT/source).as_uri())
@@ -102,14 +102,39 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
         if classic:
             assert any(f['client']<f['inner'] for f in state['frame']),state
         assert all(f['inner']==390 for f in state['frame']),state
+        app.locator('#export-review').click()
+        app.locator('#review-download-link').wait_for(state='visible')
+        link=app.locator('#review-download-link')
+        def prepared():
+            try:
+                actual=link.evaluate("async e=>({filename:e.download,content:await (await fetch(e.href)).text()})")
+                return {'filename':actual['filename'],'chars':len(actual['content']),'sha256':hashlib.sha256(actual['content'].encode()).hexdigest(),'browser':browser.version,'valid': 'Grid Current' in actual['content'] and 'source content width' in actual['content']}
+            except Exception as e:
+                return {'error':str(e),'browser':browser.version}
+        a_events=[];b_events=[];pw_events=[]
+        page_session=ctx.new_cdp_session(app);global_session=browser.new_browser_cdp_session()
+        for event in ['Page.downloadWillBegin','Page.downloadProgress']:
+            page_session.on(event,lambda payload,event=event:a_events.append([event,payload]))
+        for event in ['Browser.downloadWillBegin','Browser.downloadProgress']:
+            global_session.on(event,lambda payload,event=event:b_events.append([event,payload]))
+        app.on('download',lambda d:pw_events.append(d.suggested_filename))
+        page_session.send('Page.enable')
+        def files():
+            return {str(f.relative_to(downloads)):(f.stat().st_size, hashlib.sha256(f.read_bytes()).hexdigest()) for f in downloads.rglob('*') if f.is_file()}
+        prior=files()
         try:
-            app.locator('#export-review').click()
-            app.locator('#review-download-link').wait_for(state='visible')
             with app.expect_download(timeout=10000) as dl: app.locator('#review-download-link').click()
         except TimeoutError:
-            print("DOWNLOAD FAILED",json.dumps(diagnostics(),ensure_ascii=False),'errors',errors,flush=True)
+            after=files();delta={k:v for k,v in after.items() if prior.get(k)!=v}
+            print('DOWNLOAD FAILED',json.dumps({'state':diagnostics(),'errors':errors,'pageEvents':a_events,'browserEvents':b_events,'playwrightEvents':pw_events,'diskDelta':delta,'prepared':prepared()},ensure_ascii=False),flush=True)
             raise
         review=folder/'review.html';dl.value.save_as(review)
+        after=files();delta={k:v for k,v in after.items() if prior.get(k)!=v}
+        file_sha=hashlib.sha256(review.read_bytes()).hexdigest()
+        artifact=prepared()
+        assert artifact.get('valid') and file_sha==artifact['sha256'],(file_sha,artifact)
+        print('ACTUAL_DOWNLOAD',json.dumps({'source':source,'target':target,'classic':classic,'pageEvents':a_events,'browserEvents':b_events,'playwrightEvents':pw_events,'diskDelta':delta,'savedSha':file_sha,'prepared':artifact},ensure_ascii=False),flush=True)
+        page_session.detach();global_session.detach()
         reader=ctx.new_page();reader.goto(review.as_uri())
         assert reader.locator('.selected h2').inner_text()=='Grid Current'
         for f in state['frame']:
