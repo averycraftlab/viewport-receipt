@@ -16,7 +16,11 @@ copy, independent editable tokens, notes, filters and saved-session states.
 Open it in a fresh source or standalone browser session and choose **Replace
 current trial** to continue editing. No account, upload or server. The file
 does not include unapplied text/JSON drafts, scroll positions or a copy of the
-app. Review the JSON before sharing: it contains your notes and applied text.
+app. **Treat the JSON as an editable working backup, not a public share file.**
+It includes both rationale notes and the last applied custom headline and
+description, even when the current comparison uses a built-in fictional
+scenario. Review the file before sending it to anyone; use the fictional
+example below for public sharing.
 
 [Download the example editable trial JSON](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.3.0-preview/art-direction-trial-example.json)
 and [the standalone studio](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.3.0-preview/art-direction-trials.html).
