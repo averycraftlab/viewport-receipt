@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "title": "One brief. Three formats.",
+  "artifacts": [
+    {
+      "label": "Website",
+      "file": "website.html",
+      "width": 500,
+      "height": 560,
+      "rules": [
+        {
+          "id": "Event date",
+          "selector": "[data-copy=\"date\"]",
+          "expected": "May 21, 2027",
+          "stale": [
+            "May 18, 2027"
+          ],
+          "match": "exact"
+        },
+        {
+          "id": "Booth",
+          "selector": "[data-copy=\"booth\"]",
+          "expected": "Booth C08",
+          "stale": [
+            "Booth C03"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "label": "Print flyer",
+      "file": "flyer-fixed.html",
+      "width": 420,
+      "height": 580,
+      "rules": [
+        {
+          "id": "Event date",
+          "selector": "[data-copy=\"date\"]",
+          "expected": "May 21, 2027",
+          "stale": [
+            "May 18, 2027"
+          ],
+          "match": "exact"
+        },
+        {
+          "id": "Booth",
+          "selector": "[data-copy=\"booth\"]",
+          "expected": "Booth C08",
+          "stale": [
+            "Booth C03"
+          ],
+          "match": "exact"
+        },
+        {
+          "id": "Access condition",
+          "selector": "[data-copy=\"condition\"]",
+          "expected": "Registration required",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "label": "Presentation",
+      "file": "slide-fixed.html",
+      "width": 720,
+      "height": 470,
+      "rules": [
+        {
+          "id": "Event date",
+          "selector": "[data-copy=\"date\"]",
+          "expected": "May 21, 2027",
+          "stale": [
+            "May 18, 2027"
+          ],
+          "match": "exact"
+        },
+        {
+          "id": "Booth",
+          "selector": "[data-copy=\"booth\"]",
+          "expected": "Booth C08",
+          "stale": [
+            "Booth C03"
+          ],
+          "match": "exact"
+        },
+        {
+          "id": "Access condition",
+          "selector": "[data-copy=\"condition\"]",
+          "expected": "Registration required",
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

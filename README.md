@@ -4,7 +4,7 @@
 
 **Your AI built a beautiful screen. Did it survive a 360px viewport? Did the approved copy survive the redesign?**
 
-A small, local-first browser audit for AI-generated interfaces. Feed it your trusted local HTML or dev-server URL. Get reproducible screenshots, numbered evidence and an agent-ready repair brief at desktop and mobile widths. No AI API key or telemetry. Now includes [Copy Proof](#copy-proof-keep-approved-copy-intact-across-design-frames), a cross-format static HTML copy contract and visual evidence report.
+A small, local-first browser audit for AI-generated interfaces. Feed it your trusted local HTML or dev-server URL. Get reproducible screenshots, numbered evidence and an agent-ready repair brief at desktop and mobile widths. No AI API key or telemetry. Includes [Copy Review](#copy-review-keep-the-contract-fixed-while-iterating) for baseline/revision evidence and [Copy Proof](#copy-proof-keep-approved-copy-intact-across-design-frames), a cross-format static HTML copy contract and visual evidence report.
 
 ![Real 360px viewport evidence: before and after the checked synthetic booking fixture](docs/viewport-receipt-readme-hero.png)
 
@@ -48,15 +48,15 @@ node audit.cjs examples/after.html --screens audit-output/after --output audit-o
 Viewport Receipt is not published to npm. npm can install the tagged GitHub source archive in its execution cache:
 
 ```sh
-npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.2.0.tar.gz -- viewport-receipt --version
-npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.2.0.tar.gz -- viewport-receipt --help
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.3.0.tar.gz -- viewport-receipt --version
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.3.0.tar.gz -- viewport-receipt --help
 ```
 
 You can use a compatible installed Chromium or Chrome by setting `CHROMIUM_PATH` to its executable path. Otherwise install the matching Playwright-managed Chromium explicitly:
 
 ```sh
 npm exec --yes --package=playwright@1.66.1 -- playwright install chromium
-npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.2.0.tar.gz -- viewport-receipt /path/to/index.html
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.3.0.tar.gz -- viewport-receipt /path/to/index.html
 ```
 
 The initial npm execution can fetch the GitHub source and its runtime dependency. The audit itself never installs a browser. Local HTML audits remain offline; a URL audit follows the network restrictions described below.
@@ -154,7 +154,7 @@ MIT. The demo is fictional; no payment or real booking occurs.
 
 ## Copy Proof: keep approved copy intact across design frames
 
-A pretty redesign can still show a superseded event date, hide a required condition or drop a fact. Copy Proof checks an explicit approved-copy contract across **trusted static local HTML design frames**. Each rule names one field (CSS selector), a whitespace-normalized expected phrase and optional stale phrases. On the current main branch (not the historical v0.2.0 tag), rules default to `"match": "contains"`; add `"match": "exact"` for a fixed field such as a booth ID, date, or amount. Whole-target matching rejects both a longer identifier (`Booth C080`) and a conflicting suffix (`Booth C08 — not confirmed`) when the approved field is `Booth C08`. Whitespace is collapsed and trimmed, including across inline spans; the check is case-sensitive. Known stale phrases still take priority. If a fact appears in a second caption, add a separate unique selector and rule there; Copy Proof does not scan unrelated content or text in artwork. It captures fixed-size screenshots and returns a self-contained HTML review plus machine-readable JSON.
+A pretty redesign can still show a superseded event date, hide a required condition or drop a fact. Copy Proof checks an explicit approved-copy contract across **trusted static local HTML design frames**. Each rule names one field (CSS selector), a whitespace-normalized expected phrase and optional stale phrases. Rules default to `"match": "contains"`; add `"match": "exact"` for a fixed field such as a booth ID, date, or amount. Whole-target matching rejects both a longer identifier (`Booth C080`) and a conflicting suffix (`Booth C08 — not confirmed`) when the approved field is `Booth C08`. Whitespace is collapsed and trimmed, including across inline spans; the check is case-sensitive. Known stale phrases still take priority. If a fact appears in a second caption, add a separate unique selector and rule there; Copy Proof does not scan unrelated content or text in artwork. It captures fixed-size screenshots and returns a self-contained HTML review plus machine-readable JSON.
 
 ```sh
 node audit.cjs copy-proof examples/copy-proof/before.json --out copy-before
@@ -164,3 +164,47 @@ node audit.cjs copy-proof examples/copy-proof/after.json --out copy-after
 ![Copy Proof: actual browser screenshots with three flagged copy problems](docs/copy-proof/preview.webp)
 
 The fictional design-conference example compares three static HTML frames against one approved brief. The initial run checks 9 rules and flags 3 (stale date, cropped access condition, hidden access condition). All 9 measured rules pass after the targeted repairs. A non-pass returns exit 1; malformed input or capture failure returns exit 2. Copy Proof is deliberately not OCR or semantic fact-checking; it does not prove contrast, occlusion, text in artwork, browser compatibility, print fidelity or arbitrary complex CSS. It measures explicit initial-frame text geometry, disables page scripts and network requests during capture, and requires visual review before release. Use only trusted static local HTML and bundled local styles.
+
+
+## Copy Review: keep the contract fixed while iterating
+
+A repair can look better while silently removing an approved field or weakening
+the check that would have caught it. **Copy Review** compares two trusted static
+HTML revisions against exactly the same approved contract. It refuses to compare
+if a labeled artifact, frame dimensions, rule ID, selector, expected phrase,
+match mode or stale phrases change. File paths and ordering may differ; labels,
+field IDs and the meaningful rule definitions must stay fixed.
+
+```sh
+node audit.cjs copy-review examples/copy-proof/before.json examples/copy-proof/after.json --out review-fixed
+node audit.cjs copy-review examples/copy-proof/after.json examples/copy-proof/before.json --out review-regressed
+node audit.cjs copy-review examples/copy-proof/before.json examples/copy-proof/weakened.json --out review-drift
+```
+
+Actual synthetic results:
+
+| Revision | Resolved | Regressed | Still open | Retained | Exit |
+|---|---:|---:|---:|---:|---:|
+| Fixed | 3 | 0 | 0 | 6 | 0 |
+| Regressed | 0 | 3 | 0 | 6 | 1 |
+| Unchanged broken | 0 | 0 | 3 | 6 | 1 |
+| One approved field removed from contract | — | — | — | — | 2 (not compared) |
+
+![Actual regression comparison: reintroduced stale flyer date and clipped access condition are flagged](docs/copy-proof/revision-preview.webp)
+
+[Download the real fixed comparison](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.3.0/copy-review-fixed.html) · [regression comparison](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.3.0/copy-review-regressed.html) · [rejected contract change](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.3.0/copy-review-drift.html). Each is a standalone offline HTML file; download and open in a browser. Corresponding JSON is included in the release.
+
+Each compared result contains the original and revised browser captures,
+measured rule outcomes, and the SHA-256 of the canonical contract (not a
+signature). Frames needing attention appear first. If a contract changes,
+the report explains the difference without running a browser comparison.
+Use a new output directory for every run; existing evidence is never overwritten.
+Keep the original approved manifest and HTML safe, and check exit codes. A
+PASS only means the revised scoped checks all pass under the identical
+contract; no claims about semantic truth, quality, visual similarity,
+accessibility or print fidelity. If the approved requirements intentionally
+change, establish a new baseline rather than comparing mismatched contracts.
+
+中文：设计智能体迭代时把原需求与验收项固定下来。新版不能通过删掉检查项
+或修改预期来制造“通过”。同一合同分别实测两版 HTML，标明修复、回归、
+待检查与保持通过的字段，并给出真实前后截图；不代替视觉审查。
