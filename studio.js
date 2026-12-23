@@ -26,19 +26,30 @@
  const data=()=>scenario==="zh"?zh:scenario==="long"?long:scenario==="custom"?custom:en;
  // A preference belongs to the actual compared inputs, not the active editing control.
  // Keep working notes; changing a comparison only reopens the choice.
- let preferredSnapshot=null,preferenceReopened=false;
+ let preferredSnapshot=null,preferenceReopened=false,reviewURL=null,preparedSignature=null;
  const comparisonFingerprint=()=>JSON.stringify({scenario,viewport,content:data(),lanes:["a","b"].map(k=>{const a=lanes[k];return {preset:presets[a.preset].id,tokens:Object.fromEntries(Object.keys(a.tokens).sort().map(key=>[key,a.tokens[key]])),filter:a.filter,saved:[...a.saved].sort((x,y)=>x-y)};})});
+ const reviewSignature=()=>JSON.stringify([comparisonFingerprint(),lanes.a.note,lanes.b.note,$("review-preferred").value]);
+ function clearPreparedReview(){
+  if(!reviewURL)return;
+  const oldURL=reviewURL;reviewURL=null;preparedSignature=null;
+  const link=$("review-download-link");link.hidden=true;link.removeAttribute("href");
+  // Avoid revoking a Blob immediately after the user clicks Download.
+  setTimeout(()=>URL.revokeObjectURL(oldURL),60000);
+  $("review-status").textContent="Current comparison changed. Prepare a new review sheet.";
+ }
  function syncPreference(){
   const select=$("review-preferred"),value=select.value;
   if(value&&(!preferredSnapshot||preferredSnapshot.lane!==value||preferredSnapshot.fingerprint!==comparisonFingerprint())){
    select.value="";preferredSnapshot=null;preferenceReopened=true;
    $("preference-status").textContent="Comparison changed — please confirm a preference again. Working notes are kept.";
   }
+  if(preparedSignature&&preparedSignature!==reviewSignature())clearPreparedReview();
  }
  $("review-preferred").addEventListener("change",()=>{
   const lane=$("review-preferred").value;
   preferredSnapshot=lane?{lane,fingerprint:comparisonFingerprint()}:null;
   preferenceReopened=false;
+  if(preparedSignature&&preparedSignature!==reviewSignature())clearPreparedReview();
   $("preference-status").textContent=lane?"Preference recorded for the current comparison.":"Decision open. Choose a preference after reviewing both current frames.";
  });
  const esc=x=>String(x).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -214,7 +225,7 @@
   }catch(err){$("source-error").textContent=err.message;}
  });
  $("reset").addEventListener("click",()=>{lanes[active].tokens=clone(presets[lanes[active].preset].tokens);buildControls();refreshFrame(active);});
- $("decision").addEventListener("input",()=>{lanes[active].note=$("decision").value;});
+ $("decision").addEventListener("input",()=>{lanes[active].note=$("decision").value;if(preparedSignature&&preparedSignature!==reviewSignature())clearPreparedReview();});
  $("scenario").addEventListener("change",e=>{scenario=e.target.value;$("custom-copy").hidden=scenario!=="custom";for(const l of ["a","b"]){lanes[l].filter="all";lanes[l].saved=[];renderFixture(l);}});
  $("apply-copy").addEventListener("click",()=>{custom={...clone(en),title:$("custom-title").value.trim()||en.title,desc:$("custom-description").value.trim()||en.desc};for(const l of ["a","b"]){lanes[l].filter="all";lanes[l].saved=[];renderFixture(l);}});
  $("viewport").addEventListener("change",e=>{viewport=Number(e.target.value);syncPreference();for(const l of ["a","b"])sizeFrame(l);});
@@ -265,7 +276,18 @@
   const script="(()=>{const fit=()=>{document.querySelectorAll('.stage').forEach(stage=>{const h=stage.querySelector('.holder'),f=h.querySelector('iframe'),w=Number(f.getAttribute('width')),v=Number(f.getAttribute('height')),s=Math.min(1,Math.max(1,stage.clientWidth-20)/w);h.style.width=w*s+'px';h.style.height=v*s+'px';f.style.transform='scale('+s+')';stage.parentElement.querySelector('.scale').textContent=' · '+Math.round(s*100)+'% display'})};addEventListener('resize',fit);fit()})();";
   return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Art Direction Trials — Review sheet</title><style>'+css+'</style><main><header><div><div class="eyebrow">Art Direction Trials / Design Review</div><h1>Two directions.<br>One decision.</h1><p>Applied copy, independent art direction and measured evidence.</p></div><div class="case"><span class="eyebrow">'+esc(caseName)+'</span><strong>'+viewport+' × '+height+' CSS px</strong><p>'+(preferred?'Preferred lane '+preferred.toUpperCase():(preferenceReopened?'Decision open — comparison changed':'Decision open'))+' · static offline review</p></div></header><p class="scope">'+(statesEqual?'Both lanes have the same filter and saved session state.':'Interaction states differ between lanes; compare like for like before deciding.')+' Previews re-render the initial frame, not screenshots; system fonts and scrollbars can differ on other devices. Horizontal overflow compares document scroll width to actual content width.</p><div class="comparison">'+snapshots.map(({k,a,p,t,checks,overflow,contentWidth,html})=>{const lane=k.toUpperCase(),bad=checks.filter(x=>x[1]<4.5).length;return '<section class="card '+(k===preferred?'selected':'')+'"><div class="heading"><div><div class="eyebrow">Direction '+lane+'</div><h2>'+esc(p.name)+'</h2><p>'+esc(p.intent)+'</p></div>'+(k===preferred?'<span class="tag">Preferred</span>':'')+'</div><div class="stage"><div class="holder"><iframe title="Static frame '+lane+'" sandbox="" width="'+viewport+'" height="'+height+'" style="width:'+viewport+'px;height:'+height+'px" srcdoc="'+esc(html)+'"></iframe></div></div><div class="body"><p>'+viewport+' × '+height+' CSS px<span class="scale"></span> · source content width '+contentWidth+' CSS px · filter: '+esc(a.filter)+' · saved '+a.saved.length+'</p><div class="evidence"><span class="chip'+(overflow?' review':'')+'">'+(overflow?'Horizontal overflow':'No horizontal overflow')+'</span><span class="chip'+(bad?' review':'')+'">'+(5-bad)+'/5 sampled text pairs ≥ 4.5:1</span></div><div class="pairs">'+checks.map(x=>'<span>'+esc(x[0])+': '+x[1].toFixed(2)+':1</span>').join("")+'</div><h3>Designer rationale</h3><div class="rationale" id="rationale-'+k+'">'+esc(a.note||"No rationale entered.")+'</div><h3>Design tokens</h3><div class="palette">'+Object.entries(fields).map(([key,label])=>'<span class="swatch" style="background:'+t[key]+'" title="'+esc(label+' '+t[key])+'" aria-label="'+esc(label+' '+t[key])+'"></span>').join("")+'</div><div class="token-row"><span>Title '+t.titleSize+' px / '+t.titleWeight+'</span><span>· Body '+t.bodySize+' px</span><span>· Radius '+t.radius+' px</span><span>· Gap '+t.space+' px</span></div><details><summary>Complete token tree · JSON</summary><pre id="tokens-'+k+'">'+esc(JSON.stringify(tree(a),null,2))+'</pre></details><details><summary>Agent handoff · DESIGN.md</summary><pre id="design-'+k+'">'+esc(markdown(a))+'</pre></details></div></section>'}).join("")+'</div><div class="foot">Local static review generated from Art Direction Trials. The fixture is fictional. Sampled contrast and overflow are not a full accessibility or design quality audit. This is not evidence of model compliance or production implementation. No server or external assets are needed. Review your content before sharing.</div></main><scr'+'ipt>'+script+'</scr'+'ipt></html>';
  }
- $("export-review").addEventListener("click",()=>{try{download("art-direction-review.html",reviewSheet(),"text/html;charset=utf-8",true)}catch(err){$("review-status").textContent=err.message}});
+ $("export-review").addEventListener("click",()=>{
+  try{
+   const contents=reviewSheet();clearPreparedReview();
+   reviewURL=URL.createObjectURL(new Blob([contents],{type:"text/html;charset=utf-8"}));preparedSignature=reviewSignature();
+   const link=$("review-download-link");link.href=reviewURL;link.hidden=false;
+   $("review-status").textContent="Review prepared. Use the download link below the Prepare button to save the current HTML sheet.";
+  }catch(err){clearPreparedReview();$("review-status").textContent=err.message;}
+ });
+ $("review-download-link").addEventListener("click",e=>{
+  if(!preparedSignature||preparedSignature!==reviewSignature()){e.preventDefault();clearPreparedReview();return;}
+  $("review-status").textContent="Download requested. Check your browser’s downloads; the prepared link stays available.";
+ });
  $("export-md").addEventListener("click",()=>download("DESIGN.md",markdown(lanes[active]),"text/markdown;charset=utf-8"));
  $("export-json").addEventListener("click",()=>download("tokens.json",JSON.stringify(tree(lanes[active]),null,2)+"\n","application/json"));
  $("export-css").addEventListener("click",()=>download("tokens.css",":root {\n"+Object.entries(cssVars(lanes[active].tokens)).map(([k,v])=>"  --"+k+": "+v+";").join("\n")+"\n}\n","text/css"));

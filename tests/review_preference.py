@@ -6,7 +6,9 @@ import os
 ROOT=Path(__file__).resolve().parents[1]
 
 def export(app,ctx,path):
-    with app.expect_download() as d: app.locator("#export-review").click()
+    app.locator("#export-review").click()
+    app.locator("#review-download-link").wait_for(state="visible")
+    with app.expect_download() as d: app.locator("#review-download-link").click()
     d.value.save_as(path)
     r=ctx.new_page();r.goto(path.as_uri());return r
 
@@ -28,11 +30,14 @@ with sync_playwright() as p:
             first.close()
             app.locator("#choose-a").click()
             assert preferred.input_value()=="b"
+            assert app.locator("#review-download-link").is_visible()  # active lane change is not an export change
             color=app.locator('[data-hex="accent"]').input_value()
             app.locator('[data-hex="accent"]').fill(color)
             assert preferred.input_value()=="b"
+            assert app.locator("#review-download-link").is_visible()  # unchanged token
             app.locator("#viewport").select_option("640")
             assert preferred.input_value()=="" and "Comparison changed" in app.locator("#preference-status").inner_text()
+            assert app.locator("#review-download-link").is_hidden()
             app.locator("#scenario").select_option("long")
             second=export(app,ctx,folder/"changed.html")
             assert second.locator(".selected").count()==0 and "Decision open — comparison changed" in second.locator(".case").inner_text()
@@ -59,6 +64,10 @@ with sync_playwright() as p:
             assert final.locator(".selected").count()==1 and final.locator(".selected h2").inner_text()=="Grid Current"
             assert final.frame_locator(".holder iframe").nth(0).locator("h1").inner_text()=="New applied title"
             assert final.locator("#rationale-b").text_content()=="B worked at 390 中文."
+            app.locator("#decision").fill("Changed working note.")
+            assert app.locator("#review-download-link").is_hidden() and preferred.input_value()=="b"
+            app.locator("#export-review").click();assert app.locator("#review-download-link").is_visible()
+            preferred.select_option("a");assert app.locator("#review-download-link").is_hidden()
             assert not errors
             assert not [u for u in requests if u.startswith(("http:","https:"))]
             ctx.close()

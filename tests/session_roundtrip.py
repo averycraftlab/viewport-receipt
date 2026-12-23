@@ -103,7 +103,9 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
             assert any(f['client']<f['inner'] for f in state['frame']),state
         assert all(f['inner']==390 for f in state['frame']),state
         try:
-            with app.expect_download(timeout=4000) as dl: app.locator('#export-review').click()
+            app.locator('#export-review').click()
+            app.locator('#review-download-link').wait_for(state='visible')
+            with app.expect_download(timeout=10000) as dl: app.locator('#review-download-link').click()
         except TimeoutError:
             print("DOWNLOAD FAILED",json.dumps(diagnostics(),ensure_ascii=False),'errors',errors,flush=True)
             raise
@@ -116,6 +118,7 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
         assert reader.locator('#rationale-b').text_content()==note_b
         reader.close()
         app.locator('#choose-a').click();app.locator('[data-hex="accent"]').fill('#225566')
+        assert app.locator('#review-download-link').is_hidden()
         assert app.locator('#review-preferred').input_value()==''
         for width in [390,1440]:
             app.set_viewport_size({'width':width,'height':1000})

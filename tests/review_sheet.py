@@ -31,7 +31,9 @@ with sync_playwright() as p:
             with app.expect_download() as md_a: app.locator("#export-md").click()
             expected_a=Path(md_a.value.path()).read_text(encoding="utf-8")
             app.locator("#export-review").wait_for(state="visible")
-            with app.expect_download() as d: app.locator("#export-review").click()
+            app.locator("#export-review").click()
+            app.locator("#review-download-link").wait_for(state="visible")
+            with app.expect_download() as d: app.locator("#review-download-link").click()
             target=Path(tmp)/d.value.suggested_filename;d.value.save_as(target)
             assert target.name=="art-direction-review.html"
             assert app.url==(ROOT/source).as_uri()
@@ -73,7 +75,9 @@ with sync_playwright() as p:
     app.locator("#decision").fill("Editorial rhythm and generous spacing. At 390 px, the heading wraps; inspect the next section's vertical entry.")
     app.locator("#choose-b").click();app.locator("#decision").fill("Prefer this compact title for the Chinese phone layout. Keep the complete message together and maintain clear action contrast.")
     app.locator("#review-preferred").select_option("b")
-    with app.expect_download() as d: app.locator("#export-review").click()
+    app.locator("#export-review").click()
+    app.locator("#review-download-link").wait_for(state="visible")
+    with app.expect_download() as d: app.locator("#review-download-link").click()
     example=ROOT/"art-direction-review-example.html"
     d.value.save_as(example)
     rev=ctx.new_page();rev.goto(example.as_uri())
