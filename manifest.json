@@ -4,13 +4,13 @@
   "assets": [
     {
       "file": "demos/art-direction-trials.html",
-      "source": "https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.3.2-preview/art-direction-trials.html",
-      "sha256": "19ec5375c04f17c3c734204afc809c9c7ebc1650c470c3e3fe5dcb07ad83f8ff",
-      "bytes": 64726
+      "source": "https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.3.3-preview/art-direction-trials.html",
+      "sha256": "52770e23092938241631a3533dc2f77ef0ca971f50ef739ddbcd468ac22a1af6",
+      "bytes": 65691
     },
     {
       "file": "demos/art-direction-trial-example.json",
-      "source": "https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.3.2-preview/art-direction-trial-example.json",
+      "source": "https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.3.3-preview/art-direction-trial-example.json",
       "sha256": "19e198002b32bdd460f0fc6d869f90677ed4dc5b8af95a5591335758c8547488",
       "bytes": 1535
     },

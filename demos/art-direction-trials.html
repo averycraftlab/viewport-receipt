@@ -36,7 +36,7 @@ Generated from original Art Direction Trials sources.
 
 .session-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;margin:-8px 0 18px;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:white}.session-bar .overline{margin-bottom:4px}.session-bar .hint{margin:4px 0 0;max-width:660px}.session-actions{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;align-items:center}.session-actions button{font-size:12px;white-space:nowrap}#trial-status{grid-column:1/-1;margin:0;font-size:12px;color:#315c46;overflow-wrap:anywhere}#trial-status:empty{display:none}#trial-status.error{color:#a22c21}@media(max-width:740px){.session-bar{grid-template-columns:1fr}.session-actions{justify-content:flex-start}.session-actions button{white-space:normal}}
 
-.review-download-link{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;margin-top:7px;padding:8px 12px;border-radius:7px;background:#315c46;color:white;font-size:12px;font-weight:650;text-decoration:none}.review-download-link:hover{background:#254936}.review-download-link[hidden]{display:none}
+.review-download-link{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;margin-top:7px;padding:8px 12px;border-radius:7px;background:#315c46;color:white;font-size:12px;font-weight:650;text-decoration:none}.review-download-link:hover{background:#254936}.review-download-link[hidden],.review-open-link[hidden]{display:none}.review-open-link{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;margin-top:7px;padding:8px 12px;border:1px solid #315c46;border-radius:7px;background:transparent;color:#315c46;font-size:12px;font-weight:650;text-decoration:none}.review-open-link:hover{background:#e5f0e8}.review-open-link:focus-visible{outline:2px solid #315c46;outline-offset:2px}
 
 </style></head>
 <body>
@@ -66,7 +66,7 @@ Generated from original Art Direction Trials sources.
  <section id="controls"><h3>Paint</h3><div id="colors" class="color-grid"></div><h3>Type &amp; rhythm</h3><div id="typography" class="type-grid"></div></section>
  <section id="source" hidden><p class="hint">Edit any value in this draft token JSON, or paste an exported tokens.json tree, then apply. The controls, preview and exported spec all use the same state.</p><label for="source-json">TOKEN JSON</label><textarea id="source-json" spellcheck="false" rows="16"></textarea><button id="apply-json">Apply JSON to preview</button><p id="source-error" class="error" role="alert"></p></section>
  <div class="reset-row"><button id="reset" type="button">Reset selected direction</button></div>
- <section class="export"><p class="overline">03 — AGENT HANDOFF</p><h2>Commit the direction.</h2><label for="decision">WHY THIS DIRECTION? (OPTIONAL)</label><textarea id="decision" rows="2" placeholder="What should your agent preserve?"></textarea><button id="export-md" class="primary">Download DESIGN.md <span>&gt;</span></button><button id="export-json" class="secondary">Download tokens.json <span>&gt;</span></button><button id="export-css" class="secondary">Download tokens.css <span>&gt;</span></button><p id="export-status" aria-live="polite"></p><div class="review-export"><p class="overline">04 — DESIGN REVIEW</p><h3>Share both directions.</h3><p class="hint">One offline HTML sheet includes the applied copy, fixed frame widths, both edited directions, checks and rationale. Contains your current trial text; review before sharing.</p><label for="review-preferred">PREFERRED DIRECTION</label><select id="review-preferred"><option value="">Not decided</option><option value="a">Direction A</option><option value="b">Direction B</option></select><p id="preference-status" class="hint" aria-live="polite">Choose a preference only after reviewing both current frames.</p><button id="export-review" class="secondary" disabled>Prepare review sheet <span>&gt;</span></button><a id="review-download-link" class="review-download-link" download="art-direction-review.html" hidden>Download prepared HTML sheet <span>&gt;</span></a><p id="review-status" aria-live="polite"></p></div><p class="hint">DESIGN.md follows the documented Google Labs token front-matter structure. JSON is the same normalized token tree. No model output is evaluated here.</p></section>
+ <section class="export"><p class="overline">03 — AGENT HANDOFF</p><h2>Commit the direction.</h2><label for="decision">WHY THIS DIRECTION? (OPTIONAL)</label><textarea id="decision" rows="2" placeholder="What should your agent preserve?"></textarea><button id="export-md" class="primary">Download DESIGN.md <span>&gt;</span></button><button id="export-json" class="secondary">Download tokens.json <span>&gt;</span></button><button id="export-css" class="secondary">Download tokens.css <span>&gt;</span></button><p id="export-status" aria-live="polite"></p><div class="review-export"><p class="overline">04 — DESIGN REVIEW</p><h3>Share both directions.</h3><p class="hint">One offline HTML sheet includes the applied copy, fixed frame widths, both edited directions, checks and rationale. Contains your current trial text; review before sharing.</p><label for="review-preferred">PREFERRED DIRECTION</label><select id="review-preferred"><option value="">Not decided</option><option value="a">Direction A</option><option value="b">Direction B</option></select><p id="preference-status" class="hint" aria-live="polite">Choose a preference only after reviewing both current frames.</p><button id="export-review" class="secondary" disabled>Prepare review sheet <span>&gt;</span></button><a id="review-open-link" class="review-open-link" target="_blank" rel="noopener noreferrer" hidden>Open prepared review in new tab <span aria-hidden="true">&gt;</span></a><a id="review-download-link" class="review-download-link" download="art-direction-review.html" hidden>Download prepared HTML sheet <span>&gt;</span></a><p id="review-status" aria-live="polite"></p></div><p class="hint">DESIGN.md follows the documented Google Labs token front-matter structure. JSON is the same normalized token tree. No model output is evaluated here.</p></section>
 </aside>
 </div>
 <footer><b>Make a decision, not another moodboard.</b><span>Original fictional fixtures and presets. Basic contrast / horizontal overflow checks only; not a full accessibility or usability audit.</span></footer>
@@ -238,7 +238,7 @@ window.FIXTURE_CSS = "*{box-sizing:border-box}body{margin:0;background:var(--bg)
  function clearPreparedReview(){
   if(!reviewURL)return;
   const oldURL=reviewURL;reviewURL=null;preparedSignature=null;
-  const link=$("review-download-link");link.hidden=true;link.removeAttribute("href");
+  for(const id of ["review-open-link","review-download-link"]){const link=$(id);link.hidden=true;link.removeAttribute("href");}
   // Avoid revoking a Blob immediately after the user clicks Download.
   setTimeout(()=>URL.revokeObjectURL(oldURL),60000);
   $("review-status").textContent="Current comparison changed. Prepare a new review sheet.";
@@ -486,13 +486,17 @@ window.FIXTURE_CSS = "*{box-sizing:border-box}body{margin:0;background:var(--bg)
   try{
    const contents=reviewSheet();clearPreparedReview();
    reviewURL=URL.createObjectURL(new Blob([contents],{type:"text/html;charset=utf-8"}));preparedSignature=reviewSignature();
-   const link=$("review-download-link");link.href=reviewURL;link.hidden=false;
-   $("review-status").textContent="Review prepared. Use the download link below the Prepare button to save the current HTML sheet.";
+   for(const id of ["review-open-link","review-download-link"]){const link=$(id);link.href=reviewURL;link.hidden=false;}
+   $("review-status").textContent="Review prepared. Open it in a new tab to inspect, or use Download to save the HTML sheet.";
   }catch(err){clearPreparedReview();$("review-status").textContent=err.message;}
  });
  $("review-download-link").addEventListener("click",e=>{
   if(!preparedSignature||preparedSignature!==reviewSignature()){e.preventDefault();clearPreparedReview();return;}
-  $("review-status").textContent="Download requested. Check your browser’s downloads; the prepared link stays available.";
+  $("review-status").textContent="Download requested. If no file appears, open the prepared review instead.";
+ });
+ $("review-open-link").addEventListener("click",e=>{
+  if(!preparedSignature||preparedSignature!==reviewSignature()){e.preventDefault();clearPreparedReview();return;}
+  $("review-status").textContent="Review opening requested. If blocked, check your browser’s new-tab settings. The prepared links stay available.";
  });
  $("export-md").addEventListener("click",()=>download("DESIGN.md",markdown(lanes[active]),"text/markdown;charset=utf-8"));
  $("export-json").addEventListener("click",()=>download("tokens.json",JSON.stringify(tree(lanes[active]),null,2)+"\n","application/json"));
