@@ -6,13 +6,13 @@ A lightweight visual studio for deciding which art direction survives actual con
 
 [![Watch the 17-second real offline browser demo](docs/Art-Direction-Trials-poster.png)](docs/Art-Direction-Trials-demo.mp4)
 
-[Watch the real browser demo (MP4, 17 seconds, v0.1.0 workflow)](docs/Art-Direction-Trials-demo.mp4) · [Download the offline HTML and try it](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.0-preview/art-direction-trials.html) · [Original full workspace screenshot](docs/studio.png)
+[Watch the real browser demo (MP4, 17 seconds, v0.1.0 workflow)](docs/Art-Direction-Trials-demo.mp4) · [Download the offline HTML and try it](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.1-preview/art-direction-trials.html) · [Original full workspace screenshot](docs/studio.png)
 
 ## New in v0.2.0 preview: design review sheets
 
-**Make a choice your teammate can actually inspect.** The studio now downloads one self-contained offline review HTML with both re-rendered fixed-width frames, applied shared copy, independent visual tokens and rationale, sampled contrast/overflow evidence, and explicit preferred direction (or leave the decision open). Each direction also includes its complete token JSON and agent-ready DESIGN.md, expandable and copyable. The active editing lane is not treated as an approval. If filters or saved sessions differ, the sheet tells the reviewer the comparison states differ.
+**Make a choice your teammate can actually inspect.** The studio now downloads one self-contained offline review HTML with both re-rendered fixed-width frames, applied shared copy, independent visual tokens and rationale, sampled contrast/overflow evidence, and explicit preferred direction (or leave the decision open). Each direction also includes its complete token JSON and agent-ready DESIGN.md, expandable and copyable. The active editing lane is not treated as an approval. If filters or saved sessions differ, the sheet tells the reviewer the comparison states differ. In v0.2.1 preview, a recorded preference reopens if either compared direction, applied content, actual viewport, token values, filter or saved state changes. Working notes are retained; switching the editing lane, typing but not applying copy, or an identical token edit does not invalidate the preference. Choose a preference again after reviewing the new state. The historical v0.2.0 preview retains its original behavior; use the newer preview for current reviews.
 
-[Download the generated example review sheet](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.0-preview/art-direction-review-example.html) and open it locally. The fictional 390px Chinese case demonstrates a headline that wraps in one direction and stays together in the other in the captured browser.
+[Download the generated example review sheet](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.1-preview/art-direction-review-example.html) and open it locally. The fictional 390px Chinese case demonstrates a headline that wraps in one direction and stays together in the other in the captured browser.
 
 ![Actual offline review sheet showing both directions and design rationale](docs/review-sheet.webp)
 
@@ -26,7 +26,7 @@ This is deliberately narrower than a design generator or coding agent. It doesn'
 
 ## Try it in 30 seconds
 
-1. **[Download Art Direction Trials as one standalone HTML file](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.0-preview/art-direction-trials.html)** and open it directly in a modern browser. Or download the **[Art Direction Trials source ZIP](https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/art-direction-trials-v0.2.0-preview.zip)**, extract it, and open `index.html` in a modern browser. No API key, account, installation, or server is needed. The app and fixture work entirely offline.
+1. **[Download Art Direction Trials as one standalone HTML file](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.1-preview/art-direction-trials.html)** and open it directly in a modern browser. Or download the **[Art Direction Trials source ZIP](https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/art-direction-trials-v0.2.1-preview.zip)**, extract it, and open `index.html` in a modern browser. No API key, account, installation, or server is needed. The app and fixture work entirely offline.
 2. Choose two of six original directions.
 3. Switch **Content stress** to longer copy, Chinese content, an empty result, or your own headline/description. Switch real preview width to 390, 640 or 1024 CSS pixels. The panes are independent, scrollable browser frames; the scale is disclosed.
 4. Select a lane and edit color, font, title size, weight, body size, corner radius or spacing. The visual controls and editable token JSON are linked. Paste an exported token tree to restore a direction and its values.
@@ -129,7 +129,7 @@ Tests require Python, Playwright, Chromium, and PyYAML. Only validation needs th
 
 面向 UI 设计师与 AI 编程智能体的设计方向实验台：把**同一份真实界面内容**放入两种原创设计方向，在桌面和手机宽度下对比，切换长文案、中文文案、空状态，再调整颜色、字体、圆角与间距。确定方向后导出可编辑的 `DESIGN.md`、JSON 和 CSS 设计变量，交给你的智能体继续开发。
 
-[下载单文件 HTML](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.0-preview/art-direction-trials.html)，用浏览器打开即可，无需安装或登录。当前是固定原创示例，不是 AI 生成器，不承诺其他项目的生成质量或无障碍合规。
+[下载单文件 HTML](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.1-preview/art-direction-trials.html)，用浏览器打开即可，无需安装或登录。当前是固定原创示例，不是 AI 生成器，不承诺其他项目的生成质量或无障碍合规。
 
 ## Contribute
 

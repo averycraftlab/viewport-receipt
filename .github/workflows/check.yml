@@ -30,7 +30,9 @@ jobs:
       - name: Verify the built-in Chinese phone trial by initial URL
         run: python tests/named_trial.py
       - name: Verify actual two-direction review sheet and generate example
-        run: python tests/review_sheet.py
+        run: |
+          python tests/review_sheet.py
+          python tests/review_preference.py
       - uses: actions/upload-artifact@v4
         with:
           name: art-direction-trials-staged-standalone
