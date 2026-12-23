@@ -14,7 +14,8 @@
           "expected": "May 21, 2027",
           "stale": [
             "May 18, 2027"
-          ]
+          ],
+          "match": "exact"
         },
         {
           "id": "Booth",
@@ -22,12 +23,14 @@
           "expected": "Booth C08",
           "stale": [
             "Booth C03"
-          ]
+          ],
+          "match": "exact"
         },
         {
           "id": "Access condition",
           "selector": "[data-copy=\"condition\"]",
-          "expected": "Registration required"
+          "expected": "Registration required",
+          "match": "exact"
         }
       ]
     },
@@ -43,7 +46,8 @@
           "expected": "May 21, 2027",
           "stale": [
             "May 18, 2027"
-          ]
+          ],
+          "match": "exact"
         },
         {
           "id": "Booth",
@@ -51,12 +55,14 @@
           "expected": "Booth C08",
           "stale": [
             "Booth C03"
-          ]
+          ],
+          "match": "exact"
         },
         {
           "id": "Access condition",
           "selector": "[data-copy=\"condition\"]",
-          "expected": "Registration required"
+          "expected": "Registration required",
+          "match": "exact"
         }
       ]
     },
@@ -72,7 +78,8 @@
           "expected": "May 21, 2027",
           "stale": [
             "May 18, 2027"
-          ]
+          ],
+          "match": "exact"
         },
         {
           "id": "Booth",
@@ -80,12 +87,14 @@
           "expected": "Booth C08",
           "stale": [
             "Booth C03"
-          ]
+          ],
+          "match": "exact"
         },
         {
           "id": "Access condition",
           "selector": "[data-copy=\"condition\"]",
-          "expected": "Registration required"
+          "expected": "Registration required",
+          "match": "exact"
         }
       ]
     }

@@ -33,3 +33,33 @@ test('missing, ambiguous, split inline text and complex CSS are distinguished',a
   assert.deepEqual(r.artifacts[0].results.map(x=>x.status),['pass','missing','review','review','missing']);
  }finally{await fs.rm(temp,{recursive:true,force:true})}
 });
+test('strict fields use whole-target equality; legacy contains remains compatible',async()=>{
+ const temp=await fs.mkdtemp(path.join(os.tmpdir(),'copy-proof-strict-'));
+ try{
+  const variants=[['correct','Booth C08'],['prefix','Booth C080'],['suffix','Booth C08 — not confirmed'],['inline','  Booth <span> C08 </span>  '],['stale','Booth C03']];
+  const artifacts=[];
+  for(const [label,txt] of variants){
+   const file=label+'.html';await fs.writeFile(path.join(temp,file),'<html lang="en"><body><h1>Fieldnotes</h1><p id="booth">'+txt+'</p><p id="caption">Booth C03</p></body></html>');
+   const target={selector:'#booth',expected:'Booth C08',stale:['Booth C03']};
+   const rules=[{id:'strict',...target,match:'exact'},{id:'legacy contains',...target}];
+   if(label==='correct')rules.push({id:'independent repeated caption',selector:'#caption',expected:'Booth C08',stale:['Booth C03'],match:'exact'});
+   artifacts.push({label,file,width:400,height:400,rules});
+  }
+  const contract={version:1,title:'Strict fixed fields',artifacts};
+  const invalid=structuredClone(contract);invalid.artifacts[0].rules[0].match='expression';assert.throws(()=>validate(invalid),/optional match/);
+  const cp=path.join(temp,'contract.json'),out=path.join(temp,'output');
+  await fs.writeFile(cp,JSON.stringify(contract));
+  const result=spawnSync(process.execPath,['audit.cjs','copy-proof',cp,'--out',out],{cwd:root,encoding:'utf8'});
+  assert.equal(result.status,1,result.stderr);
+  const report=JSON.parse(await fs.readFile(path.join(out,'copy-proof.json'),'utf8'));
+  assert.deepEqual(report.artifacts.map(a=>a.results.map(x=>x.status)),[['pass','pass','stale'],['mismatch','pass'],['mismatch','pass'],['pass','pass'],['stale','stale']]);
+  assert.equal(report.artifacts[1].results[0].observed,'Booth C080');
+  assert.equal(report.artifacts[2].results[0].observed,'Booth C08 — not confirmed');
+  assert.equal(report.artifacts[3].results[0].observed,'Booth C08');
+  assert.equal(report.artifacts[1].results[1].match,'contains');
+  assert.equal(report.artifacts[1].results[0].match,'exact');
+  const html=await fs.readFile(path.join(out,'copy-proof.html'),'utf8');
+  assert.match(html,/Observed: Booth C080/);assert.match(html,/Observed: Booth C08 — not confirmed/);
+  assert.match(html,/Match: whole target/);
+ }finally{await fs.rm(temp,{recursive:true,force:true})}
+});

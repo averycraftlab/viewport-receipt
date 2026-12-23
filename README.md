@@ -154,7 +154,7 @@ MIT. The demo is fictional; no payment or real booking occurs.
 
 ## Copy Proof: keep approved copy intact across design frames
 
-A pretty redesign can still show a superseded event date, hide a required condition or drop a fact. Copy Proof checks an explicit approved-copy contract across **trusted static local HTML design frames**. Each rule names one field (CSS selector), an exact whitespace-normalized phrase and optional stale phrases. It captures fixed-size screenshots and returns a self-contained HTML review plus machine-readable JSON.
+A pretty redesign can still show a superseded event date, hide a required condition or drop a fact. Copy Proof checks an explicit approved-copy contract across **trusted static local HTML design frames**. Each rule names one field (CSS selector), a whitespace-normalized expected phrase and optional stale phrases. On the current main branch (not the historical v0.2.0 tag), rules default to `"match": "contains"`; add `"match": "exact"` for a fixed field such as a booth ID, date, or amount. Whole-target matching rejects both a longer identifier (`Booth C080`) and a conflicting suffix (`Booth C08 — not confirmed`) when the approved field is `Booth C08`. Whitespace is collapsed and trimmed, including across inline spans; the check is case-sensitive. Known stale phrases still take priority. If a fact appears in a second caption, add a separate unique selector and rule there; Copy Proof does not scan unrelated content or text in artwork. It captures fixed-size screenshots and returns a self-contained HTML review plus machine-readable JSON.
 
 ```sh
 node audit.cjs copy-proof examples/copy-proof/before.json --out copy-before
