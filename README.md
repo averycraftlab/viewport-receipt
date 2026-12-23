@@ -4,11 +4,28 @@
 
 **Your AI built a beautiful screen. Did it survive a 360px viewport? Did the approved copy survive the redesign?**
 
-A small, local-first browser audit for AI-generated interfaces. Feed it your trusted local HTML or dev-server URL. Get reproducible screenshots, numbered evidence and an agent-ready repair brief at desktop and mobile widths. No AI API key or telemetry. Includes [Copy Review](#copy-review-keep-the-contract-fixed-while-iterating) for baseline/revision evidence and [Copy Proof](#copy-proof-keep-approved-copy-intact-across-design-frames), a cross-format static HTML copy contract and visual evidence report.
+A local-first evidence kit for AI-generated interfaces and design revisions.
+Inspect trusted HTML, capture actual browser evidence, and give your coding agent
+a reproducible repair brief. Check an explicit copy contract before and after
+a redesign rather than trusting the visual result.
+
+**[Get v0.3.0](https://github.com/averycraftlab/viewport-receipt/releases/tag/v0.3.0) · [Run in your project](#try-it-in-two-minutes) · [Use the agent skill](#use-the-review-skill-in-your-coding-agent)**
 
 ![Real 360px viewport evidence: before and after the checked synthetic booking fixture](docs/viewport-receipt-readme-hero.png)
 
-[Watch the 12-second evidence demo](docs/viewport-receipt-demo.mp4) · [Social preview](docs/viewport-receipt-social-preview.png)
+[Watch the 12-second evidence demo](docs/viewport-receipt-demo.mp4) · [Download actual Copy Review report](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.3.0/copy-review-fixed.html)
+
+### See real results before installing
+
+| Your task | Actual evidence |
+|---|---|
+| Check web UI on phone and desktop | [12-second browser evidence demo](docs/viewport-receipt-demo.mp4) |
+| Verify approved copy after an AI revision | [Fixed](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.3.0/copy-review-fixed.html) · [regression](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.3.0/copy-review-regressed.html) · [rejected contract change](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.3.0/copy-review-drift.html) |
+| Understand the screen-to-PDF boundary | [Actual exported PDFs and visible omission](docs/export-boundary/README.md) (controlled demo, not a PDF checker) |
+
+Download the HTML reports and open them offline. These are real synthetic
+browser runs, not mockups. No AI API key, account, or telemetry is needed
+for the CLI. Scope and limitations are documented below.
 
 ## Real run: broken → repaired
 
@@ -145,7 +162,7 @@ The browser integration tests exercise the deliberately broken and repaired page
 
 Two standalone projects are available as separate source trees while their dedicated repositories are being prepared. They are independent of Viewport Receipt; each has its own README, MIT license and reproducible examples.
 
-- [Art Direction Trials](https://github.com/averycraftlab/viewport-receipt/tree/art-direction-trials) — compare original art directions on the same real content and viewport, tune tokens, and export spec-valid DESIGN.md. Browser-tested across 72 controlled combinations; not a model-adherence benchmark. [Download the single-file offline demo](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.1-preview/art-direction-trials.html). [Download a two-direction offline review sheet example](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.1-preview/art-direction-review-example.html).
+- [Art Direction Trials](https://github.com/averycraftlab/viewport-receipt/tree/art-direction-trials) — compare original art directions on the same real content and viewport, save editable two-direction trials, tune tokens, and export spec-valid DESIGN.md. Browser-tested across 72 controlled combinations; not a model-adherence benchmark. [Download the single-file offline demo](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.3.0-preview/art-direction-trials.html). [Download an editable trial JSON](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.3.0-preview/art-direction-trial-example.json). [Download a two-direction offline review sheet example](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.3.0-preview/art-direction-review-example.html).
 - [CutRange Proof](https://github.com/averycraftlab/viewport-receipt/tree/cutrange-proof) — verify locked picture ranges and detect untouched requested edit windows. [View the actual no-op failure report](https://github.com/averycraftlab/viewport-receipt/releases/download/cutrange-proof-v0.2.0-preview/cutrange-proof-required-missing.html). Local matched-frame evidence; no aesthetic, audio or rights assessment.
 
 ## License
