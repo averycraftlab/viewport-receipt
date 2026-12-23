@@ -6,7 +6,17 @@ A lightweight visual studio for deciding which art direction survives actual con
 
 [![Watch the 17-second real offline browser demo](docs/Art-Direction-Trials-poster.png)](docs/Art-Direction-Trials-demo.mp4)
 
-[Watch the real browser demo (MP4, 17 seconds, v0.1.0 workflow)](docs/Art-Direction-Trials-demo.mp4) · [Download the offline HTML and try it](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.1.1-preview/art-direction-trials.html) · [Original full workspace screenshot](docs/studio.png)
+[Watch the real browser demo (MP4, 17 seconds, v0.1.0 workflow)](docs/Art-Direction-Trials-demo.mp4) · [Download the offline HTML and try it](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.0-preview/art-direction-trials.html) · [Original full workspace screenshot](docs/studio.png)
+
+## New in v0.2.0 preview: design review sheets
+
+**Make a choice your teammate can actually inspect.** The studio now downloads one self-contained offline review HTML with both re-rendered fixed-width frames, applied shared copy, independent visual tokens and rationale, sampled contrast/overflow evidence, and explicit preferred direction (or leave the decision open). Each direction also includes its complete token JSON and agent-ready DESIGN.md, expandable and copyable. The active editing lane is not treated as an approval. If filters or saved sessions differ, the sheet tells the reviewer the comparison states differ.
+
+[Download the generated example review sheet](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.0-preview/art-direction-review-example.html) and open it locally. The fictional 390px Chinese case demonstrates a headline that wraps in one direction and stays together in the other in the captured browser.
+
+![Actual offline review sheet showing both directions and design rationale](docs/review-sheet.webp)
+
+This is a static *re-render*, not a pixel-identical screenshot or an interactive live app. Initial frame and independent filtered/saved state are preserved; system fonts may vary on the recipient's device. No model was evaluated, no third-party implementation was certified, and no content is uploaded. Your applied copy and rationale are included only when you explicitly download the sheet; review before sharing.
 
 ## Why this exists
 
@@ -16,7 +26,7 @@ This is deliberately narrower than a design generator or coding agent. It doesn'
 
 ## Try it in 30 seconds
 
-1. **[Download Art Direction Trials as one standalone HTML file](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.1.1-preview/art-direction-trials.html)** and open it directly in a modern browser. Or download the **[Art Direction Trials source ZIP](https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/art-direction-trials-v0.1.1-preview.zip)**, extract it, and open `index.html` in a modern browser. No API key, account, installation, or server is needed. The app and fixture work entirely offline.
+1. **[Download Art Direction Trials as one standalone HTML file](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.0-preview/art-direction-trials.html)** and open it directly in a modern browser. Or download the **[Art Direction Trials source ZIP](https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/art-direction-trials-v0.2.0-preview.zip)**, extract it, and open `index.html` in a modern browser. No API key, account, installation, or server is needed. The app and fixture work entirely offline.
 2. Choose two of six original directions.
 3. Switch **Content stress** to longer copy, Chinese content, an empty result, or your own headline/description. Switch real preview width to 390, 640 or 1024 CSS pixels. The panes are independent, scrollable browser frames; the scale is disclosed.
 4. Select a lane and edit color, font, title size, weight, body size, corner radius or spacing. The visual controls and editable token JSON are linked. Paste an exported token tree to restore a direction and its values.
@@ -45,11 +55,11 @@ The fixture can also render [Chinese content](docs/chinese.png); the exact font 
 
 ### A passing measurement can still leave a design decision
 
-![Current v0.1.1 offline browser at 390 CSS px: Paper Trail leaves 遇。 on line two while Grid Current keeps the same heading together; both report no horizontal overflow.](docs/cjk-layout-case.png)
+![Original v0.1.1 offline browser at 390 CSS px: Paper Trail leaves 遇。 on line two while Grid Current keeps the same heading together; both report no horizontal overflow.](docs/cjk-layout-case.png)
 
 Same Chinese headline, same real 390 CSS px width, both with no horizontal overflow. In this captured Chromium/Linux run (actual rendered fallback Noto Sans CJK SC), Paper Trail leaves “遇。” on a short second line; Grid Current keeps the phrase intact. For this specific copy and width, the latter is the cleaner choice if continuity of the phrase matters. Measure fit, then still look at the composition. The font, size and other preset choices differ; other platforms or copy may change the result. [Actual source and standalone measurements](docs/cjk-layout-case.json).
 
-The current source preview supports an initial-load built-in case: open its `index.html#case=zh390` (or the current standalone build with the same fragment). It starts with Paper Trail and Grid Current at 390 CSS px; no fragment or any unrecognized fragment opens the standard 640 px trial. Only this fixed fictional fixture is addressable, not your text, token edits or decision rationale. The original v0.1.1 release remains unchanged; a public hosted link is not enabled yet.
+The current source preview supports an initial-load built-in case: open its `index.html#case=zh390` (or the current standalone build with the same fragment). It starts with Paper Trail and Grid Current at 390 CSS px; no fragment or any unrecognized fragment opens the standard 640 px trial. Only this fixed fictional fixture is addressable, not your text, token edits or decision rationale. This built-in case is included in the v0.2.0 preview; a public hosted link is not enabled yet.
 
 同一中文标题、同为 390 CSS px，两栏均无横向溢出；在本次 Chromium / Noto Sans CJK SC 环境中，Paper Trail 的“遇。”被挤到第二行，Grid Current 保持一行。能放下，不等于排版合适。这是单一示例的阅读判断，不代表一种风格普遍更好。
 
@@ -65,7 +75,7 @@ The export uses the [Google Labs DESIGN.md format specification](https://github.
 npx @google/design.md@0.5.0 lint DESIGN.md
 ```
 
-The normalized `tokens.json` mirrors the parsed front matter; it is not a claim of universal Design Tokens Community Group interoperability. The studio imports its own bounded token-tree subset (known preset names, supported hex colors, built-in fonts and bounded integer dimensions), not arbitrary external DESIGN.md YAML. Decision text is exported as literal Markdown prose, not in token JSON. In v0.1.1, comparison operators, ampersands, multiline notes and Unicode are retained rather than silently removed or shortened. Markdown character references keep the original text from becoming headings, links or HTML; a Markdown renderer displays the literal rationale. Each lane retains its own note. Import restores token values, not decision prose or fixture state.
+The normalized `tokens.json` mirrors the parsed front matter; it is not a claim of universal Design Tokens Community Group interoperability. The studio imports its own bounded token-tree subset (known preset names, supported hex colors, built-in fonts and bounded integer dimensions), not arbitrary external DESIGN.md YAML. Decision text is exported as literal Markdown prose, not in token JSON. Since v0.1.1, comparison operators, ampersands, multiline notes and Unicode are retained rather than silently removed or shortened. Markdown character references keep the original text from becoming headings, links or HTML; a Markdown renderer displays the literal rationale. Each lane retains its own note. Import restores token values, not decision prose or fixture state.
 
 ## Verify and develop
 
@@ -119,7 +129,7 @@ Tests require Python, Playwright, Chromium, and PyYAML. Only validation needs th
 
 面向 UI 设计师与 AI 编程智能体的设计方向实验台：把**同一份真实界面内容**放入两种原创设计方向，在桌面和手机宽度下对比，切换长文案、中文文案、空状态，再调整颜色、字体、圆角与间距。确定方向后导出可编辑的 `DESIGN.md`、JSON 和 CSS 设计变量，交给你的智能体继续开发。
 
-[下载单文件 HTML](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.1.1-preview/art-direction-trials.html)，用浏览器打开即可，无需安装或登录。当前是固定原创示例，不是 AI 生成器，不承诺其他项目的生成质量或无障碍合规。
+[下载单文件 HTML](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.2.0-preview/art-direction-trials.html)，用浏览器打开即可，无需安装或登录。当前是固定原创示例，不是 AI 生成器，不承诺其他项目的生成质量或无障碍合规。
 
 ## Contribute
 
