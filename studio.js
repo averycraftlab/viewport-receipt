@@ -53,6 +53,68 @@
   }
   return t;
  }
+ // Portable, local-only editable session. Validate all fields before touching
+ // the current trial, and require an explicit replacement after file selection.
+ const TRIAL_MAX=1024*1024;
+ let pendingTrial=null,trialReadTicket=0;
+ const trialStatus=(message,error=false)=>{const el=$("trial-status");el.textContent=message;el.classList.toggle("error",error);};
+ const exactKeys=(v,keys)=>v&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.prototype.hasOwnProperty.call(v,k));
+ function trialSnapshot(){
+  syncPreference();
+  return {format:"art-direction-trials",version:1,scenario,viewport,active,custom:{title:custom.title,desc:custom.desc},priorPreference:$("review-preferred").value,lanes:Object.fromEntries(["a","b"].map(k=>[k,{preset:presets[lanes[k].preset].id,tokens:clone(lanes[k].tokens),note:lanes[k].note,filter:lanes[k].filter,saved:[...lanes[k].saved]}]))};
+ }
+ function validateTrial(v){
+  if(!exactKeys(v,["format","version","scenario","viewport","active","custom","priorPreference","lanes"])||v.format!=="art-direction-trials"||v.version!==1)throw Error("Not a supported Art Direction Trials session (version 1).");
+  if(!["standard","long","zh","empty","custom"].includes(v.scenario)||![390,640,1024].includes(v.viewport)||!["a","b"].includes(v.active)||!["","a","b"].includes(v.priorPreference))throw Error("Invalid scenario, frame width, lane or recorded preference.");
+  if(!exactKeys(v.custom,["title","desc"])||typeof v.custom.title!=="string"||!v.custom.title.trim()||v.custom.title.length>160||typeof v.custom.desc!=="string"||!v.custom.desc.trim()||v.custom.desc.length>420)throw Error("Invalid applied custom copy.");
+  if(!exactKeys(v.lanes,["a","b"]))throw Error("Two complete directions are required.");
+  const parsed={};
+  for(const k of ["a","b"]){
+   const a=v.lanes[k];
+   if(!exactKeys(a,["preset","tokens","note","filter","saved"])||typeof a.note!=="string"||!["all","talk","workshop"].includes(a.filter)||!Array.isArray(a.saved)||a.saved.some(x=>!Number.isInteger(x)||x<0||x>=4)||new Set(a.saved).size!==a.saved.length)throw Error("Invalid lane "+k.toUpperCase()+" state.");
+   const index=presets.findIndex(p=>p.id===a.preset);
+   if(index<0)throw Error("Unknown lane "+k.toUpperCase()+" direction.");
+   parsed[k]={preset:index,tokens:normalise(a.tokens),note:a.note,filter:a.filter,saved:[...a.saved]};
+  }
+  return {scenario:v.scenario,viewport:v.viewport,active:v.active,custom:{title:v.custom.title,desc:v.custom.desc},priorPreference:v.priorPreference,lanes:parsed};
+ }
+ function clearPending(){pendingTrial=null; $("restore-trial").hidden=true; $("cancel-trial").hidden=true;}
+ $("save-trial").addEventListener("click",()=>{
+  try{
+   const value=trialSnapshot(),contents=JSON.stringify(value,null,2)+"\n";
+   if(new Blob([contents]).size>TRIAL_MAX)throw Error("Trial exceeds the 1 MB local-file limit; shorten your notes before exporting.");
+   validateTrial(value);
+   const url=URL.createObjectURL(new Blob([contents],{type:"application/json"})),link=document.createElement("a");
+   link.href=url;link.download="art-direction-trial.json";document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   trialStatus("Saved applied trial, including both editable token sets and notes. Keep this file local or review it before sharing.");
+  }catch(err){trialStatus(err.message,true);}
+ });
+ $("open-trial").addEventListener("click",()=>{$("trial-file").value="";$("trial-file").click();});
+ $("cancel-trial").addEventListener("click",()=>{trialReadTicket++;clearPending();trialStatus("Import cancelled; current trial kept.");});
+ $("trial-file").addEventListener("change",async()=>{
+  const ticket=++trialReadTicket;clearPending();const file=$("trial-file").files?.[0];if(!file)return;trialStatus("Reading local trial…");
+  try{
+   if(file.size>TRIAL_MAX)throw Error("Choose a trial JSON file under 1 MB.");
+   const parsed=validateTrial(JSON.parse(await file.text()));
+   if(ticket!==trialReadTicket)return;
+   pendingTrial=parsed;$("restore-trial").hidden=false;$("cancel-trial").hidden=false;
+   trialStatus("Ready: "+presets[parsed.lanes.a.preset].name+" vs "+presets[parsed.lanes.b.preset].name+" · "+parsed.viewport+" CSS px · "+parsed.scenario+". Replace the current trial to continue editing.");
+  }catch(err){if(ticket===trialReadTicket){clearPending();trialStatus("Could not open trial. "+err.message+" Current trial kept.",true);}}
+ });
+ $("restore-trial").addEventListener("click",()=>{
+  if(!pendingTrial)return;
+  const next=pendingTrial;clearPending();trialReadTicket++;
+  scenario=next.scenario;viewport=next.viewport;tab="controls";
+  custom={...clone(en),title:next.custom.title,desc:next.custom.desc};
+  $("scenario").value=scenario;$("viewport").value=String(viewport);
+  $("custom-copy").hidden=scenario!=="custom";
+  $("custom-title").value=custom.title;$("custom-description").value=custom.desc;
+  $("review-preferred").value="";preferredSnapshot=null;preferenceReopened=false;
+  $("preference-status").textContent=next.priorPreference?"File's prior preference: lane "+next.priorPreference.toUpperCase()+". Review the restored frames and confirm again.":"Decision open. Review the restored frames before choosing.";
+  for(const k of ["a","b"]){lanes[k]=next.lanes[k];$("preset-"+k).value=String(lanes[k].preset);renderFixture(k);}
+  choose(next.active);updateTabs();$("review-status").textContent="";
+  trialStatus("Restored both applied directions and notes. Preference reopened for this browser.");
+ });
  const cssVars=t=>({"bg":t.bg,surface:t.surface,ink:t.ink,muted:t.muted,accent:t.accent,"accent-ink":t.accentInk,line:t.line,font:t.font,display:t.display,radius:t.radius+"px",space:t.space+"px","title-size":t.titleSize+"px","title-weight":t.titleWeight,"body-size":t.bodySize+"px"});
  function relLum(hex){
   const [r,g,b]=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);

@@ -1,12 +1,17 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Audition design directions on the same real screen, edit design tokens, and export an agent-ready DESIGN.md."><title>Art Direction Trials</title><link rel="stylesheet" href="studio.css"></head>
 <body>
-<header class="top"><a href="./" class="wordmark" aria-label="Art Direction Trials home"><span class="brandmark" aria-hidden="true">∥</span> Art Direction Trials<span class="version">V0.2.1</span></a><span class="local-pill"><i></i> LOCAL / NO AI CALLS</span></header>
+<header class="top"><a href="./" class="wordmark" aria-label="Art Direction Trials home"><span class="brandmark" aria-hidden="true">∥</span> Art Direction Trials<span class="version">V0.3.0</span></a><span class="local-pill"><i></i> LOCAL / NO AI CALLS</span></header>
 <main>
 <section class="intro"><div><p class="overline">01 — THE DECISION BEFORE THE BUILD</p><h1>Test the taste.<br><em>Then give it to agents.</em></h1><p>Put two art directions through the exact same brief, viewport and content. Refine the one that stands up to reality. Export the design intent, not just a screenshot.</p></div><aside class="note"><p class="overline">CURRENT TRIAL</p><h2>Northline Fair</h2><p>Fictional cultural event · browse, filter, select a session. Same content and behavior in both lanes.</p></aside></section>
 <section class="toolbar" aria-label="Trial controls">
  <div><label for="scenario">CONTENT STRESS</label><select id="scenario"><option value="standard">01 · Standard copy</option><option value="long">02 · Longer copy</option><option value="zh">03 · 中文内容</option><option value="empty">04 · Empty results</option><option value="custom">05 · Your headline</option></select></div>
  <div><label for="viewport">REAL FRAME WIDTH</label><select id="viewport"><option value="390">390 · Phone</option><option value="640" selected>640 · Compact</option><option value="1024">1024 · Desktop</option></select></div>
  <div class="toolbar-info"><b>Same test, two directions.</b><span>Only the edited visual contract differs. Frame scale is shown on each card.</span></div>
+</section>
+<section class="session-bar" aria-label="Editable trial file">
+ <div><p class="overline">TRIAL FILE / LOCAL JSON</p><b>Pause here. Pick up later.</b><p class="hint">Save both applied directions and notes. Open a trial to continue editing on another device; review its preference again. Unapplied drafts are not saved.</p></div>
+ <div class="session-actions"><button id="save-trial" type="button">Save editable trial</button><button id="open-trial" type="button">Open trial JSON</button><input id="trial-file" type="file" accept=".json,application/json" hidden><button id="restore-trial" type="button" class="primary" hidden>Replace current trial</button><button id="cancel-trial" type="button" hidden>Cancel</button></div>
+ <p id="trial-status" role="status" aria-live="polite"></p>
 </section>
 <section id="custom-copy" class="custom-copy" hidden><label>Your shared headline<input id="custom-title" type="text" maxlength="160" value="A new perspective on making"></label><label>Your shared description<textarea id="custom-description" rows="2" maxlength="420">Bring your own copy to both directions before making a decision.</textarea></label><button id="apply-copy">Apply to both previews</button></section>
 <div class="workspace">

@@ -33,10 +33,13 @@ jobs:
         run: |
           python tests/review_sheet.py
           python tests/review_preference.py
+          python tests/session_roundtrip.py
+          python tests/session_example.py
       - uses: actions/upload-artifact@v4
         with:
           name: art-direction-trials-staged-standalone
           path: |
             art-direction-trials.html
             art-direction-review-example.html
+            art-direction-trial-example.json
           if-no-files-found: error
