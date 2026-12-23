@@ -1,0 +1,42 @@
+name: Publish Art Direction Trials v0.2.0 preview
+on:
+  push:
+    branches: [publish-art-review-v0.2.0]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b397148dd23d50311627213bf9441433adda381b
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: test "$(git rev-parse HEAD)" = 'b397148dd23d50311627213bf9441433adda381b'
+      - run: python -m pip install playwright pyyaml
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_check.py
+      - run: |
+          for f in examples/*/DESIGN.md; do
+            npx --yes @google/design.md@0.5.0 lint "$f" --format json
+          done
+      - run: |
+          python scripts/build_standalone.py
+          npm install --prefix .lint-cache --no-audit --no-fund @google/design.md@0.5.0 micromark@4.0.3
+          MARKDOWN_RENDERER_PATH="$PWD/.lint-cache/node_modules/micromark/index.js" DESIGN_MD_LINTER="$PWD/.lint-cache/node_modules/.bin/design.md" python tests/rationale_export.py --standalone art-direction-trials.html
+      - run: python tests/named_trial.py
+      - name: Generate and verify the downloadable review
+        run: |
+          python tests/review_sheet.py
+          sha256sum art-direction-trials.html art-direction-review-example.html
+      - name: Publish tested preview files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create art-direction-trials-v0.2.0-preview art-direction-trials.html art-direction-review-example.html --repo 'averycraftlab/viewport-receipt' --target 'b397148dd23d50311627213bf9441433adda381b' --prerelease --latest=false --title 'Art Direction Trials v0.2.0 preview — Design review sheets' --notes 'Compare two design directions on the same fictional content, choose a preferred lane explicitly, and download a self-contained local review sheet with both fixed-width static re-rendered frames, tokens, distinct rationale, evidence, and copyable DESIGN.md. Actual browser tests verify 72 original cases, literal rationale, named Chinese phone trial, actual review export and reopen with independent state and no remote requests. The exported review is not a screenshot or model evaluation. Both HTML files can be downloaded and opened offline. Source remains an independent preview branch in this repository.'
