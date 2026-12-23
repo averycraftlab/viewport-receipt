@@ -43,6 +43,33 @@ The original test reports are available as self-contained HTML downloads; no too
 [Download passing report](https://github.com/averycraftlab/viewport-receipt/releases/download/cutrange-proof-v0.1.0-preview/cutrange-proof-pass.html) ·
 [Download failing report](https://github.com/averycraftlab/viewport-receipt/releases/download/cutrange-proof-v0.1.0-preview/cutrange-proof-fail.html). Open the downloaded files in your browser. The checked-in reports are [pass](examples/positive-report/report.html) and [fail](examples/negative-report/report.html).
 
+## Prove a requested picture window was actually touched
+
+An edit contract distinguishes permission to change a shot from evidence that
+the shot changed. The optional `--require-change` flag adds a separate gate;
+every requested window must select non-overlapping frames wholly inside the
+allowed set. Each needs at least one observed canonical picture change.
+
+```bash
+python3 cutrange.py examples/baseline.mkv examples/positive.mkv \
+  --lock 0:24 --allow 24:48 --lock 48:72 \
+  --require-change 24:36 --require-change 36:48 --out required
+```
+
+Expected: **PASS** — both windows show a change, and no locked frame changed.
+Substitute `examples/baseline.mkv` for the revision and the result is
+**FAIL** — both requested windows untouched, despite zero lock violations.
+The report independently identifies lock violations, untouched requests,
+and incompatible inputs. It includes a matched still from each required
+window, with exact frame intervals and changed counts in the JSON.
+
+[Download the untouched-window report](https://github.com/averycraftlab/viewport-receipt/releases/download/cutrange-proof-v0.2.0-preview/cutrange-proof-required-missing.html) ·
+[Download the satisfied-window report](https://github.com/averycraftlab/viewport-receipt/releases/download/cutrange-proof-v0.2.0-preview/cutrange-proof-required-pass.html)
+
+An observed difference is not proof of a successful creative fix; one pixel
+or a lossy encode can satisfy the change gate. Inspect the actual edit.
+Omit `--require-change` for the original lock-only contract or an audio-only revision.
+
 ## Use with your project's baseline
 
 1. Export and retain the exact approved baseline.
@@ -60,8 +87,9 @@ specify decimal times, e.g. `--lock 0:1 --allow 1:2 --lock 2:2.999` in this
 synthetic clip. Time ranges select based on frame presentation start timestamps.
 For precise cuts, prefer frame indices.
 
-Exit codes: 0 = locked canonical picture samples equal (PASS); 1 = unauthorized
-changed frames (FAIL); 2 = incompatible streams, invalid contract or failure
+Exit codes: 0 = locked canonical picture samples equal and any required-change
+gates satisfied (PASS); 1 = unauthorized changed frames or untouched required
+windows (FAIL); 2 = incompatible streams, invalid contract or failure
 to verify. Treat errors as non-passing. Incompatible streams produce a report;
 invalid arguments/decoding errors produce an error instead. Use a fresh output
 directory for every compare (or reports from earlier runs may remain on error).
@@ -78,14 +106,16 @@ directory for every compare (or reports from earlier runs may remain on error).
   equivalence. Different lossy encodes can flag visible or invisible changes.
 - Source SHA-256 hashes identify the files involved; they are not signatures.
   Report JSON includes changed intervals and counts. HTML embeds representative
-  matched stills (one per applicable category), not every frame.
+  matched stills (one per required window and other applicable categories),
+  not every frame.
 - No automatic shift/resync, motion quality scoring, aesthetics, anti-tampering,
   audio checks, other stream checks or legal compliance. Variable geometry/
   pixel formats and missing end timestamps are rejected. Dynamic per-frame
   color metadata, HDR tone mapping and output-device interpretation are not
   assessed; compare SDR/8-bit like-for-like exports for this MVP.
-- A PASS does not require edits inside allowed ranges, only that locked ranges
-  retain their canonical samples with the verified alignment.
+- By default, PASS does not require edits inside allowed ranges. Opt-in
+  required-change windows must each show at least one canonical picture change.
+  Neither verdict assesses whether the desired artistic edit was achieved.
 - Offline files may contain confidential imagery; review before sharing a report.
 
 Use alongside motion/video editors or conventional editing software. HyperFrames
@@ -112,7 +142,7 @@ verify those separately.
 
 ## 中文速览
 
-面向 AI 视频创作与后期团队的**画面修订验收工具**。先锁定不能改动的帧范围，再标记允许修改的范围，比较两个时间轴一致的成片：任何锁定范围内的规范化解码画面像素发生变化都会被记录，报告标出越界帧和对照图。时间轴不兼容时拒绝比较，而不是误判通过。
+面向 AI 视频创作与后期团队的**画面修订验收工具**。先锁定不能改动的帧范围，再标记允许修改的范围，比较两个时间轴一致的成片：任何锁定范围内的规范化解码画面像素发生变化都会被记录，报告标出越界帧和对照图。时间轴不兼容时拒绝比较，而不是误判通过。新增可选的 `--require-change`：每个指定修改窗口至少有一帧发生规范化解码画面变化，否则即使锁定画面完全没变也不通过。它不证明创意修改正确。
 
 直接下载原创合成样例的 [通过报告](https://github.com/averycraftlab/viewport-receipt/releases/download/cutrange-proof-v0.1.0-preview/cutrange-proof-pass.html) 和 [失败报告](https://github.com/averycraftlab/viewport-receipt/releases/download/cutrange-proof-v0.1.0-preview/cutrange-proof-fail.html)，浏览器离线打开即可。它不是视频生成器，不评价美学、声音、音画同步或版权；重新有损编码也可能触发精确画面差异。
 
@@ -126,6 +156,8 @@ The test suite uses the checked-in original clips:
 python3 tests/test_cli.py -v
 ```
 
-Eleven CLI tests include pass/fail, seconds, no-lock, gap/overlap, frame-count, FPS and dimensions mismatches, same-count presentation timestamp shift, and an independently checked sound-only edit. See the [GitHub Actions test runs](https://github.com/averycraftlab/viewport-receipt/actions?query=branch%3Acutrange-proof).
+Twenty CLI tests include pass/fail, seconds, no-lock, gap/overlap, frame-count, FPS and dimensions mismatches, same-count presentation timestamp shift, an independently checked sound-only edit, and required-window regressions for
+no-op, one of two requests, both requests, simultaneous missing change and lock
+violation, invalid windows, seconds and incompatible inputs. See the [GitHub Actions test runs](https://github.com/averycraftlab/viewport-receipt/actions?query=branch%3Acutrange-proof).
 
 MIT · Independent open-source project.

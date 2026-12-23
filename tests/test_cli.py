@@ -76,6 +76,75 @@ class TestCLI(unittest.TestCase):
         self.assertEqual(r["unauthorized_count"],0)
         self.assertEqual(r["allowed_changed_count"],0)
         self.assertEqual(r["issues"],[])
+    def required_case(self,revision,expected,*extra):
+        return self.check_case(revision,expected,"--lock","0:24","--allow","24:48",
+                               "--lock","48:72","--require-change","24:36",
+                               "--require-change","36:48",*extra)
+
+    def change_frames(self,indices):
+        # Decode canonical source and deliberately change a small patch in only
+        # the specified frames. Re-encode losslessly on its original timeline.
+        raw=bytearray(subprocess.check_output(["ffmpeg","-v","error","-i",str(B),
+                                                "-pix_fmt","bgr0","-f","rawvideo","-threads","1","-"]))
+        frame_bytes=720*405*4
+        self.assertEqual(len(raw),72*frame_bytes)
+        for i in indices:
+            for y in range(20,50):
+                start=i*frame_bytes+(y*720+20)*4
+                raw[start:start+120]=bytes([255,0,255,255])*30
+        out=self.dir/"edited.mkv"
+        subprocess.run(["ffmpeg","-v","error","-f","rawvideo","-pix_fmt","bgr0",
+                        "-s","720x405","-r","24","-i","-","-an","-c:v","ffv1",
+                        "-pix_fmt","bgr0",str(out)],input=raw,check=True)
+        return out
+
+    def test_default_noop_pass(self):
+        r=self.check_case(B,0,"--lock","0:24","--allow","24:48","--lock","48:72")
+        self.assertEqual(r["required_windows"],[])
+        self.assertEqual(r["allowed_changed_count"],0)
+    def test_required_noop_fails(self):
+        r=self.required_case(B,1)
+        self.assertEqual(r["unauthorized_count"],0)
+        self.assertEqual(r["untouched_required_count"],2)
+        self.assertEqual([w["status"] for w in r["required_windows"]],["UNTOUCHED","UNTOUCHED"])
+        html=(self.dir/"report/report.html").read_text()
+        self.assertIn("0 of 2 changed",html)
+        self.assertIn("REQUIRED 24:36 / UNTOUCHED",html)
+        self.assertIn("REQUIRED 36:48 / UNTOUCHED",html)
+    def test_one_required_window_fails(self):
+        r=self.required_case(self.change_frames([24]),1)
+        self.assertEqual(r["changed_allowed"],[[24,25]])
+        self.assertEqual(r["untouched_required_count"],1)
+        self.assertEqual([w["status"] for w in r["required_windows"]],["CHANGED","UNTOUCHED"])
+    def test_both_required_windows_pass(self):
+        r=self.required_case(self.change_frames([24,36]),0)
+        self.assertEqual(r["changed_allowed"],[[24,25],[36,37]])
+        self.assertEqual([w["changed_frames"] for w in r["required_windows"]],[[[24,25]],[[36,37]]])
+        self.assertEqual(r["untouched_required_count"],0)
+    def test_missing_and_lock_violation(self):
+        r=self.required_case(self.change_frames([36,60]),1)
+        self.assertEqual(r["unauthorized"],[[60,61]])
+        self.assertEqual(r["untouched_required_count"],1)
+        self.assertEqual([w["status"] for w in r["required_windows"]],["UNTOUCHED","CHANGED"])
+    def test_required_outside_allowed(self):
+        self.assertIsNone(self.check_case(P,2,"--lock","0:24","--allow","24:48","--lock","48:72",
+                                           "--require-change","23:36"))
+    def test_required_overlap(self):
+        self.assertIsNone(self.required_case(P,2,"--require-change","35:37"))
+    def test_required_seconds(self):
+        r=self.check_case(P,0,"--units","seconds","--lock","0:1","--allow","1:2",
+                            "--lock","2:2999/1000","--require-change","1:1.5","--require-change","1.5:2")
+        self.assertEqual([w["frames"] for w in r["required_windows"]],[[[24,36]],[[36,48]]])
+        self.assertEqual([w["changed_count"] for w in r["required_windows"]],[12,12])
+    def test_required_incompatible_unknown(self):
+        x=self.dir/"short.mkv"
+        subprocess.run(["ffmpeg","-v","error","-i",str(P),"-c","copy","-frames:v","60",str(x)],check=True)
+        r=self.required_case(x,2)
+        self.assertIsNone(r["untouched_required_count"])
+        self.assertEqual([w["status"] for w in r["required_windows"]],["NOT CHECKED","NOT CHECKED"])
+        self.assertEqual([w["changed_count"] for w in r["required_windows"]],[None,None])
+        self.assertIn("Not checked",(self.dir/"report/report.html").read_text())
+
     def test_shifted_pts_same_frame_count(self):
         x=self.dir/"shifted.mkv"
         subprocess.run(["ffmpeg","-v","error","-itsoffset","1","-i",str(B),
