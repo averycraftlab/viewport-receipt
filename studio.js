@@ -32,7 +32,7 @@
  function clearPreparedReview(){
   if(!reviewURL)return;
   const oldURL=reviewURL;reviewURL=null;preparedSignature=null;
-  const link=$("review-download-link");link.hidden=true;link.removeAttribute("href");
+  for(const id of ["review-open-link","review-download-link"]){const link=$(id);link.hidden=true;link.removeAttribute("href");}
   // Avoid revoking a Blob immediately after the user clicks Download.
   setTimeout(()=>URL.revokeObjectURL(oldURL),60000);
   $("review-status").textContent="Current comparison changed. Prepare a new review sheet.";
@@ -280,13 +280,17 @@
   try{
    const contents=reviewSheet();clearPreparedReview();
    reviewURL=URL.createObjectURL(new Blob([contents],{type:"text/html;charset=utf-8"}));preparedSignature=reviewSignature();
-   const link=$("review-download-link");link.href=reviewURL;link.hidden=false;
-   $("review-status").textContent="Review prepared. Use the download link below the Prepare button to save the current HTML sheet.";
+   for(const id of ["review-open-link","review-download-link"]){const link=$(id);link.href=reviewURL;link.hidden=false;}
+   $("review-status").textContent="Review prepared. Open it in a new tab to inspect, or use Download to save the HTML sheet.";
   }catch(err){clearPreparedReview();$("review-status").textContent=err.message;}
  });
  $("review-download-link").addEventListener("click",e=>{
   if(!preparedSignature||preparedSignature!==reviewSignature()){e.preventDefault();clearPreparedReview();return;}
-  $("review-status").textContent="Download requested. Check your browser’s downloads; the prepared link stays available.";
+  $("review-status").textContent="Download requested. If no file appears, open the prepared review instead.";
+ });
+ $("review-open-link").addEventListener("click",e=>{
+  if(!preparedSignature||preparedSignature!==reviewSignature()){e.preventDefault();clearPreparedReview();return;}
+  $("review-status").textContent="Review opening requested. If blocked, check your browser’s new-tab settings. The prepared links stay available.";
  });
  $("export-md").addEventListener("click",()=>download("DESIGN.md",markdown(lanes[active]),"text/markdown;charset=utf-8"));
  $("export-json").addEventListener("click",()=>download("tokens.json",JSON.stringify(tree(lanes[active]),null,2)+"\n","application/json"));

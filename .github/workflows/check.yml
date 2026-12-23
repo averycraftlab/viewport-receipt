@@ -29,6 +29,8 @@ jobs:
           MARKDOWN_RENDERER_PATH="$PWD/.lint-cache/node_modules/micromark/index.js" DESIGN_MD_LINTER="$PWD/.lint-cache/node_modules/.bin/design.md" python tests/rationale_export.py --standalone art-direction-trials.html
       - name: Verify the built-in Chinese phone trial by initial URL
         run: python tests/named_trial.py
+      - name: Verify prepared report opens even with downloads disabled
+        run: python tests/review_open.py
       - name: Verify actual two-direction review sheet and generate example
         run: |
           python tests/review_sheet.py

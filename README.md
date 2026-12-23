@@ -8,6 +8,10 @@ A lightweight visual studio for deciding which art direction survives actual con
 
 [Watch the real browser demo (MP4, 17 seconds, v0.1.0 workflow)](docs/Art-Direction-Trials-demo.mp4) · [Download the offline HTML and try it](https://github.com/averycraftlab/viewport-receipt/releases/download/art-direction-trials-v0.3.2-preview/art-direction-trials.html) · [Original full workspace screenshot](docs/studio.png)
 
+## Source preview candidate: inspect the prepared review without downloading
+
+After Prepare, **Open prepared review in new tab** displays the same local, frozen HTML report when automatic downloads are unavailable. The Download link remains available; opening does not save a file. Both links invalidate on a material comparison change. An already opened review remains its prior snapshot. The [diagnostic CI run](https://github.com/averycraftlab/viewport-receipt/actions/runs/51426032661) captured three complete downloads with matching prepared and saved bytes and one valid prepared report for which Chromium emitted no download-start event and wrote no file. The new route is independent of downloading, not a claim this intermittent browser behavior is fixed. The tagged v0.3.2 download below is the previous preview until the candidate is separately released.
+
 ## New in v0.3.2 preview: explicit review file saving
 
 Prepare a frozen review sheet, then click its actual download link. The app no longer declares an automatic download completed when the browser may not have saved the file. Editing the compared content, notes, or preference invalidates the prepared link; prepare a new sheet to save the current state.
