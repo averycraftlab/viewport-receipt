@@ -22,3 +22,14 @@ test('copy proof CLI catches stale, clipped and hidden facts across three format
   }
  }finally{await fs.rm(temp,{recursive:true,force:true})}
 });
+test('missing, ambiguous, split inline text and complex CSS are distinguished',async()=>{
+ const temp=await fs.mkdtemp(path.join(os.tmpdir(),'copy-proof-edges-'));
+ try{
+  const html='<html lang="en"><body><p id="good">Required <span>approved</span> copy</p><p id="wrong">Different text</p><p class="duplicate">Required</p><p class="duplicate">Required</p><p id="complex" style="transform:translateX(0px)">Required</p><p id="nonet"><script>document.write("Required")</script></p></body></html>';
+  await fs.writeFile(path.join(temp,'frame.html'),html);
+  const rules=[['inline','#good','Required approved copy'],['missing','#wrong','Required'],['ambiguous','.duplicate','Required'],['complex','#complex','Required'],['script','#nonet','Required']].map(([id,selector,expected])=>({id,selector,expected}));
+  await fs.writeFile(path.join(temp,'contract.json'),JSON.stringify({version:1,title:'Edge fixture',artifacts:[{label:'Frame',file:'frame.html',width:400,height:400,rules}]}));
+  const {run}=require('../copy-proof.cjs');const r=await run(path.join(temp,'contract.json'),path.join(temp,'result'));
+  assert.deepEqual(r.artifacts[0].results.map(x=>x.status),['pass','missing','review','review','missing']);
+ }finally{await fs.rm(temp,{recursive:true,force:true})}
+});
