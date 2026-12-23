@@ -1,0 +1,43 @@
+name: Publish verified Art Direction Trials v0.3.1
+on:
+  push:
+    branches: [art-scrollbar-v031-release-stage]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9e769a948287c56f312d3efab5941f300bfd3a6c
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install playwright pyyaml
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_check.py
+      - run: |
+          for f in examples/*/DESIGN.md; do
+            npx --yes @google/design.md@0.5.0 lint "$f" --format json
+          done
+      - run: |
+          python scripts/build_standalone.py
+          npm install --prefix .lint-cache --no-audit --no-fund @google/design.md@0.5.0 micromark@4.0.3
+          MARKDOWN_RENDERER_PATH="$PWD/.lint-cache/node_modules/micromark/index.js" DESIGN_MD_LINTER="$PWD/.lint-cache/node_modules/.bin/design.md" python tests/rationale_export.py --standalone art-direction-trials.html
+      - run: python tests/named_trial.py
+      - run: |
+          python tests/review_sheet.py
+          python tests/review_preference.py
+          python tests/session_roundtrip.py
+          ART_CLASSIC_SCROLLBARS=1 python tests/session_roundtrip.py
+          python tests/session_example.py
+          sha256sum art-direction-trials.html art-direction-trial-example.json art-direction-review-example.html
+      - name: Publish preview from exact tested source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create art-direction-trials-v0.3.1-preview art-direction-trials.html art-direction-trial-example.json art-direction-review-example.html --target 9e769a948287c56f312d3efab5941f300bfd3a6c --prerelease --latest=false --title 'Art Direction Trials v0.3.1 preview — reliable review exports' --notes 'Fix a reproducible review export rejection where a 390 CSS px iframe had 375 px content width due to a classic scrollbar. Compare actual iframe viewport for readiness and client width for overflow. Report both widths; static recipient rendering may vary. Reopen/edit/reconfirm/download passes with both classic and overlay scrollbars. Editable backup privacy explained in the UI.'
