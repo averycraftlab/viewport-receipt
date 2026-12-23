@@ -15,6 +15,8 @@ a redesign rather than trusting the visual result.
 
 [Watch the 12-second evidence demo](docs/viewport-receipt-demo.mp4) · [Download actual Copy Review report](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.3.0/copy-review-fixed.html)
 
+**[Try all three works in the offline Design Proof Lab (ZIP)](https://github.com/averycraftlab/viewport-receipt/archive/64d7cbe012fbcdd22b614830f2136d9f961e4149.zip)** — extract and open `index.html`. Try real Copy Review and PDF Proof reports, the interactive Art Direction studio, and CutRange Proof's revision evidence. No install or sign-in. [Bundle source and exact release asset provenance](https://github.com/averycraftlab/viewport-receipt/tree/64d7cbe012fbcdd22b614830f2136d9f961e4149). No hosted demo is claimed.
+
 ### See real results before installing
 
 | Your task | Actual evidence |
