@@ -1,0 +1,78 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const os=require('node:os');
+const {spawnSync}=require('node:child_process');
+const {createHash}=require('node:crypto');
+const {validate,inspect}=require('../pdf-proof.cjs');
+const root=path.resolve(__dirname,'..');
+const run=(contract,out)=>spawnSync(process.execPath,['audit.cjs','pdf-proof',contract,'--out',out],{cwd:root,encoding:'utf8'});
+const read=async f=>JSON.parse(await fs.readFile(f,'utf8'));
+// Minimal standards-based PDF containing independent literal text lines per page.
+function pdf(pages){
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>',`<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_,i)=>`${4+i*2} 0 R`).join(' ')}] >>`,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
+ for(const [i,lines] of pages.entries()){
+  const content=lines.map((s,j)=>`BT /F1 13 Tf 40 ${350-j*24} Td (${s.replace(/[()\\]/g,m=>'\\'+m)}) Tj ET\n`).join('');
+  objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5+i*2} 0 R >>`,`<< /Length ${Buffer.byteLength(content)} >>\nstream\n${content}\nendstream`);
+ }
+ let p='%PDF-1.4\n',offsets=[0];for(const [i,o] of objects.entries()){offsets.push(Buffer.byteLength(p));p+=`${i+1} 0 obj\n${o}\nendobj\n`;}
+ const start=Buffer.byteLength(p);p+=`xref\n0 ${offsets.length}\n0000000000 65535 f \n`+offsets.slice(1).map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${start}\n%%EOF\n`;return Buffer.from(p);
+}
+test('exact physical page line matching cannot pass longer values, duplicates, blank pages or stale values',()=>{
+ const rule={id:'Booth',page:1,expected:'Booth C08',stale:['Booth C07']};
+ assert.equal(inspect('Booth C080', [rule])[0].status,'missing');
+ assert.equal(inspect('Booth C08 — not confirmed', [rule])[0].status,'missing');
+ assert.equal(inspect('   Booth   C08  \n', [rule])[0].status,'pass');
+ assert.equal(inspect('Booth C08\nBooth C08', [rule])[0].status,'count-mismatch');
+ assert.equal(inspect('Booth C08\nBooth C07', [rule])[0].status,'stale');
+ assert.equal(inspect(' \f', [rule])[0].status,'review');
+});
+test('actual exported synthetic PDFs: identical screen checks do not hide final missing extracted condition',async()=>{
+ const t=await fs.mkdtemp(path.join(os.tmpdir(),'pdf-proof-existing-'));
+ try{
+  const out=path.join(t,'out'),manifest=path.join(root,'docs/export-boundary/pdf-contract.json');
+  const p=run(manifest,out);assert.equal(p.status,1,p.stderr);
+  const report=await read(path.join(out,'pdf-proof.json'));assert.deepEqual(report.counts,{passed:5,attention:1,pageCountMismatches:0});
+  assert.equal(report.artifacts[1].pages[0].results[2].status,'missing');
+  const bytes=await fs.readFile(path.join(root,'docs/export-boundary/control.pdf'));
+  assert.equal(report.artifacts[0].sha256,createHash('sha256').update(bytes).digest('hex'));
+  const html=await fs.readFile(path.join(out,'pdf-proof.html'),'utf8');assert.equal((html.match(/data:image\/png;base64,/g)||[]).length,2);
+  assert.match(html,/Not OCR, visual text validation/);assert.match(html,/A match is not visual or print approval/);
+  assert.equal(run(manifest,out).status,2);
+  assert.deepEqual((await read(path.join(out,'pdf-proof.json'))).counts,report.counts);
+ }finally{await fs.rm(t,{recursive:true,force:true})}
+});
+test('multi-page real PDF tests: positive, wrong-page, stale, duplicates, no text, absent page and page count',async()=>{
+ const t=await fs.mkdtemp(path.join(os.tmpdir(),'pdf-proof-test-'));
+ const manifest=path.join(t,'contract.json');
+ try{
+  const bytes=pdf([['Cover','Booth C08'],['Booth C080','May 21, 2027','May 20, 2027','Duplicate','Duplicate'],[]]);
+  await fs.writeFile(path.join(t,'proof.pdf'),bytes);
+  const base={version:1,title:'<script>not markup</script>',artifacts:[{label:'Actual PDF',file:'proof.pdf',pageCount:3,rules:[{id:'Cover',page:1,expected:'Booth C08'}]}]};
+  await fs.writeFile(manifest,JSON.stringify(base));
+  let out=path.join(t,'pass'),p=run(manifest,out);assert.equal(p.status,0,p.stderr);
+  let r=await read(path.join(out,'pdf-proof.json'));assert.equal(r.verdict,'EXTRACTED TEXT MATCHES');
+  let html=await fs.readFile(path.join(out,'pdf-proof.html'),'utf8');assert.doesNotMatch(html,/<script>/);assert.match(html,/&lt;script&gt;/);
+  const broken=structuredClone(base);broken.artifacts[0].pageCount=4;broken.artifacts[0].rules.push(
+   {id:'Wrong page',page:2,expected:'Booth C08'},
+   {id:'Stale',page:2,expected:'May 21, 2027',stale:['May 20, 2027']},
+   {id:'Duplicate',page:2,expected:'Duplicate'},
+   {id:'Blank',page:3,expected:'Need text'},
+   {id:'Absent',page:4,expected:'Need text'}
+  );
+  await fs.writeFile(manifest,JSON.stringify(broken));
+  out=path.join(t,'fail');p=run(manifest,out);assert.equal(p.status,1,p.stderr);r=await read(path.join(out,'pdf-proof.json'));
+  assert.deepEqual(r.counts,{passed:1,attention:5,pageCountMismatches:1});
+  assert.deepEqual(r.artifacts[0].pages.flatMap(p=>p.results.map(r=>r.status)),['pass','missing','stale','count-mismatch','review','missing-page']);
+  await fs.writeFile(path.join(t,'proof.pdf'),'not pdf');
+  assert.equal(run(manifest,path.join(t,'invalid')).status,2);
+  await assert.rejects(fs.access(path.join(t,'invalid')));
+ }finally{await fs.rm(t,{recursive:true,force:true})}
+});
+test('invalid contract refuses ambiguous duplicate ids and traversal',()=>{
+ const c={version:1,title:'Contract',artifacts:[{label:'A',file:'a.pdf',pageCount:1,rules:[{id:'X',page:1,expected:'Field'}]}]};
+ validate(c);const d=structuredClone(c);d.artifacts[0].rules.push(d.artifacts[0].rules[0]);assert.throws(()=>validate(d),/Invalid rule/);
+ c.artifacts[0].file='../a.pdf';assert.throws(()=>validate(c),/Invalid artifact/);
+});

@@ -68,3 +68,18 @@ is not visual visibility or layout verification; outlined/image-only text
 cannot be evaluated by this method. For an actual delivery, inspect the file
 the reader will receive, including the intended page, content, render,
 dimensions, and applicable print requirements.
+
+## Check the delivered PDF text layer
+
+The separate PDF Proof command reads both saved PDFs (not the HTML) and
+checks their actual pages against the same three exact extracted lines.
+Install Poppler and run from the repository root:
+
+```sh
+node audit.cjs pdf-proof docs/export-boundary/pdf-contract.json --out final-pdf-proof
+```
+
+Expected exit 1: five extracted-line matches, one missing line, both expected
+page counts match. HTML includes actual page previews and input SHA-256; JSON
+contains extracted text and outcomes. This is a scoped text-layer check,
+not OCR, visual fidelity or print preflight. Use a new output directory.

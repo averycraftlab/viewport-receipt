@@ -149,6 +149,7 @@ async function audit(file, options = {}) {
 
 async function main() {
   const args = process.argv.slice(2);
+  if (args[0] === 'pdf-proof') return require('./pdf-proof.cjs').main(args.slice(1));
   if (args[0] === 'copy-review') return require('./copy-review.cjs').main(args.slice(1));
   if (args[0] === 'copy-proof') return require('./copy-proof.cjs').main(args.slice(1));
   if (args.length === 1 && (args[0] === '--version' || args[0] === '-v')) {
@@ -156,7 +157,7 @@ async function main() {
     return;
   }
   if (!args.length || args.includes('--help') || (args.length === 1 && args[0] === '-h')) {
-    console.log('Usage: viewport-receipt <local.html|http://localhost:PORT> [--screens DIR] [--output report.json] [--brief repair.md] [--allow-remote] [--actions trusted-flow.json] [--fail-on-major]\n       viewport-receipt copy-proof contract.json --out DIR\n       viewport-receipt copy-review baseline.json revision.json --out NEW_DIR');
+    console.log('Usage: viewport-receipt <local.html|http://localhost:PORT> [--screens DIR] [--output report.json] [--brief repair.md] [--allow-remote] [--actions trusted-flow.json] [--fail-on-major]\n       viewport-receipt copy-proof contract.json --out DIR\n       viewport-receipt copy-review baseline.json revision.json --out NEW_DIR\n       viewport-receipt pdf-proof contract.json --out NEW_DIR');
     return;
   }
   const [file,...flags] = args;

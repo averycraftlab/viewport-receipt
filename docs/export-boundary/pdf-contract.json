@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "title": "Fieldnotes · final PDF check",
+  "artifacts": [
+    {
+      "label": "Control PDF",
+      "file": "control.pdf",
+      "pageCount": 1,
+      "rules": [
+        {"id":"Event date","page":1,"expected":"May 21, 2027","stale":["May 20, 2027"]},
+        {"id":"Booth","page":1,"expected":"Booth C08"},
+        {"id":"Access condition","page":1,"expected":"Registration required"}
+      ]
+    },
+    {
+      "label":"Export with hidden access condition",
+      "file":"negative.pdf",
+      "pageCount":1,
+      "rules":[
+        {"id":"Event date","page":1,"expected":"May 21, 2027","stale":["May 20, 2027"]},
+        {"id":"Booth","page":1,"expected":"Booth C08"},
+        {"id":"Access condition","page":1,"expected":"Registration required"}
+      ]
+    }
+  ]
+}

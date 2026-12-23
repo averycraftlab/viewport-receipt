@@ -65,3 +65,20 @@ run could not be verified. Never skip or weaken a check to obtain a pass.
 If approved requirements intentionally change, establish a new baseline and
 explain the change. This is not OCR, semantic validation, print preflight,
 visual-quality scoring or permission to release private imagery.
+
+## Final PDF boundary
+
+If an actual trusted local PDF is the deliverable, screen proof is not proof
+of the exported file. Preserve the exact exported bytes. With Poppler installed
+and Viewport Receipt v0.4.0+, use a separate approved manifest naming physical
+PDF pages, total page count and expected exact extracted text lines:
+
+```sh
+node audit.cjs pdf-proof pdf-contract.json --out final-pdf-proof
+```
+
+Use the SHA-256 and actual page preview to identify the inspected file. Check
+extraction separately from visual review and printer preflight. A textless
+page or mismatch needs review; a match does not prove legibility, geometry,
+reading order, fonts, bleed or that all facts were checked. Do not upload
+confidential receipts.

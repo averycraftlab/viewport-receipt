@@ -9,7 +9,7 @@ Inspect trusted HTML, capture actual browser evidence, and give your coding agen
 a reproducible repair brief. Check an explicit copy contract before and after
 a redesign rather than trusting the visual result.
 
-**[Get v0.3.0](https://github.com/averycraftlab/viewport-receipt/releases/tag/v0.3.0) · [Run in your project](#try-it-in-two-minutes) · [Use the agent skill](#use-the-review-skill-in-your-coding-agent)**
+**[Get v0.4.0](https://github.com/averycraftlab/viewport-receipt/releases/tag/v0.4.0) · [Run in your project](#try-it-in-two-minutes) · [Use the agent skill](#use-the-review-skill-in-your-coding-agent)**
 
 ![Real 360px viewport evidence: before and after the checked synthetic booking fixture](docs/viewport-receipt-readme-hero.png)
 
@@ -21,7 +21,7 @@ a redesign rather than trusting the visual result.
 |---|---|
 | Check web UI on phone and desktop | [12-second browser evidence demo](docs/viewport-receipt-demo.mp4) |
 | Verify approved copy after an AI revision | [Fixed](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.3.0/copy-review-fixed.html) · [regression](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.3.0/copy-review-regressed.html) · [rejected contract change](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.3.0/copy-review-drift.html) |
-| Understand the screen-to-PDF boundary | [Actual exported PDFs and visible omission](docs/export-boundary/README.md) (controlled demo, not a PDF checker) |
+| Check the actual PDF text layer | [PDF proof report](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.4.0/pdf-proof.html) · [actual exported PDFs](docs/export-boundary/README.md) |
 
 Download the HTML reports and open them offline. These are real synthetic
 browser runs, not mockups. No AI API key, account, or telemetry is needed
@@ -65,15 +65,15 @@ node audit.cjs examples/after.html --screens audit-output/after --output audit-o
 Viewport Receipt is not published to npm. npm can install the tagged GitHub source archive in its execution cache:
 
 ```sh
-npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.3.0.tar.gz -- viewport-receipt --version
-npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.3.0.tar.gz -- viewport-receipt --help
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.4.0.tar.gz -- viewport-receipt --version
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.4.0.tar.gz -- viewport-receipt --help
 ```
 
 You can use a compatible installed Chromium or Chrome by setting `CHROMIUM_PATH` to its executable path. Otherwise install the matching Playwright-managed Chromium explicitly:
 
 ```sh
 npm exec --yes --package=playwright@1.66.1 -- playwright install chromium
-npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.3.0.tar.gz -- viewport-receipt /path/to/index.html
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.4.0.tar.gz -- viewport-receipt /path/to/index.html
 ```
 
 The initial npm execution can fetch the GitHub source and its runtime dependency. The audit itself never installs a browser. Local HTML audits remain offline; a URL audit follows the network restrictions described below.
@@ -240,3 +240,64 @@ the same dimensions, and the same other two facts.
 [See the actual PDFs, text evidence and reproducible example](docs/export-boundary/README.md).
 The demonstration is intentionally separate from Copy Proof and Copy Review:
 those commands have not been extended to general PDF or print preflight.
+
+## PDF Proof: inspect the actual delivered file
+
+**A screen check cannot certify the exported file.** PDF Proof checks exact
+extracted lines on explicitly named physical pages of trusted local PDFs,
+and checks the expected total page count. It pairs extraction with a real
+rendered page preview and records the SHA-256 of the inspected PDF bytes.
+
+Requires Poppler's `pdfinfo`, `pdftotext` and `pdftoppm` on your PATH
+(`brew install poppler` on macOS, `sudo apt-get install poppler-utils` on Ubuntu).
+No browser or AI API call is needed for this command.
+
+```sh
+node audit.cjs pdf-proof docs/export-boundary/pdf-contract.json --out final-pdf-proof
+```
+
+![Actual rendered PDF pages, extraction counts, and the missing registration condition](docs/export-boundary/pdf-proof-preview.webp)
+
+The included manifest checks two previously exported fictional flyers.
+The control matches 3/3 lines; the negative PDF matches 2/3 and flags the
+missing registration condition. Both have the expected one-page count.
+The receipt reports five matches and one rule needing attention (exit 1).
+
+Make your own version-1 JSON contract next to your trusted PDFs:
+
+```json
+{
+  "version": 1,
+  "title": "Approved brochure",
+  "artifacts": [{
+    "label": "Brochure export",
+    "file": "brochure.pdf",
+    "pageCount": 8,
+    "rules": [{
+      "id": "Booth",
+      "page": 3,
+      "expected": "Booth C08",
+      "count": 1,
+      "stale": ["Booth C07"]
+    }]
+  }]
+}
+```
+
+Pages are one-based physical PDF pages, not printed folio labels.
+Matching is case-sensitive and compares complete extracted lines after
+whitespace normalization (not substrings); `Booth C080` does not match
+`Booth C08`. The expected count defaults to one. Exact stale lines take
+priority. A textless page requires review. If a phrase wraps across extracted
+lines, check each line separately and retain human review.
+The command refuses existing output directories. Exit 0 means all specified
+line and page-count checks match; exit 1 means attention needed; exit 2
+means invalid input or extraction/rendering failure.
+
+**Limits:** 1–6 PDFs, each up to 50 MiB and 100 pages, at most 12 checked
+pages total, 1–40 rules per file. Only check trusted local PDFs.
+Text extraction may include invisible, overlapped or incorrectly mapped glyphs.
+It does not establish legibility, reading order, OCR, bleed, fonts, color,
+binding, page geometry, visual fidelity or print approval. Inspect the rendered
+pages and use appropriate print preflight. The receipt contains extracted text
+and rendered pages; keep confidential receipts local.
