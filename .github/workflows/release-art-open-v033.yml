@@ -1,0 +1,44 @@
+name: Publish verified Art Direction Trials v0.3.3
+on:
+  push:
+    branches: [art-open-review-v033-release-stage]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9fd4101da776dc0920f0fad0631179abf2e2afc1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install playwright pyyaml
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_check.py
+      - run: |
+          for f in examples/*/DESIGN.md; do
+            npx --yes @google/design.md@0.5.0 lint "$f" --format json
+          done
+      - run: |
+          python scripts/build_standalone.py
+          npm install --prefix .lint-cache --no-audit --no-fund @google/design.md@0.5.0 micromark@4.0.3
+          MARKDOWN_RENDERER_PATH="$PWD/.lint-cache/node_modules/micromark/index.js" DESIGN_MD_LINTER="$PWD/.lint-cache/node_modules/.bin/design.md" python tests/rationale_export.py --standalone art-direction-trials.html
+      - run: python tests/named_trial.py
+      - run: python tests/review_open.py
+      - run: |
+          python tests/review_sheet.py
+          python tests/review_preference.py
+          python tests/session_roundtrip.py
+          ART_CLASSIC_SCROLLBARS=1 python tests/session_roundtrip.py
+          python tests/session_example.py
+          sha256sum art-direction-trials.html art-direction-trial-example.json art-direction-review-example.html
+      - name: Publish preview from exact tested source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create art-direction-trials-v0.3.3-preview art-direction-trials.html art-direction-trial-example.json art-direction-review-example.html --target 9fd4101da776dc0920f0fad0631179abf2e2afc1 --prerelease --latest=false --title 'Art Direction Trials v0.3.3 preview — inspect prepared review without download' --notes 'Prepare the review and open the exact same frozen local HTML in a separate tab, or request a file download. Source and standalone were tested with downloads disabled, both scrollbar modes, isolated tabs and stale-link invalidation. Opening does not save a file. Some Chromium high-download-volume tests have intermittently failed to start a download despite a valid prepared report; this independent viewer is not a claim that browser download initiation is fixed. Review private content before sharing.'
