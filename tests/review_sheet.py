@@ -24,8 +24,12 @@ with sync_playwright() as p:
             a.locator("[data-filter=talk]").click();a.locator("[data-save]").first.click()
             app.locator("#choose-b").click();app.locator("#decision").fill(note_b)
             assert app.locator("#review-preferred").input_value()==""
+            with app.expect_download() as md_b: app.locator("#export-md").click()
+            expected_b=Path(md_b.value.path()).read_text(encoding="utf-8")
             app.locator("#review-preferred").select_option("b")
             app.locator("#choose-a").click()  # Editing lane is not the approval decision.
+            with app.expect_download() as md_a: app.locator("#export-md").click()
+            expected_a=Path(md_a.value.path()).read_text(encoding="utf-8")
             app.locator("#export-review").wait_for(state="visible")
             with app.expect_download() as d: app.locator("#export-review").click()
             target=Path(tmp)/d.value.suggested_filename;d.value.save_as(target)
@@ -39,7 +43,8 @@ with sync_playwright() as p:
             assert json.loads(review.locator("#tokens-a").text_content())["colors"]["primary"]=="#663399"
             assert json.loads(review.locator("#tokens-b").text_content())["colors"]["primary"]!="#663399"
             assert review.get_by_text("Interaction states differ between lanes",exact=False).is_visible()
-            assert "Designer decision" in review.locator("#design-a").text_content()
+            assert review.locator("#design-a").text_content()==expected_a
+            assert review.locator("#design-b").text_content()==expected_b
             for i in range(2):
                 f=review.frame_locator(".holder iframe").nth(i)
                 assert f.locator("html").evaluate("e=>e.ownerDocument.defaultView.innerWidth")==390
