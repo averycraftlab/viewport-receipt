@@ -1,0 +1,72 @@
+name: Test published Viewport Receipt quickstart from scratch
+on:
+  push:
+    branches: [verify-public-viewport-quickstart]
+permissions:
+  contents: read
+jobs:
+  cold-start:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Follow released quickstart without a checkout
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/viewport-quickstart"
+          cd "$RUNNER_TEMP/viewport-quickstart"
+          export npm_config_cache="$RUNNER_TEMP/viewport-npm-cache"
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/viewport-browser-cache"
+          test ! -e node_modules
+          curl -fsSL https://raw.githubusercontent.com/averycraftlab/viewport-receipt/v0.1.1/examples/after.html -o after.html
+          curl -fsSL https://raw.githubusercontent.com/averycraftlab/viewport-receipt/v0.1.1/examples/booking-flow.json -o booking-flow.json
+          npm exec --yes --package=playwright@1.66.1 -- playwright install --with-deps chromium
+          PACKAGE=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.1.1.tar.gz
+          npm exec --yes --package="$PACKAGE" -- viewport-receipt ./after.html --actions ./booking-flow.json
+          python3 - <<'PY'
+          import json, pathlib, struct
+          def check(folder, expected):
+              p = pathlib.Path(folder)
+              report = json.loads((p/'report.json').read_text())
+              assert [v['width'] for v in report['viewports']] == [360,1280]
+              for v in report['viewports']:
+                  assert not v['findings']
+                  assert [a['outcome'] for a in v['functional']] == expected
+                  for key in ['screenshot','annotated']:
+                      b = (p/v[key]).read_bytes()
+                      assert b[:8] == b'\x89PNG\r\n\x1a\n'
+                      assert struct.unpack('>I',b[16:20])[0] == v['width']
+              assert (p/'repair.md').read_text().startswith('# Viewport Receipt')
+          check('audit-output',['pass']*4)
+          flow = json.loads(pathlib.Path('booking-flow.json').read_text())
+          flow[-1]['value'] = 'SYNTHETIC EXPECTATION THAT DOES NOT EXIST'
+          pathlib.Path('negative-flow.json').write_text(json.dumps(flow))
+          print('PASS published package with real Chromium: 0 measured findings, 4/4 actions at 360 and 1280px, all screenshots/JSON/brief validated.')
+          PY
+          set +e
+          npm exec --yes --package="$PACKAGE" -- viewport-receipt ./after.html --actions ./negative-flow.json --screens negative --output negative/report.json --brief negative/repair.md
+          rc=$?
+          set -e
+          test "$rc" -eq 1
+          python3 - <<'PY'
+          import json, pathlib, struct
+          p=pathlib.Path('negative')
+          r=json.loads((p/'report.json').read_text())
+          assert [v['width'] for v in r['viewports']]==[360,1280]
+          for v in r['viewports']:
+              assert [x['outcome'] for x in v['functional']]==['pass','pass','pass','fail']
+              for key in ['screenshot','annotated']:
+                  b=(p/v[key]).read_bytes()
+                  assert b[:8]==b'\x89PNG\r\n\x1a\n'
+                  assert struct.unpack('>I',b[16:20])[0]==v['width']
+          assert (p/'repair.md').read_text().startswith('# Viewport Receipt')
+          print('PASS negative: exit 1 and exact failed final assertion at both widths, report evidence present.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cold-start-audit-evidence
+          path: |
+            ${{ runner.temp }}/viewport-quickstart/audit-output/
+            ${{ runner.temp }}/viewport-quickstart/negative/
+          if-no-files-found: error
