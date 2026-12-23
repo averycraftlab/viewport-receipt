@@ -54,7 +54,7 @@ jobs:
           cp -r examples/copy-proof "$RUNNER_TEMP/clean-cli/fixtures"
           cd "$RUNNER_TEMP/clean-cli"
           npm_config_cache="$RUNNER_TEMP/copy-review-npm-cache" npm exec --yes --package="$RUNNER_TEMP/package-source/$package" -- viewport-receipt --version | grep -x 0.3.0
-          npm_config_cache="$RUNNER_TEMP/copy-review-npm-cache" npm exec --yes --package="$GITHUB_WORKSPACE/$package" -- viewport-receipt copy-review fixtures/before.json fixtures/after.json --out proof
+          npm_config_cache="$RUNNER_TEMP/copy-review-npm-cache" npm exec --yes --package="$RUNNER_TEMP/package-source/$package" -- viewport-receipt copy-review fixtures/before.json fixtures/after.json --out proof
           node --input-type=commonjs -e 'const r=require("./proof/copy-review.json");if(r.verdict!=="PASS"||r.counts.resolved!==3)process.exit(1)'
       - name: Publish verified stable release
         env:
