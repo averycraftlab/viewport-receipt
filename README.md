@@ -2,9 +2,9 @@
 
 <img src="docs/viewport-receipt-logo.svg" alt="Viewport Receipt project mark" width="56" height="56">
 
-**Your AI built a beautiful screen. Did it survive a 360px viewport?**
+**Your AI built a beautiful screen. Did it survive a 360px viewport? Did the approved copy survive the redesign?**
 
-A small, local-first browser audit for AI-generated interfaces. Feed it your trusted local HTML or dev-server URL. Get reproducible screenshots, numbered evidence and an agent-ready repair brief at desktop and mobile widths. No AI API key or telemetry.
+A small, local-first browser audit for AI-generated interfaces. Feed it your trusted local HTML or dev-server URL. Get reproducible screenshots, numbered evidence and an agent-ready repair brief at desktop and mobile widths. No AI API key or telemetry. Now includes [Copy Proof](#copy-proof-keep-approved-copy-intact-across-design-frames), a cross-format static HTML copy contract and visual evidence report.
 
 ![Real 360px viewport evidence: before and after the checked synthetic booking fixture](docs/viewport-receipt-readme-hero.png)
 
@@ -48,15 +48,15 @@ node audit.cjs examples/after.html --screens audit-output/after --output audit-o
 Viewport Receipt is not published to npm. npm can install the tagged GitHub source archive in its execution cache:
 
 ```sh
-npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.1.1.tar.gz -- viewport-receipt --version
-npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.1.1.tar.gz -- viewport-receipt --help
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.2.0.tar.gz -- viewport-receipt --version
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.2.0.tar.gz -- viewport-receipt --help
 ```
 
 You can use a compatible installed Chromium or Chrome by setting `CHROMIUM_PATH` to its executable path. Otherwise install the matching Playwright-managed Chromium explicitly:
 
 ```sh
 npm exec --yes --package=playwright@1.66.1 -- playwright install chromium
-npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.1.1.tar.gz -- viewport-receipt /path/to/index.html
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.2.0.tar.gz -- viewport-receipt /path/to/index.html
 ```
 
 The initial npm execution can fetch the GitHub source and its runtime dependency. The audit itself never installs a browser. Local HTML audits remain offline; a URL audit follows the network restrictions described below.
