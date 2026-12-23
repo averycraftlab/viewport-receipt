@@ -1,0 +1,35 @@
+name: Publish verified PDF Proof v0.4.0
+on:
+  push:
+    branches: [pdf-proof-v040-release-stage]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5f1b3b579b0c2f187bc6246d491b72d303da8ae0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npm test
+      - name: Build real final PDF evidence
+        run: |
+          set +e
+          node audit.cjs pdf-proof docs/export-boundary/pdf-contract.json --out pdf-receipt
+          rc=$?
+          set -e
+          test "$rc" = 1
+          node -e 'const r=require("./pdf-receipt/pdf-proof.json"); if(r.counts.passed!==5 || r.counts.attention!==1 || r.counts.pageCountMismatches!==0 || r.artifacts[1].pages[0].results[2].status!=="missing")process.exit(1);console.log(r.counts)'
+          sha256sum pdf-receipt/*
+      - name: Publish one stable release from tested source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.4.0 pdf-receipt/pdf-proof.html pdf-receipt/pdf-proof.json --target 5f1b3b579b0c2f187bc6246d491b72d303da8ae0 --title 'Viewport Receipt v0.4.0 — PDF Proof' --latest --notes 'Add exact extracted-line and expected physical page-count checks for trusted local PDFs via Poppler, with real page previews and SHA-256. Actual fictional exported PDFs: 5 extracted lines match, one missing registration condition detected; 23 CLI/browser/PDF tests passed. Text extraction is not visual proof, OCR, or print preflight. Existing screen and Copy Review commands are unchanged.'
