@@ -4,13 +4,13 @@
 
 CutRange Proof compares a baseline and revised video against an explicit picture edit contract. It analyzes every decoded video frame, reports any unauthorized changes and writes an offline, self-contained HTML report with paired stills and a JSON result.
 
-![Actual report evidence: approved 24 frames and five unauthorized changed frames](examples/proof-preview.png)
+![Actual revision report: zero lock violations but both requested picture windows remain untouched](examples/required-proof.webp)
 
 This is an independent revision verifier—not a video generator, visual quality assessor, or rights clearance tool.
 
 ## Try the real demo
 
-Download the **[CutRange Proof source ZIP](https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/cutrange-proof-v0.1.0-preview.zip)** and extract it, or clone just this independent source-preview branch:
+Download the **[CutRange Proof source ZIP](https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/cutrange-proof-v0.2.0-preview.zip)** and extract it, or clone just this independent source-preview branch:
 
 ```bash
 git clone --single-branch --branch cutrange-proof https://github.com/averycraftlab/viewport-receipt.git cutrange-proof
