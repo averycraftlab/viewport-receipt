@@ -12,7 +12,9 @@ A lightweight visual studio for deciding which art direction survives actual con
 
 Prepare a frozen review sheet, then click its actual download link. The app no longer declares an automatic download completed when the browser may not have saved the file. Editing the compared content, notes, or preference invalidates the prepared link; prepare a new sheet to save the current state.
 
-## New in v0.3.1 preview: reliable review downloads
+**Preview caveat:** two independent CI gates passed the current native-link flow, including classic scrollbar tests. One additional high-download-volume CI run did not observe the browser download event despite the prepared link remaining available. The page cannot confirm browser file saving; check the browser's downloads. This intermittent behavior remains under investigation.
+
+## New in v0.3.1 preview: scrollbar geometry fix
 
 Fixes review export when a traditional vertical scrollbar occupies space inside a fixed-width frame. The requested CSS viewport remains 390 px; the source content width can be 375 px or another value due to a scrollbar. Review evidence reports actual source content width, compares overflow against that width, and does not reject a valid scrollable frame. Real browser roundtrips exercise both overlay and classic scrollbars, preserving both editable directions, notes and the reconfirmed choice. The studio also states that an editable working backup contains last applied custom copy, even in another case.
 
