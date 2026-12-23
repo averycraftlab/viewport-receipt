@@ -22,6 +22,21 @@ test('after reserves selected session without submitting real data', async()=>{
   await page.getByRole('radio',{name:/Sunday/}).check();
   await page.getByLabel('Email address').fill('demo@example.test');
   await page.getByRole('button',{name:/Reserve my seat/}).click();
-  assert.match(await page.getByRole('status').innerText(),/Sunday, 2pm/);
+  assert.equal(await page.getByRole('status').innerText(),'Reservation saved locally for Sunday, 2pm.');
+ }finally{await browser.close();}
+});
+
+test('failure fixture displays the same slot but no success message at either width', async()=>{
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+ try{
+  for(const width of [360,1280]){
+   const page=await browser.newPage({viewport:{width,height:800},offline:true});
+   await page.goto(pathToFileURL(fixture('booking-failed.html')).href);
+   await page.getByRole('radio',{name:/Sunday/}).check();
+   await page.getByLabel('Email address').fill('demo@example.test');
+   await page.getByRole('button',{name:/Reserve my seat/}).click();
+   assert.equal(await page.getByRole('status').innerText(),'Reservation failed for Sunday, 2pm.');
+   await page.close();
+  }
  }finally{await browser.close();}
 });

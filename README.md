@@ -110,7 +110,30 @@ node audit.cjs examples/after.html --actions examples/booking-flow.json
 
 This checks selection, text input, clicking the named button, and the expected confirmation text at each width. A failed step stops that viewport's flow and returns exit code 1. No spontaneous clicking or inferred behavior checks are performed. Remote/server URL action scripts are intentionally disallowed. The JSON reports each attempted step.
 
-The browser integration tests exercise the deliberately broken and repaired pages, including a synthetic booking action. A separate command-line test checks invalid inputs and flags. Do not count an unexecuted browser test as a pass.
+### Same words, wrong outcome
+
+A polished screen can echo the selected slot without completing the task. Both fixtures have the same initial layout. In the fictional failure variant, clicking Reserve displays `Reservation failed for Sunday, 2pm.` instead of `Reservation saved locally for Sunday, 2pm.`.
+
+```sh
+# A weak check accepts the slot even in a failure message.
+node audit.cjs examples/booking-failed.html --actions examples/booking-slot-only-flow.json
+# A stronger check rejects that same failure message.
+node audit.cjs examples/booking-failed.html --actions examples/booking-flow.json
+# The same stronger check accepts the intended success fixture.
+node audit.cjs examples/after.html --actions examples/booking-flow.json
+```
+
+| Fixture | Expected text | Exit code | Last action at 360px / 1280px |
+|---|---|---:|---|
+| Success | Full success sentence | 0 | PASS / PASS |
+| Failure | Slot only | 0 | PASS / PASS (weak assertion) |
+| Failure | Full success sentence | 1 | FAIL / FAIL |
+
+`expectText` checks for a literal substring, not an exact match or backend state. Prefer a meaningful success indicator; confirm side effects separately when necessary. Screenshots in the audit report are captured **before** actions, so they are initial-layout evidence, not post-action confirmation. The tagged v0.1.1 original example used the slot-only check; the historical evidence above measures that original script. All fixtures are offline and fictional.
+
+中文：页面出现“Sunday, 2pm”并不表示预约成功，只有更明确的成功状态才能区分这两个示例；真实业务仍需独立核验后台结果。
+
+The browser integration tests exercise the deliberately broken and repaired pages, the same-slot failure fixture, and the real CLI's three outcome assertions. A separate command-line test checks invalid inputs and flags. Do not count an unexecuted browser test as a pass.
 
 ## 中文速览
 
