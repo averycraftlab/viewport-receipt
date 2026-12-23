@@ -40,3 +40,28 @@ Do not mark the entire experience accessible based on screenshots or automated c
 - Next recommended change:
 
 If a redesign is requested, test fidelity, usability, and functional behavior independently. Preserve facts, required labels, and any protected baseline.
+
+## Approved-copy revisions (Viewport Receipt v0.3.0+)
+
+For trusted fixed-frame static HTML design outputs with explicit approved fields,
+preserve the original HTML and manifest before editing. Copy Proof accepts unique
+CSS selectors and explicit expected phrases, with optional known stale phrases.
+Use `match: "exact"` for a fixed field such as a date, price or booth identifier.
+Do not derive the expected facts from the generated output itself. Have the
+owner confirm the authoritative content when it is ambiguous.
+
+Once the approved baseline is frozen, keep artifact labels, dimensions, rule
+IDs, selectors, expected phrases, match modes and stale phrases unchanged. A
+revision manifest may point to different HTML files. Run:
+
+```sh
+node audit.cjs copy-review baseline.json revision.json --out new-review-directory
+```
+
+Inspect the before/after evidence and report resolved, regressed, open and
+retained checks separately. Exit 0 means all scoped revision checks passed;
+exit 1 means some remain non-passing; exit 2 means the contract drifted or the
+run could not be verified. Never skip or weaken a check to obtain a pass.
+If approved requirements intentionally change, establish a new baseline and
+explain the change. This is not OCR, semantic validation, print preflight,
+visual-quality scoring or permission to release private imagery.
