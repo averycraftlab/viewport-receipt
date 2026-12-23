@@ -34,6 +34,7 @@ jobs:
           python tests/review_sheet.py
           python tests/review_preference.py
           python tests/session_roundtrip.py
+          ART_CLASSIC_SCROLLBARS=1 python tests/session_roundtrip.py
           python tests/session_example.py
       - uses: actions/upload-artifact@v4
         with:

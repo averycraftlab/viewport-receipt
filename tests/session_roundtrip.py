@@ -1,7 +1,7 @@
 """Real local JSON download/open: cross-file and cross-browser-context roundtrip."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, TimeoutError
 import copy,json,os
 ROOT=Path(__file__).resolve().parents[1]
 title='Test <img src=x onerror="alert(1)"> 中文'
@@ -24,7 +24,8 @@ def assert_frames(app,expected_title):
         assert app.frame_locator('#frame-'+k).locator('h1').inner_text()==expected_title
 
 with sync_playwright() as p, TemporaryDirectory() as tmp:
-    folder=Path(tmp);browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox'])
+    folder=Path(tmp);classic=os.environ.get('ART_CLASSIC_SCROLLBARS')=='1'
+    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),args=['--no-sandbox']+(['--disable-features=OverlayScrollbar'] if classic else []),ignore_default_args=['--hide-scrollbars'] if classic else None)
     for source,target in [('index.html','art-direction-trials.html'),('art-direction-trials.html','index.html')]:
         source_ctx=browser.new_context(viewport={'width':1440,'height':1000},offline=True,accept_downloads=True)
         app=source_ctx.new_page();app.goto((ROOT/source).as_uri())
@@ -94,10 +95,23 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
         assert restored==expected
         # Restored trial is editable, not a static report. Explicit reconfirmation.
         app.locator('#review-preferred').select_option('b')
-        with app.expect_download() as dl: app.locator('#export-review').click()
+        def diagnostics():
+            return app.evaluate("""()=>({status:document.querySelector('#review-status').textContent,disabled:document.querySelector('#export-review').disabled,frame:[...document.querySelectorAll('iframe')].map(f=>{const d=f.contentDocument;return {width:f.style.width,inner:d.defaultView.innerWidth,client:d.documentElement.clientWidth,scroll:d.documentElement.scrollWidth,clientHeight:d.documentElement.clientHeight,scrollHeight:d.documentElement.scrollHeight,title:d.querySelector('h1').textContent,style:d.body.dataset.style,vars:d.documentElement.getAttribute('style')}})})""")
+        state=diagnostics()
+        print(source,target,'before export',json.dumps(state,ensure_ascii=False),flush=True)
+        if classic:
+            assert any(f['client']<f['inner'] for f in state['frame']),state
+        assert all(f['inner']==390 for f in state['frame']),state
+        try:
+            with app.expect_download(timeout=4000) as dl: app.locator('#export-review').click()
+        except TimeoutError:
+            print("DOWNLOAD FAILED",json.dumps(diagnostics(),ensure_ascii=False),'errors',errors,flush=True)
+            raise
         review=folder/'review.html';dl.value.save_as(review)
         reader=ctx.new_page();reader.goto(review.as_uri())
         assert reader.locator('.selected h2').inner_text()=='Grid Current'
+        for f in state['frame']:
+            assert 'source content width '+str(f['client'])+' CSS px' in reader.locator('.comparison').inner_text()
         assert reader.locator('#rationale-a').text_content()==note_a
         assert reader.locator('#rationale-b').text_content()==note_b
         reader.close()
