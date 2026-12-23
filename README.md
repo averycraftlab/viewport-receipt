@@ -1,5 +1,7 @@
 # Viewport Receipt
 
+[English](README.md) · [简体中文](README.zh-CN.md)
+
 <img src="docs/viewport-receipt-logo.svg" alt="Viewport Receipt project mark" width="56" height="56">
 
 **Your AI built a beautiful screen. Did it survive a 360px viewport? Did the approved copy survive the redesign?**
