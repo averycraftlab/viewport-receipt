@@ -4,7 +4,9 @@
  const clone = x => JSON.parse(JSON.stringify(x));
  const presets = window.DIRECTIONS;
  const lanes = {a: {preset:0,tokens:clone(presets[0].tokens),note:"",filter:"all",saved:[]},b:{preset:1,tokens:clone(presets[1].tokens),note:"",filter:"all",saved:[]}};
- let active = "a", scenario="standard", viewport=640, tab="controls";
+ // One allowlisted built-in case only; never serialize or restore user copy in the URL.
+ const namedChinesePhoneCase = location.hash === "#case=zh390";
+ let active = "a", scenario=namedChinesePhoneCase?"zh":"standard", viewport=namedChinesePhoneCase?390:640, tab="controls";
  const fields = {bg:"Background",surface:"Surface",ink:"Text",muted:"Muted text",accent:"Primary",accentInk:"On primary",line:"Border"};
  const fontOptions = ["system-ui, sans-serif","Georgia, Times, serif","ui-monospace, monospace","Arial, sans-serif"];
  const limits = {titleSize:[26,64],titleWeight:[400,900],bodySize:[13,20],radius:[0,30],space:[10,36]};
@@ -162,5 +164,6 @@
  $("export-md").addEventListener("click",()=>download("DESIGN.md",markdown(lanes[active]),"text/markdown;charset=utf-8"));
  $("export-json").addEventListener("click",()=>download("tokens.json",JSON.stringify(tree(lanes[active]),null,2)+"\n","application/json"));
  $("export-css").addEventListener("click",()=>download("tokens.css",":root {\n"+Object.entries(cssVars(lanes[active].tokens)).map(([k,v])=>"  --"+k+": "+v+";").join("\n")+"\n}\n","text/css"));
+ $("scenario").value=scenario;$("viewport").value=String(viewport);
  choose("a");renderFixture("a");renderFixture("b");
 })();

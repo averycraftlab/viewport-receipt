@@ -49,6 +49,8 @@ The fixture can also render [Chinese content](docs/chinese.png); the exact font 
 
 Same Chinese headline, same real 390 CSS px width, both with no horizontal overflow. In this captured Chromium/Linux run (actual rendered fallback Noto Sans CJK SC), Paper Trail leaves “遇。” on a short second line; Grid Current keeps the phrase intact. For this specific copy and width, the latter is the cleaner choice if continuity of the phrase matters. Measure fit, then still look at the composition. The font, size and other preset choices differ; other platforms or copy may change the result. [Actual source and standalone measurements](docs/cjk-layout-case.json).
 
+The current source preview supports an initial-load built-in case: open its `index.html#case=zh390` (or the current standalone build with the same fragment). It starts with Paper Trail and Grid Current at 390 CSS px; no fragment or any unrecognized fragment opens the standard 640 px trial. Only this fixed fictional fixture is addressable, not your text, token edits or decision rationale. The original v0.1.1 release remains unchanged; a public hosted link is not enabled yet.
+
 同一中文标题、同为 390 CSS px，两栏均无横向溢出；在本次 Chromium / Noto Sans CJK SC 环境中，Paper Trail 的“遇。”被挤到第二行，Grid Current 保持一行。能放下，不等于排版合适。这是单一示例的阅读判断，不代表一种风格普遍更好。
 
 ## Give the selected direction to your agent
