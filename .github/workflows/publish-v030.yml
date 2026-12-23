@@ -1,0 +1,61 @@
+name: Publish Viewport Receipt v0.3.0
+on:
+  push:
+    branches: [copy-review-v030-release-stage]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '81443af0d9a108655370762bc0515a451d100d3a'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Verify and generate real evidence
+        run: |
+          npm test
+          node audit.cjs copy-review examples/copy-proof/before.json examples/copy-proof/after.json --out fixed
+          set +e
+          node audit.cjs copy-review examples/copy-proof/after.json examples/copy-proof/before.json --out regressed
+          regressed=$?
+          node audit.cjs copy-review examples/copy-proof/before.json examples/copy-proof/weakened.json --out drift
+          drift=$?
+          set -e
+          test "$regressed" -eq 1
+          test "$drift" -eq 2
+          node --input-type=commonjs - <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const r=name=>JSON.parse(fs.readFileSync(name+'/copy-review.json'));
+          assert.equal(r('fixed').verdict,'PASS');
+          assert.deepEqual(r('fixed').counts,{resolved:3,regressed:0,open:0,retained:6});
+          assert.equal(r('regressed').verdict,'FAIL');
+          assert.deepEqual(r('regressed').counts,{resolved:0,regressed:3,open:0,retained:6});
+          assert.equal(r('drift').verdict,'CONTRACT_CHANGED');
+          assert.deepEqual(r('drift').differences,[{artifact:'Website',rule:'Access condition',reason:'Approved rule removed'}]);
+          JS
+          mkdir release-assets
+          for result in fixed regressed drift; do
+            cp "$result/copy-review.html" "release-assets/copy-review-$result.html"
+            cp "$result/copy-review.json" "release-assets/copy-review-$result.json"
+          done
+          sha256sum release-assets/* | tee release-assets/SHA256SUMS.txt
+      - name: Verify packaged CLI before release
+        run: |
+          package=$(npm pack --silent)
+          mkdir -p "$RUNNER_TEMP/clean-cli"
+          cp -r examples/copy-proof "$RUNNER_TEMP/clean-cli/fixtures"
+          cd "$RUNNER_TEMP/clean-cli"
+          npm_config_cache="$RUNNER_TEMP/copy-review-npm-cache" npm exec --yes --package="$GITHUB_WORKSPACE/$package" -- viewport-receipt --version | grep -x 0.3.0
+          npm_config_cache="$RUNNER_TEMP/copy-review-npm-cache" npm exec --yes --package="$GITHUB_WORKSPACE/$package" -- viewport-receipt copy-review fixtures/before.json fixtures/after.json --out proof
+          node --input-type=commonjs -e 'const r=require("./proof/copy-review.json");if(r.verdict!=="PASS"||r.counts.resolved!==3)process.exit(1)'
+      - name: Publish verified stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.3.0 release-assets/* --target '81443af0d9a108655370762bc0515a451d100d3a' --latest --title 'Viewport Receipt v0.3.0 · Copy Review' --notes 'Copy Review compares two design revisions under one identical approved copy contract. Actual synthetic example: three resolved findings, six retained, zero regressions; reverse revision correctly fails, and deleting an approved rule refuses comparison. Includes offline paired screenshots, machine-readable evidence and exact fixed-field matching. Nineteen CLI/browser tests and cold packaged execution gate this release. Scope remains trusted static HTML, explicit rules and fixed-frame text geometry; not OCR, print preflight or creative approval.'
