@@ -1,0 +1,109 @@
+{
+  "browserVersion": "158.0.8127.0",
+  "source": {
+    "a": {
+      "text": "让好想法在这里相遇。",
+      "lines": [
+        "让好想法在这里相",
+        "遇。"
+      ],
+      "lang": "zh-CN",
+      "width": 390,
+      "client": 390,
+      "scroll": 390,
+      "fontFamily": "Georgia, Times, serif",
+      "fontSize": "36.54px",
+      "fontWeight": "700",
+      "status": "No horizontal overflow",
+      "platformFonts": [
+        {
+          "familyName": "Noto Sans CJK SC",
+          "postScriptName": "NotoSansCJKsc-Regular",
+          "isCustomFont": false,
+          "glyphCount": 10
+        }
+      ]
+    },
+    "b": {
+      "text": "让好想法在这里相遇。",
+      "lines": [
+        "让好想法在这里相遇。"
+      ],
+      "lang": "zh-CN",
+      "width": 390,
+      "client": 390,
+      "scroll": 390,
+      "fontFamily": "system-ui, sans-serif",
+      "fontSize": "31.32px",
+      "fontWeight": "700",
+      "status": "No horizontal overflow",
+      "platformFonts": [
+        {
+          "familyName": "Noto Sans CJK SC",
+          "postScriptName": "NotoSansCJKsc-Regular",
+          "isCustomFont": false,
+          "glyphCount": 10
+        }
+      ]
+    },
+    "assetSha256": "019617828b64ebda216aa341343dfed1187a1af8b7662ca6049451a07bf60c93",
+    "version": "V0.1.1",
+    "customLang": {
+      "a": "en",
+      "b": "en"
+    }
+  },
+  "standalone": {
+    "a": {
+      "text": "让好想法在这里相遇。",
+      "lines": [
+        "让好想法在这里相",
+        "遇。"
+      ],
+      "lang": "zh-CN",
+      "width": 390,
+      "client": 390,
+      "scroll": 390,
+      "fontFamily": "Georgia, Times, serif",
+      "fontSize": "36.54px",
+      "fontWeight": "700",
+      "status": "No horizontal overflow",
+      "platformFonts": [
+        {
+          "familyName": "Noto Sans CJK SC",
+          "postScriptName": "NotoSansCJKsc-Regular",
+          "isCustomFont": false,
+          "glyphCount": 10
+        }
+      ]
+    },
+    "b": {
+      "text": "让好想法在这里相遇。",
+      "lines": [
+        "让好想法在这里相遇。"
+      ],
+      "lang": "zh-CN",
+      "width": 390,
+      "client": 390,
+      "scroll": 390,
+      "fontFamily": "system-ui, sans-serif",
+      "fontSize": "31.32px",
+      "fontWeight": "700",
+      "status": "No horizontal overflow",
+      "platformFonts": [
+        {
+          "familyName": "Noto Sans CJK SC",
+          "postScriptName": "NotoSansCJKsc-Regular",
+          "isCustomFont": false,
+          "glyphCount": 10
+        }
+      ]
+    },
+    "assetSha256": "029f3c35632873a9a920dee22726111931717a0afa6e2244e60eb8db4809c57a",
+    "version": "V0.1.1",
+    "customLang": {
+      "a": "en",
+      "b": "en"
+    }
+  }
+}

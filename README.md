@@ -43,6 +43,14 @@ Each downloadable example is a sample from the same production export path. All 
 
 The fixture can also render [Chinese content](docs/chinese.png); the exact font fallback depends on locally installed fonts. The viewport dimension is measured in CSS pixels even where the displayed frame is reduced to fit the workspace. Scroll each frame to inspect its full content. The app measures horizontal overflow and five explicit foreground/background contrast pairs. These checks are intentionally limited and are **not full accessibility or usability certification**. Look for poor wraps, orphaned characters and competing hierarchy yourself.
 
+### A passing measurement can still leave a design decision
+
+![Current v0.1.1 offline browser at 390 CSS px: Paper Trail leaves 遇。 on line two while Grid Current keeps the same heading together; both report no horizontal overflow.](docs/cjk-layout-case.png)
+
+Same Chinese headline, same real 390 CSS px width, both with no horizontal overflow. In this captured Chromium/Linux run (actual rendered fallback Noto Sans CJK SC), Paper Trail leaves “遇。” on a short second line; Grid Current keeps the phrase intact. For this specific copy and width, the latter is the cleaner choice if continuity of the phrase matters. Measure fit, then still look at the composition. The font, size and other preset choices differ; other platforms or copy may change the result. [Actual source and standalone measurements](docs/cjk-layout-case.json).
+
+同一中文标题、同为 390 CSS px，两栏均无横向溢出；在本次 Chromium / Noto Sans CJK SC 环境中，Paper Trail 的“遇。”被挤到第二行，Grid Current 保持一行。能放下，不等于排版合适。这是单一示例的阅读判断，不代表一种风格普遍更好。
+
 ## Give the selected direction to your agent
 
 Keep the downloaded `DESIGN.md` and `tokens.json` in your own project root. Example:
@@ -100,6 +108,7 @@ Tests require Python, Playwright, Chromium, and PyYAML. Only validation needs th
 
 - One common, fictional fixture: no site import, prompt-to-code generation, or Figma connection.
 - Session-local state. Download edited tokens before refreshing.
+- Built-in Chinese content has `lang=zh-CN`; custom entered copy inherits the English fixture and has no separate language marking. No assistive-language or screen-reader behavior is claimed.
 - Frames have a fixed disclosed viewport height and scroll, so screenshot appearance alone does not prove the entire page fits.
 - Only selected role pairs are measured for contrast; no automated claim of WCAG conformance.
 - The preset direction combines structured tokens with authored style guidance. CSS export contains variables, not class rules or a generated UI.
