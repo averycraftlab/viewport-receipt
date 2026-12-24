@@ -76,3 +76,36 @@ test('invalid contract refuses ambiguous duplicate ids and traversal',()=>{
  validate(c);const d=structuredClone(c);d.artifacts[0].rules.push(d.artifacts[0].rules[0]);assert.throws(()=>validate(d),/Invalid rule/);
  c.artifacts[0].file='../a.pdf';assert.throws(()=>validate(c),/Invalid artifact/);
 });
+
+test('runaway pagination preserves actual count and skips bounded extraction/rendering without false passes',async()=>{
+ const t=await fs.mkdtemp(path.join(os.tmpdir(),'pdf-proof-limit-'));
+ try{
+  const lines=[['Registration required'],...Array.from({length:100},()=>[])];
+  const oversized=pdf(lines), control=pdf([['Registration required']]);
+  await fs.writeFile(path.join(t,'oversized.pdf'),oversized);
+  await fs.writeFile(path.join(t,'control.pdf'),control);
+  const rule={id:'Require registration',page:1,expected:'Registration required'};
+  const manifest=path.join(t,'contract.json');
+  await fs.writeFile(manifest,JSON.stringify({version:1,title:'Runaway page count',artifacts:[
+   {label:'Control',file:'control.pdf',pageCount:1,rules:[rule]},
+   {label:'Oversized',file:'oversized.pdf',pageCount:1,rules:[rule]}
+  ]}));
+  const out=path.join(t,'out'),p=run(manifest,out);
+  assert.equal(p.status,1,p.stderr);
+  const report=await read(path.join(out,'pdf-proof.json'));
+  assert.deepEqual(report.counts,{passed:1,attention:1,pageCountMismatches:1});
+  const oversizedReport=report.artifacts[1];
+  assert.equal(oversizedReport.actualPageCount,101);
+  assert.equal(oversizedReport.pageInspectionStatus,'skipped-page-limit');
+  assert.equal(oversizedReport.pageCountStatus,'mismatch');
+  assert.equal(oversizedReport.sha256,createHash('sha256').update(oversized).digest('hex'));
+  assert.equal(oversizedReport.pages[0].results[0].status,'not-checked');
+  assert.equal(oversizedReport.pages[0].results[0].observedCount,null);
+  assert.equal('extractedText' in oversizedReport.pages[0],false);
+  const html=await fs.readFile(path.join(out,'pdf-proof.html'),'utf8');
+  assert.match(html,/101 \/ 1 expected physical pages/);
+  assert.match(html,/Page inspection skipped/);
+  assert.match(html,/no text extraction or page previews were attempted/);
+  assert.equal((html.match(/data:image\/png;base64,/g)||[]).length,1);
+ }finally{await fs.rm(t,{recursive:true,force:true})}
+});

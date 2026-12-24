@@ -298,8 +298,11 @@ The command refuses existing output directories. Exit 0 means all specified
 line and page-count checks match; exit 1 means attention needed; exit 2
 means invalid input or extraction/rendering failure.
 
-**Limits:** 1–6 PDFs, each up to 50 MiB and 100 pages, at most 12 checked
-pages total, 1–40 rules per file. Only check trusted local PDFs.
+**Limits:** 1–6 PDFs, each up to 50 MiB; expected counts 1–100 pages, at most
+12 checked pages total, 1–40 rules per file. If a valid actual PDF exceeds 100
+physical pages, the receipt records the reported count and its mismatch (exit 1),
+marks all text checks for that PDF not checked, and skips extraction and rendering.
+Unknown page count is still an error (exit 2). Only check trusted local PDFs.
 Text extraction may include invisible, overlapped or incorrectly mapped glyphs.
 It does not establish legibility, reading order, OCR, bleed, fonts, color,
 binding, page geometry, visual fidelity or print approval. Inspect the rendered
