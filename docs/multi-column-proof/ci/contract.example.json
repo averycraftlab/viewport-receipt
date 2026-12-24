@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "title": "Approved fictional slide handoff",
+  "artifacts": [
+    {
+      "label": "Final export",
+      "file": "final.pdf",
+      "pageCount": 1,
+      "extractionMode": "content-stream",
+      "rules": [
+        {
+          "id": "Card 1",
+          "page": 1,
+          "expected": "Approved budget"
+        },
+        {
+          "id": "Card 2",
+          "page": 1,
+          "expected": "Delivery window"
+        },
+        {
+          "id": "Card 3",
+          "page": 1,
+          "expected": "Registration required"
+        }
+      ]
+    }
+  ]
+}

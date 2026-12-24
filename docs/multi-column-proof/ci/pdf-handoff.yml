@@ -1,0 +1,22 @@
+# Copy into .github/workflows/pdf-handoff.yml in your repository.
+# Check only trusted, deliberately selected local PDF exports.
+name: PDF handoff gate
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  pdf-proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install PDF inspection tools
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Check the final exported PDFs
+        working-directory: handoff
+        run: |
+          npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/1bac0a5dd9f01292fbbe3df490dd12a4b8e833a2.tar.gz -- viewport-receipt pdf-proof contract.json --out "$RUNNER_TEMP/pdf-proof"

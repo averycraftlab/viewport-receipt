@@ -36,3 +36,5 @@ The source PDFs are preserved as committed. To regenerate locally, install the
 matching Playwright browser, or set CHROMIUM_PATH to a compatible installed
 binary, then run `node docs/multi-column-proof/generate.mjs`. Do not expect
 byte-identical regenerated PDF metadata or font metrics across platforms.
+
+[Use this check as a manual PDF handoff gate in GitHub Actions](ci/README.md). The recipe does not upload receipts by default.
