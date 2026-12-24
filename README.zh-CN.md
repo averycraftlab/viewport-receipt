@@ -8,6 +8,14 @@ Viewport Receipt 是一套本地优先的设计验收工具，面向使用 AI �
 
 ![同一虚构预约页面的真实验收前后对比](docs/viewport-receipt-readme-hero.png)
 
+## 一个容易被漏掉的设计问题
+
+两份宣传单在屏幕上完全一样，同样通过 3/3 的指定文案检查。不过，其中一份导出的 PDF 少了必要的报名条件（`Registration required`）。即便页数与页面尺寸相同，交付文件仍然不同。
+
+![同屏截图、两份实际 PDF 与缺失条件的对比](docs/export-boundary/preview.webp)
+
+因此应分别检查 **屏幕、修订、实际交付文件**。PDF Proof 对两个真实测试 PDF 的物理页进行文本提取和核对：5 项匹配，1 项需要关注，页数都正确。[下载实际报告](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.4.0/pdf-proof.html)。
+
 ## 先体验，不安装
 
 [下载 Design Proof Lab（ZIP）](https://github.com/averycraftlab/viewport-receipt/archive/9246c837c092eb0f51f1959257ce7c4c770dc033.zip)，解压后用浏览器打开根目录的 `index.html`。可以比较设计方向、查看真实修订回归报告和 PDF 交付证据、检查视频锁定区间。无需账号或安装；目前是离线演示，不是托管网站。
@@ -20,33 +28,39 @@ Viewport Receipt 是一套本地优先的设计验收工具，面向使用 AI �
 
 报告为独立 HTML 文件，下载后打开；例子和测试数据均为虚构，不代表客户项目。
 
-## 一个容易被漏掉的设计问题
-
-两份宣传单在屏幕上完全一样，同样通过 3/3 的指定文案检查。不过，其中一份导出的 PDF 少了必要的报名条件（`Registration required`）。即便页数与页面尺寸相同，交付文件仍然不同。
-
-![同屏截图、两份实际 PDF 与缺失条件的对比](docs/export-boundary/preview.webp)
-
-因此应分别检查 **屏幕、修订、实际交付文件**。PDF Proof 对两个真实测试 PDF 的物理页进行文本提取和核对：5 项匹配，1 项需要关注，页数都正确。[下载实际报告](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.4.0/pdf-proof.html)。
-
 ## 复现四个验收场景
 
-需要 Node.js 20+ 与 Chromium。首次安装依赖需要联网，可信本地 HTML 的验收不需要 AI API 或上传文件。以下命令使用确切的 v0.4.0 源码。
+需要 Node.js 20+。首先获取确切的 v0.4.0 源码并安装依赖（首次安装需联网）。只想复现上面的 PDF 漏字案例？执行下面三行后直接跳到[第 4 项](#4-最终导出的-pdf-是否保留了指定字段)，无需安装浏览器。HTML 验收使用可信本地文件，不需要 AI API 或上传文件。
 
 ```bash
 git clone --branch v0.4.0 --depth 1 https://github.com/averycraftlab/viewport-receipt.git
 cd viewport-receipt
 npm ci
+```
+
+第 1–3 项需要 Chromium。安装 Playwright 对应浏览器：
+
+```bash
 npx playwright install chromium
 ```
+
+如果浏览器下载源不可访问，而本机已安装兼容的 Chrome/Chromium，可以改用其可执行文件。例如 macOS（已安装 Google Chrome 时）：
+
+```bash
+export CHROMIUM_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+```
+
+第 4 项只需 Poppler，不依赖 Chromium。
 
 ### 1. 界面是否经得起手机和桌面检查？
 
 ```bash
 node audit.cjs examples/before.html --screens audit-output/before --output audit-output/before/report.json --brief audit-output/before/repair.md
 node audit.cjs examples/after.html --screens audit-output/after --output audit-output/after/report.json --brief audit-output/after/repair.md
+node audit.cjs examples/after.html --actions examples/booking-flow.json --screens audit-output/actions --output audit-output/actions/report.json --brief audit-output/actions/repair.md
 ```
 
-实际虚构预约案例：修复前手机 17 项、桌面 16 项发现；修复后同一组测量为零。四个显式离线交互步骤也通过了两个尺寸的检查。结果包括原始截图、编号标注、JSON 和修复说明。交互测试不等于真实业务后台完成。
+实际虚构预约案例：修复前手机 17 项、桌面 16 项发现；修复后同一组测量为零。第三条命令运行四个显式离线交互步骤，两个尺寸均通过。前两条默认只输出检查结果，即使发现问题也可能返回 0；如需把严重布局问题当作命令失败，增加 `--fail-on-major`。结果包括原始截图、编号标注、JSON 和修复说明。交互测试不等于真实业务后台完成。
 
 ### 2. AI 改版是否保留了已确认文案？
 
@@ -55,7 +69,7 @@ node audit.cjs copy-proof examples/copy-proof/before.json --out copy-before
 node audit.cjs copy-proof examples/copy-proof/after.json --out copy-after
 ```
 
-针对可信静态 HTML，按指定 CSS 选择器核对文本、已过期短语和初始画面中的文字几何情况。虚构会议物料三份设计稿共 9 条规则，修复前 3 项需要关注，修复后 9 项匹配。
+针对可信静态 HTML，按指定 CSS 选择器核对文本、已过期短语和初始画面中的文字几何情况。虚构会议物料三份设计稿共 9 条规则，修复前 3 项需要关注，修复后 9 项匹配。第一条返回 1（故意有问题），第二条返回 0；这不是安装失败。
 
 ### 3. 修订时有没有改坏已经通过的内容？
 
@@ -64,13 +78,13 @@ node audit.cjs copy-review examples/copy-proof/before.json examples/copy-proof/a
 node audit.cjs copy-review examples/copy-proof/after.json examples/copy-proof/before.json --out review-regressed
 ```
 
-固定原有验收合同，比较两版 HTML，区分已修复、出现回归、仍待检查和保持通过。上面的正向案例解决 3 条问题，反向案例重新引入 3 条问题。删除规则或改变规则含义会拒绝比较，而非制造通过。
+固定原有验收合同，比较两版 HTML，区分已修复、出现回归、仍待检查和保持通过。上面的正向案例解决 3 条问题，反向案例重新引入 3 条问题，预计退出码依次为 0、1。删除规则或改变规则含义会拒绝比较，而非制造通过。
 
 ![实际修订回归报告](docs/copy-proof/revision-preview.webp)
 
 ### 4. 最终导出的 PDF 是否保留了指定字段？
 
-需要安装 Poppler（macOS：`brew install poppler`；Ubuntu：`sudo apt-get install poppler-utils`）。
+**这个案例无需浏览器安装。** 需要安装 Poppler（macOS：`brew install poppler`；Ubuntu：`sudo apt-get install poppler-utils`）。
 
 ```bash
 node audit.cjs pdf-proof docs/export-boundary/pdf-contract.json --out final-pdf-proof
