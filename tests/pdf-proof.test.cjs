@@ -14,7 +14,10 @@ const read=async f=>JSON.parse(await fs.readFile(f,'utf8'));
 function pdf(pages){
  const objects=['<< /Type /Catalog /Pages 2 0 R >>',`<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_,i)=>`${4+i*2} 0 R`).join(' ')}] >>`,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
  for(const [i,lines] of pages.entries()){
-  const content=lines.map((s,j)=>`BT /F1 13 Tf 40 ${350-j*24} Td (${s.replace(/[()\\]/g,m=>'\\'+m)}) Tj ET\n`).join('');
+  const content=lines.map((row,j)=>{
+   const [s,x,y]=Array.isArray(row)?row:[row,40,350-j*24];
+   return `BT /F1 13 Tf ${x} ${y} Td (${s.replace(/[()\\]/g,m=>'\\'+m)}) Tj ET\n`;
+  }).join('');
   objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5+i*2} 0 R >>`,`<< /Length ${Buffer.byteLength(content)} >>\nstream\n${content}\nendstream`);
  }
  let p='%PDF-1.4\n',offsets=[0];for(const [i,o] of objects.entries()){offsets.push(Buffer.byteLength(p));p+=`${i+1} 0 obj\n${o}\nendobj\n`;}
@@ -107,5 +110,35 @@ test('runaway pagination preserves actual count and skips bounded extraction/ren
   assert.match(html,/Page inspection skipped/);
   assert.match(html,/no text extraction or page previews were attempted/);
   assert.equal((html.match(/data:image\/png;base64,/g)||[]).length,1);
+ }finally{await fs.rm(t,{recursive:true,force:true})}
+});
+
+test('explicit content-stream mode separates exact headings on a shared visual row without changing the default',async()=>{
+ const t=await fs.mkdtemp(path.join(os.tmpdir(),'pdf-proof-columns-'));
+ try{
+  const positive=pdf([[['Left heading',20,350],['Left body',20,326],['Right heading',165,350],['Right body',165,326]]]);
+  const negative=pdf([[['Left heading',20,350],['Left body',20,326],['Right heading extra',165,350],['Right body',165,326]]]);
+  await fs.writeFile(path.join(t,'positive.pdf'),positive);
+  await fs.writeFile(path.join(t,'negative.pdf'),negative);
+  await fs.writeFile(path.join(t,'duplicates.pdf'),pdf([[['Right heading',20,350],['Left body',20,326],['Right heading',165,350],['Right body',165,326]]]));
+  const rule={id:'Right',page:1,expected:'Right heading'};
+  const base={label:'Layout',file:'positive.pdf',pageCount:1,rules:[rule]};
+  const manifest=path.join(t,'contract.json');
+  const c={version:1,title:'Column headings',artifacts:[
+   base,{...base,label:'Explicit stream',extractionMode:'content-stream'},
+   {...base,label:'Changed heading',file:'negative.pdf',extractionMode:'content-stream'},
+   {...base,label:'Duplicate',file:'duplicates.pdf',extractionMode:'content-stream'},
+   {...base,label:'Stale',extractionMode:'content-stream',rules:[{...rule,stale:['Left heading']}]}]};
+  await fs.writeFile(manifest,JSON.stringify(c));
+  const out=path.join(t,'out'),p=run(manifest,out);assert.equal(p.status,1,p.stderr);
+  const report=await read(path.join(out,'pdf-proof.json'));
+  assert.deepEqual(report.artifacts.map(a=>a.extractionMode),['layout','content-stream','content-stream','content-stream','content-stream']);
+  assert.deepEqual(report.artifacts.map(a=>a.pages[0].results[0].status),['missing','pass','missing','count-mismatch','stale']);
+  assert.match(report.artifacts[0].pages[0].extractedText,/Left heading +Right heading/);
+  const html=await fs.readFile(path.join(out,'pdf-proof.html'),'utf8');
+  assert.match(html,/content-stream order \(Poppler raw\)/);
+  assert.match(html,/physical layout \(Poppler layout\)/);
+  const invalid=structuredClone(c);invalid.artifacts[0].extractionMode='auto';
+  assert.throws(()=>validate(invalid),/extractionMode/);
  }finally{await fs.rm(t,{recursive:true,force:true})}
 });

@@ -294,6 +294,18 @@ whitespace normalization (not substrings); `Booth C080` does not match
 `Booth C08`. The expected count defaults to one. Exact stale lines take
 priority. A textless page requires review. If a phrase wraps across extracted
 lines, check each line separately and retain human review.
+
+**Multi-column slide and brochure text (development branch):** the default
+extraction mode is `layout` (Poppler's `-layout`), which can join adjacent
+columns into one extracted line. If a PDF has that specific problem, set
+`"extractionMode": "content-stream"` on the artifact, next to `pageCount`,
+to compare complete lines from Poppler's `-raw` extraction instead. Inspect
+the extracted text and rendered page before adopting this mode in a frozen
+contract. It can separate existing column headings in some HTML-to-PDF
+exports, but content-stream order need not match visual order. It is never
+an automatic fallback, and does not loosen exact matching, count, or stale
+checks. The selected mode is recorded in the receipt. This opt-in is not
+available in the pinned v0.4.0 release.
 The command refuses existing output directories. Exit 0 means all specified
 line and page-count checks match; exit 1 means attention needed; exit 2
 means invalid input or extraction/rendering failure.
