@@ -1,6 +1,6 @@
 # Viewport Receipt｜用证据验收 AI 设计
 
-[English](README.md) · [v0.4.0 正式版](https://github.com/averycraftlab/viewport-receipt/releases/tag/v0.4.0) · MIT
+[English](README.md) · [v0.4.1 正式版](https://github.com/averycraftlab/viewport-receipt/releases/tag/v0.4.1) · MIT
 
 **AI 把画面做漂亮了，不代表它能用，也不代表最终交付保留了需求。**
 
@@ -30,10 +30,12 @@ Viewport Receipt 是一套本地优先的设计验收工具，面向使用 AI �
 
 ## 复现四个验收场景
 
-需要 Node.js 20+。首先获取确切的 v0.4.0 源码并安装依赖（首次安装需联网）。只想复现上面的 PDF 漏字案例？执行下面三行后直接跳到[第 4 项](#4-最终导出的-pdf-是否保留了指定字段)，无需安装浏览器。HTML 验收使用可信本地文件，不需要 AI API 或上传文件。
+多栏 PPT/PDF 有时会把几个相邻标题提取成一行。[真实三栏 PDF 对照案例](docs/multi-column-proof/README.md) 显示默认模式匹配 0/3（标题实际存在）；v0.4.1 可显式指定逐 PDF 的 content-stream 提取模式，同一文件匹配 3/3，受控漏字版仍提示 1 条遗漏。该模式不自动放宽核对规则，也不代表视觉校验。
+
+需要 Node.js 20+。首先获取确切的 v0.4.1 源码并安装依赖（首次安装需联网）。只想复现上面的 PDF 漏字案例？执行下面三行后直接跳到[第 4 项](#4-最终导出的-pdf-是否保留了指定字段)，无需安装浏览器。HTML 验收使用可信本地文件，不需要 AI API 或上传文件。
 
 ```bash
-git clone --branch v0.4.0 --depth 1 https://github.com/averycraftlab/viewport-receipt.git
+git clone --branch v0.4.1 --depth 1 https://github.com/averycraftlab/viewport-receipt.git
 cd viewport-receipt
 npm ci
 ```

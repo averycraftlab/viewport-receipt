@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "title": "The same slide, checked two ways",
+  "artifacts": [
+    {
+      "label": "Default physical layout",
+      "file": "control.pdf",
+      "pageCount": 1,
+      "rules": [
+        {
+          "id": "Card 1",
+          "page": 1,
+          "expected": "Approved budget"
+        },
+        {
+          "id": "Card 2",
+          "page": 1,
+          "expected": "Delivery window"
+        },
+        {
+          "id": "Card 3",
+          "page": 1,
+          "expected": "Registration required"
+        }
+      ]
+    },
+    {
+      "label": "Control · content-stream",
+      "file": "control.pdf",
+      "pageCount": 1,
+      "rules": [
+        {
+          "id": "Card 1",
+          "page": 1,
+          "expected": "Approved budget"
+        },
+        {
+          "id": "Card 2",
+          "page": 1,
+          "expected": "Delivery window"
+        },
+        {
+          "id": "Card 3",
+          "page": 1,
+          "expected": "Registration required"
+        }
+      ],
+      "extractionMode": "content-stream"
+    },
+    {
+      "label": "Missing heading · content-stream",
+      "file": "negative.pdf",
+      "pageCount": 1,
+      "rules": [
+        {
+          "id": "Card 1",
+          "page": 1,
+          "expected": "Approved budget"
+        },
+        {
+          "id": "Card 2",
+          "page": 1,
+          "expected": "Delivery window"
+        },
+        {
+          "id": "Card 3",
+          "page": 1,
+          "expected": "Registration required"
+        }
+      ],
+      "extractionMode": "content-stream"
+    }
+  ]
+}

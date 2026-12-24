@@ -11,7 +11,7 @@ Inspect trusted HTML, capture actual browser evidence, and give your coding agen
 a reproducible repair brief. Check an explicit copy contract before and after
 a redesign rather than trusting the visual result.
 
-**[Get v0.4.0](https://github.com/averycraftlab/viewport-receipt/releases/tag/v0.4.0) · [Run in your project](#try-it-in-two-minutes) · [Use the agent skill](#use-the-review-skill-in-your-coding-agent)**
+**[Get v0.4.1](https://github.com/averycraftlab/viewport-receipt/releases/tag/v0.4.1) · [Run in your project](#try-it-in-two-minutes) · [Use the agent skill](#use-the-review-skill-in-your-coding-agent)**
 
 ![Real 360px viewport evidence: before and after the checked synthetic booking fixture](docs/viewport-receipt-readme-hero.png)
 
@@ -25,7 +25,7 @@ a redesign rather than trusting the visual result.
 |---|---|
 | Check web UI on phone and desktop | [12-second browser evidence demo](docs/viewport-receipt-demo.mp4) |
 | Verify approved copy after an AI revision | [Fixed](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.3.0/copy-review-fixed.html) · [regression](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.3.0/copy-review-regressed.html) · [rejected contract change](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.3.0/copy-review-drift.html) |
-| Check the actual PDF text layer | [PDF proof report](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.4.0/pdf-proof.html) · [actual exported PDFs](docs/export-boundary/README.md) |
+| Check the actual PDF text layer | [Multi-column slide case](docs/multi-column-proof/README.md) · [PDF proof report](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.4.0/pdf-proof.html) · [actual exported PDFs](docs/export-boundary/README.md) |
 
 Download the HTML reports and open them offline. These are real synthetic
 browser runs, not mockups. No AI API key, account, or telemetry is needed
@@ -69,15 +69,15 @@ node audit.cjs examples/after.html --screens audit-output/after --output audit-o
 Viewport Receipt is not published to npm. npm can install the tagged GitHub source archive in its execution cache:
 
 ```sh
-npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.4.0.tar.gz -- viewport-receipt --version
-npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.4.0.tar.gz -- viewport-receipt --help
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.4.1.tar.gz -- viewport-receipt --version
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.4.1.tar.gz -- viewport-receipt --help
 ```
 
 You can use a compatible installed Chromium or Chrome by setting `CHROMIUM_PATH` to its executable path. Otherwise install the matching Playwright-managed Chromium explicitly:
 
 ```sh
 npm exec --yes --package=playwright@1.66.1 -- playwright install chromium
-npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.4.0.tar.gz -- viewport-receipt /path/to/index.html
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.4.1.tar.gz -- viewport-receipt /path/to/index.html
 ```
 
 The initial npm execution can fetch the GitHub source and its runtime dependency. The audit itself never installs a browser. Local HTML audits remain offline; a URL audit follows the network restrictions described below.
@@ -295,7 +295,7 @@ whitespace normalization (not substrings); `Booth C080` does not match
 priority. A textless page requires review. If a phrase wraps across extracted
 lines, check each line separately and retain human review.
 
-**Multi-column slide and brochure text (development branch):** the default
+**Multi-column slide and brochure text (v0.4.1+):** the default
 extraction mode is `layout` (Poppler's `-layout`), which can join adjacent
 columns into one extracted line. If a PDF has that specific problem, set
 `"extractionMode": "content-stream"` on the artifact, next to `pageCount`,
@@ -304,8 +304,7 @@ the extracted text and rendered page before adopting this mode in a frozen
 contract. It can separate existing column headings in some HTML-to-PDF
 exports, but content-stream order need not match visual order. It is never
 an automatic fallback, and does not loosen exact matching, count, or stale
-checks. The selected mode is recorded in the receipt. This opt-in is not
-available in the pinned v0.4.0 release.
+checks. The selected mode is recorded in the receipt. [Reproduce the actual multi-column PDF case](docs/multi-column-proof/README.md).
 The command refuses existing output directories. Exit 0 means all specified
 line and page-count checks match; exit 1 means attention needed; exit 2
 means invalid input or extraction/rendering failure.

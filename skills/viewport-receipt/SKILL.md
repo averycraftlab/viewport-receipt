@@ -93,7 +93,7 @@ source and its runtime dependency is authorized, run from the folder containing
 your approved manifest and PDFs:
 
 ```sh
-npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.4.0.tar.gz -- viewport-receipt pdf-proof pdf-contract.json --out final-pdf-proof
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.4.1.tar.gz -- viewport-receipt pdf-proof pdf-contract.json --out final-pdf-proof
 ```
 
 The CLI writes HTML and JSON receipts locally. Exit 1 means the receipt found
@@ -105,3 +105,8 @@ extraction separately from visual review and printer preflight. A textless
 page or mismatch needs review; a match does not prove legibility, geometry,
 reading order, fonts, bleed or that all facts were checked. Do not upload
 confidential receipts.
+
+For a multi-column PDF whose visible headings join into one extracted line,
+Viewport Receipt v0.4.1+ accepts an explicit artifact-level
+`"extractionMode": "content-stream"`. Confirm the actual extracted text and
+rendered pages first; never silently alter a frozen contract.
