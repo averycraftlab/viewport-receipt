@@ -1,0 +1,47 @@
+name: Verify PDF handoff gate in an independent clean fixture
+on:
+  push:
+    branches: [pdf-handoff-gate-verification]
+permissions:
+  contents: read
+jobs:
+  fixture-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2d9e231fab32e7126ed6e8a5708b5d6daa4a0f8a
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install PDF inspection tools
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Prepare isolated fictional consumer handoff
+        run: |
+          mkdir -p "$RUNNER_TEMP/handoff"
+          cp docs/multi-column-proof/ci/contract.example.json "$RUNNER_TEMP/handoff/contract.json"
+          cp docs/multi-column-proof/control.pdf "$RUNNER_TEMP/handoff/final.pdf"
+          test ! -e "$RUNNER_TEMP/handoff/audit.cjs"
+          test ! -e "$RUNNER_TEMP/handoff/node_modules"
+          test ! -e "$GITHUB_WORKSPACE/node_modules"
+      - name: Check the final exported PDFs
+        working-directory: ${{ runner.temp }}/handoff
+        run: |
+          npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/1bac0a5dd9f01292fbbe3df490dd12a4b8e833a2.tar.gz -- viewport-receipt pdf-proof contract.json --out "$RUNNER_TEMP/pdf-proof"
+      - name: Confirm exact positive receipt
+        run: |
+          node -e 'const r=require(process.env.RUNNER_TEMP+"/pdf-proof/pdf-proof.json");if(r.artifacts.length!==1||r.artifacts[0].sha256!=="8d4e539587832a2a3e32a319de45f92028e7d7fc1f1afb1d5d2106a7fceb4124"||r.counts.passed!==3||r.counts.attention!==0||r.counts.pageCountMismatches!==0)process.exit(1);console.log("Control",r.counts)'
+          mv "$RUNNER_TEMP/pdf-proof" "$RUNNER_TEMP/control-proof"
+          cp docs/multi-column-proof/negative.pdf "$RUNNER_TEMP/handoff/final.pdf"
+      - name: Same exact command with deliberately omitted heading
+        id: omitted
+        continue-on-error: true
+        working-directory: ${{ runner.temp }}/handoff
+        run: |
+          npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/1bac0a5dd9f01292fbbe3df490dd12a4b8e833a2.tar.gz -- viewport-receipt pdf-proof contract.json --out "$RUNNER_TEMP/pdf-proof"
+      - name: Confirm deliberate failure, never swallow production errors
+        if: always()
+        run: |
+          test "${{ steps.omitted.outcome }}" = failure
+          node -e 'const r=require(process.env.RUNNER_TEMP+"/pdf-proof/pdf-proof.json");if(r.artifacts.length!==1||r.artifacts[0].sha256!=="397266e2347359be6827e179a9c879f843a8dbf29ada3d984648c557fca698d6"||r.counts.passed!==2||r.counts.attention!==1||r.counts.pageCountMismatches!==0||r.artifacts[0].pages[0].results[2].status!=="missing")process.exit(1);console.log("Controlled omission",r.counts)'
