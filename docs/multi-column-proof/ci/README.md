@@ -30,3 +30,5 @@ appropriate after inspecting the extracted text and rendered pages. It is not
 a general fix for reading order, invisible text, bleed, binding or typography.
 
 中文：将 `handoff/` 中实际导出的 PDF 与事先确认的 `contract.json` 一起核验。CI 遇到缺项或页数不符就失败，不自动放宽文案契约；提取到文字不代表实际可见或印刷合格。报告默认不上传。
+
+[Independent CI fixture verification](https://github.com/averycraftlab/viewport-receipt/actions/runs/51580267949): the same pinned command ran outside the checkout on a clean runner, with no consumer CLI files or browser install. The positive receipt matched all three headings; the intentional omitted heading returned exit 1. The verification job deliberately checks that failure; in your own gate the failure propagates normally. This is a controlled self-test, not external adoption.
