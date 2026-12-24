@@ -1,0 +1,35 @@
+name: Publish verified PDF Proof v0.4.1
+on:
+  push:
+    branches: [pdf-proof-v041-release-stage]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1bac0a5dd9f01292fbbe3df490dd12a4b8e833a2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npm test
+      - name: Verify exact public example and bounded inspection
+        run: |
+          set +e
+          node audit.cjs pdf-proof docs/multi-column-proof/contract.json --out column-proof
+          rc=$?
+          set -e
+          test "$rc" = 1
+          node -e 'const r=require("./column-proof/pdf-proof.json");const states=r.artifacts.map(a=>a.pages[0].results.map(x=>x.status));if(JSON.stringify(states)!==JSON.stringify([["missing","missing","missing"],["pass","pass","pass"],["pass","pass","missing"]])||r.counts.pageCountMismatches!==0||r.artifacts[0].sha256!=="8d4e539587832a2a3e32a319de45f92028e7d7fc1f1afb1d5d2106a7fceb4124"||r.artifacts[2].sha256!=="397266e2347359be6827e179a9c879f843a8dbf29ada3d984648c557fca698d6")process.exit(1);console.log(r.counts,states)'
+          sha256sum column-proof/*
+      - name: Publish tested release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.4.1 column-proof/pdf-proof.html column-proof/pdf-proof.json --target 1bac0a5dd9f01292fbbe3df490dd12a4b8e833a2 --title 'Viewport Receipt v0.4.1 — Multi-column PDF proof' --latest --notes 'Explicit content-stream extraction for multi-column HTML-to-PDF exports, with unchanged default exact-line matching, and bounded page-count mismatch evidence for oversized PDFs. On the included fictional slide, default layout extraction finds 0/3 exact headings despite visible text; explicit content-stream matches 3/3, while the controlled omitted heading is flagged (2/3). This is an evidence check, not a visual or reading-order certification. The previous releases and examples remain available.'
