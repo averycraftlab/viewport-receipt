@@ -1,11 +1,21 @@
 ---
 name: viewport-receipt
-description: Review a UI, screenshot, local prototype, or frontend implementation and prioritize specific visual, UX, responsive and accessibility repairs. Use for evidence-based critique, first-render QA and before/after comparisons.
+description: Review UI and design handoffs using evidence. Check responsive layouts and user flows, approved copy revisions in HTML, and exact extracted text on specified physical PDF pages.
 ---
 
 # Viewport Receipt — design review
 
 Be a reviewer before being a decorator. A polished screen with a wrong interaction is not ready.
+
+## Running the tool
+
+Installing this playbook alone does not install the optional CLI or add an
+`audit.cjs` file to your project. Run `node audit.cjs` only from a Viewport
+Receipt checkout, or use a supported pinned source archive below. Read the
+[CLI requirements and examples](https://github.com/averycraftlab/viewport-receipt#try-it-in-two-minutes)
+for browser-backed checks; PDF Proof requires Poppler but no browser.
+Do not install dependencies merely to critique a screenshot. Use tools only
+for trusted local artifacts; get approval for dependency downloads if needed.
 
 ## Loop
 
@@ -71,11 +81,24 @@ visual-quality scoring or permission to release private imagery.
 If an actual trusted local PDF is the deliverable, screen proof is not proof
 of the exported file. Preserve the exact exported bytes. With Poppler installed
 and Viewport Receipt v0.4.0+, use a separate approved manifest naming physical
-PDF pages, total page count and expected exact extracted text lines:
+PDF pages, total page count and expected exact extracted text lines. See the
+[pinned contract example](https://github.com/averycraftlab/viewport-receipt/blob/v0.4.0/docs/export-boundary/pdf-contract.json):
 
 ```sh
 node audit.cjs pdf-proof pdf-contract.json --out final-pdf-proof
 ```
+
+If you have only the playbook (no checkout), and fetching the pinned public
+source and its runtime dependency is authorized, run from the folder containing
+your approved manifest and PDFs:
+
+```sh
+npm exec --yes --package=https://github.com/averycraftlab/viewport-receipt/archive/refs/tags/v0.4.0.tar.gz -- viewport-receipt pdf-proof pdf-contract.json --out final-pdf-proof
+```
+
+The CLI writes HTML and JSON receipts locally. Exit 1 means the receipt found
+an issue to review; exit 2 means the input or run could not be verified. Do not
+mistake an expected negative receipt for an installation failure.
 
 Use the SHA-256 and actual page preview to identify the inspected file. Check
 extraction separately from visual review and printer preflight. A textless
