@@ -12,6 +12,8 @@ Viewport Receipt 是一套本地优先的设计验收工具，面向使用 AI �
 
 两份宣传单在屏幕上完全一样，同样通过 3/3 的指定文案检查。不过，其中一份导出的 PDF 少了必要的报名条件（`Registration required`）。即便页数与页面尺寸相同，交付文件仍然不同。
 
+**[直接查看两份实际 PDF 的漏字对照（无需安装）](https://github.com/averycraftlab/viewport-receipt/blob/c263fadf87a5f6f8ebd7f3ef622efe90a890ccb5/docs/export-boundary/README.md)**。
+
 ![同屏截图、两份实际 PDF 与缺失条件的对比](docs/export-boundary/preview.webp)
 
 因此应分别检查 **屏幕、修订、实际交付文件**。PDF Proof 对两个真实测试 PDF 的物理页进行文本提取和核对：5 项匹配，1 项需要关注，页数都正确。[下载实际报告](https://github.com/averycraftlab/viewport-receipt/releases/download/v0.4.0/pdf-proof.html)。

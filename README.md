@@ -11,6 +11,8 @@ Inspect trusted HTML, capture actual browser evidence, and give your coding agen
 a reproducible repair brief. Check an explicit copy contract before and after
 a redesign rather than trusting the visual result.
 
+A design can pass every specified screen copy check and still lose a required line in its final PDF. **[See the actual PDF comparison (no install)](https://github.com/averycraftlab/viewport-receipt/blob/c263fadf87a5f6f8ebd7f3ef622efe90a890ccb5/docs/export-boundary/README.md)**.
+
 **[Get v0.4.1](https://github.com/averycraftlab/viewport-receipt/releases/tag/v0.4.1) · [Run in your project](#try-it-in-two-minutes) · [Use the agent skill](#use-the-review-skill-in-your-coding-agent)**
 
 ![Real 360px viewport evidence: before and after the checked synthetic booking fixture](docs/viewport-receipt-readme-hero.png)
