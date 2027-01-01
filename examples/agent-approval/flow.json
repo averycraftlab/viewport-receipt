@@ -1,0 +1,14 @@
+[
+  {"action":"expectDisabled","selector":"#run"},
+  {"action":"click","selector":"#approve"},
+  {"action":"expectTextExact","selector":"#status","value":"Approved: Long image."},
+  {"action":"expectEnabled","selector":"#run"},
+  {"action":"check","selector":"#format-brochure"},
+  {"action":"expectDisabled","selector":"#run"},
+  {"action":"expectTextExact","selector":"#status","value":"Review required for Brochure."},
+  {"action":"click","selector":"#approve"},
+  {"action":"expectTextExact","selector":"#status","value":"Approved: Brochure."},
+  {"action":"expectEnabled","selector":"#run"},
+  {"action":"click","selector":"#run"},
+  {"action":"expectTextExact","selector":"#output","value":"Queued locally: Brochure."}
+]

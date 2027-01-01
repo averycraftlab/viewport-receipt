@@ -29,3 +29,18 @@ jobs:
           path: |
             copy-before/
             copy-after/
+
+      - name: Generate explicit agent action evidence
+        run: |
+          node audit.cjs examples/agent-approval/ready.html --actions examples/agent-approval/flow.json --action-review action-ready/review.html --screens action-ready --output action-ready/report.json --brief action-ready/repair.md
+          set +e
+          node audit.cjs examples/agent-approval/regression.html --actions examples/agent-approval/flow.json --action-review action-regression/review.html --screens action-regression --output action-regression/report.json --brief action-regression/repair.md
+          rc=$?
+          set -e
+          test "$rc" -eq 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-action-evidence
+          path: |
+            action-ready/
+            action-regression/

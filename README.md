@@ -160,6 +160,12 @@ node audit.cjs examples/after.html --actions examples/booking-flow.json
 
 The browser integration tests exercise the deliberately broken and repaired pages, the same-slot failure fixture, and the real CLI's three outcome assertions. A separate command-line test checks invalid inputs and flags. Do not count an unexecuted browser test as a pass.
 
+## Agent interaction proof (development preview)
+
+**An agent should not keep an old approval when the requested output changes.** [See a real browser replay](docs/agent-approval/README.md): two fictional design-workbench fixtures start with identical layouts. After changing the approved output format, one correctly disables generation while the regression leaves the old approval active.
+
+The source preview adds optional `--action-review review.html` to explicit trusted local action scripts. It exports a self-contained, offline HTML view of actual assertion states, expected/observed values, and post-action viewport captures. Open the two saved reports to inspect the failed checkpoint; no AI service is needed. This feature is in development source, not the tagged v0.4.1 release.
+
 ## 中文速览
 
 这是一个无 AI API 依赖的界面验收工具。输入可信的本地 HTML 或本机开发地址，一次执行可以得到手机、桌面两个尺寸的原始截图、编号标注截图、JSON 检查结果，以及可直接交给编程智能体的修复说明。检查结果是可验证线索，并非整体 UX 评分或无障碍认证。

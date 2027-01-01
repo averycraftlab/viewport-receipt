@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio queue · Approval checkpoint</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#18231e;font:16px/1.5 system-ui,sans-serif}main{width:min(780px,100%);margin:auto;padding:30px 24px}.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;padding-bottom:27px}.mark{display:grid;place-items:center;background:#c2ecb1;width:28px;height:28px;border-radius:10px;color:#143520;font-size:16px}.eyebrow{font:700 11px/1.4 ui-monospace,monospace;color:#376a42;letter-spacing:.12em}h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.05em;margin:7px 0 9px}.intro{font-size:15px;margin:0 0 23px;color:#45564a}section{background:#fff;border:1px solid #d8e0d4;border-radius:14px;overflow:hidden}.inner{padding:20px}.step{color:#45564a;font:700 11px/1.5 ui-monospace,monospace;letter-spacing:.09em}h2{font-size:17px;letter-spacing:-.01em;margin:6px 0 12px}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}.option{padding:12px;border:1px solid #cfd8cb;border-radius:9px;background:#fff;display:flex;align-items:flex-start;gap:9px}.option:has(input:checked){border-color:#34714b;background:#eef7e9}.option input{margin:2px 0 0;accent-color:#22613d;width:24px;height:24px;flex:none}.option strong,.option small{display:block}.option small{font-size:12px;color:#45564a}.review{background:#e7eee3;padding:15px 20px;border-top:1px solid #d8e0d4}.review-label{font:700 11px/1.5 ui-monospace,monospace;color:#3a5945;letter-spacing:.09em}.status{margin:5px 0 12px;font-weight:650}.actions{display:flex;gap:10px;flex-wrap:wrap}.actions button{padding:10px 16px;border:1px solid #5b7762;background:#fff;color:#18231e;font-size:14px;font-weight:650;border-radius:7px;cursor:pointer;min-height:42px}#run{background:#1d643c;color:#fff;border-color:#1d643c}#run:disabled{background:#dbe3d8;border-color:#acbbab;color:#445448;cursor:not-allowed}.output{margin:14px 0 0;padding:11px 13px;border:1px solid #b7d5b1;border-radius:7px;background:#f5fff1}.output:empty{display:none}input:focus-visible,button:focus-visible{outline:3px solid #005d44;outline-offset:3px}.foot{font-size:12px;color:#45564a;margin:17px 0 0}.micro{font-size:12px;margin:0 0 14px;color:#45564a}
+@media(max-width:430px){main{padding:20px 15px}.brand{padding-bottom:20px}.inner{padding:16px}.choices{grid-template-columns:1fr;gap:8px}.option{padding:10px}.review{padding:16px}.intro{margin-bottom:16px}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><span class="mark" aria-hidden="true">◆</span> Studio queue</div>
+<p class="eyebrow">GENERATIVE WORKFLOW / 02</p>
+<h1>Confirm the deliverable.</h1>
+<p class="intro">The proposed output is ready for review. Choose which format the agent may create.</p>
+<section aria-labelledby="scope">
+<div class="inner">
+<p class="step">01 / SCOPE</p>
+<h2 id="scope">Output format</h2>
+<div class="choices" role="radiogroup" aria-label="Output format">
+<label class="option"><input type="radio" name="format" id="format-long" value="Long image" checked><span><strong>Long image</strong><small>One sharing image</small></span></label>
+<label class="option"><input type="radio" name="format" id="format-brochure" value="Brochure"><span><strong>Brochure</strong><small>Multi-page material</small></span></label>
+</div>
+</div>
+<div class="review">
+<div class="review-label">02 / AUTHORIZATION</div>
+<p id="status" class="status" role="status" aria-live="polite">Review required for Long image.</p>
+<p class="micro">Changing an output format should require a new approval.</p>
+<div class="actions"><button id="approve">Approve selection</button><button id="run" disabled>Run generation</button></div>
+<p class="output" id="output" aria-live="polite"></p>
+</div>
+</section>
+<p class="foot">Synthetic interaction fixture. No AI model, backend service, or real generation occurs.</p>
+</main>
+<script>
+const selected=()=>document.querySelector('input[name=format]:checked').value;
+const status=document.querySelector('#status');
+const run=document.querySelector('#run');
+const output=document.querySelector('#output');
+let approved=null;
+document.querySelector('#approve').addEventListener('click',()=>{
+  approved=selected();
+  status.textContent='Approved: '+approved+'.';
+  run.disabled=false;
+  output.textContent='';
+});
+document.querySelectorAll('input[name=format]').forEach(input=>input.addEventListener('change',()=>{
+  output.textContent='';
+  // Controlled regression: selection changes but the prior approval remains active.
+}));
+run.addEventListener('click',()=>{
+  if(approved===null)return;
+  output.textContent='Queued locally: '+selected()+'.';
+});
+</script>
+</body>
+</html>

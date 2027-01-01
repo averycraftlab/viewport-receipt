@@ -1,0 +1,192 @@
+{
+  "target": "ready.html",
+  "browser": "158.0.8127.0",
+  "viewports": [
+    {
+      "width": 360,
+      "height": 800,
+      "findings": [],
+      "screenshot": "ready-360.png",
+      "annotated": "ready-360-annotated.png",
+      "functional": [
+        {
+          "action": "expectDisabled",
+          "selector": "#run",
+          "outcome": "pass",
+          "expected": "disabled",
+          "observed": "disabled",
+          "screenshot": "ready-360-step-1.png"
+        },
+        {
+          "action": "click",
+          "selector": "#approve",
+          "outcome": "pass"
+        },
+        {
+          "action": "expectTextExact",
+          "selector": "#status",
+          "outcome": "pass",
+          "expected": "Approved: Long image.",
+          "observed": "Approved: Long image.",
+          "screenshot": "ready-360-step-3.png"
+        },
+        {
+          "action": "expectEnabled",
+          "selector": "#run",
+          "outcome": "pass",
+          "expected": "enabled",
+          "observed": "enabled",
+          "screenshot": "ready-360-step-4.png"
+        },
+        {
+          "action": "check",
+          "selector": "#format-brochure",
+          "outcome": "pass"
+        },
+        {
+          "action": "expectDisabled",
+          "selector": "#run",
+          "outcome": "pass",
+          "expected": "disabled",
+          "observed": "disabled",
+          "screenshot": "ready-360-step-6.png"
+        },
+        {
+          "action": "expectTextExact",
+          "selector": "#status",
+          "outcome": "pass",
+          "expected": "Review required for Brochure.",
+          "observed": "Review required for Brochure.",
+          "screenshot": "ready-360-step-7.png"
+        },
+        {
+          "action": "click",
+          "selector": "#approve",
+          "outcome": "pass"
+        },
+        {
+          "action": "expectTextExact",
+          "selector": "#status",
+          "outcome": "pass",
+          "expected": "Approved: Brochure.",
+          "observed": "Approved: Brochure.",
+          "screenshot": "ready-360-step-9.png"
+        },
+        {
+          "action": "expectEnabled",
+          "selector": "#run",
+          "outcome": "pass",
+          "expected": "enabled",
+          "observed": "enabled",
+          "screenshot": "ready-360-step-10.png"
+        },
+        {
+          "action": "click",
+          "selector": "#run",
+          "outcome": "pass"
+        },
+        {
+          "action": "expectTextExact",
+          "selector": "#output",
+          "outcome": "pass",
+          "expected": "Queued locally: Brochure.",
+          "observed": "Queued locally: Brochure.",
+          "screenshot": "ready-360-step-12.png"
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "findings": [],
+      "screenshot": "ready-1280.png",
+      "annotated": "ready-1280-annotated.png",
+      "functional": [
+        {
+          "action": "expectDisabled",
+          "selector": "#run",
+          "outcome": "pass",
+          "expected": "disabled",
+          "observed": "disabled",
+          "screenshot": "ready-1280-step-1.png"
+        },
+        {
+          "action": "click",
+          "selector": "#approve",
+          "outcome": "pass"
+        },
+        {
+          "action": "expectTextExact",
+          "selector": "#status",
+          "outcome": "pass",
+          "expected": "Approved: Long image.",
+          "observed": "Approved: Long image.",
+          "screenshot": "ready-1280-step-3.png"
+        },
+        {
+          "action": "expectEnabled",
+          "selector": "#run",
+          "outcome": "pass",
+          "expected": "enabled",
+          "observed": "enabled",
+          "screenshot": "ready-1280-step-4.png"
+        },
+        {
+          "action": "check",
+          "selector": "#format-brochure",
+          "outcome": "pass"
+        },
+        {
+          "action": "expectDisabled",
+          "selector": "#run",
+          "outcome": "pass",
+          "expected": "disabled",
+          "observed": "disabled",
+          "screenshot": "ready-1280-step-6.png"
+        },
+        {
+          "action": "expectTextExact",
+          "selector": "#status",
+          "outcome": "pass",
+          "expected": "Review required for Brochure.",
+          "observed": "Review required for Brochure.",
+          "screenshot": "ready-1280-step-7.png"
+        },
+        {
+          "action": "click",
+          "selector": "#approve",
+          "outcome": "pass"
+        },
+        {
+          "action": "expectTextExact",
+          "selector": "#status",
+          "outcome": "pass",
+          "expected": "Approved: Brochure.",
+          "observed": "Approved: Brochure.",
+          "screenshot": "ready-1280-step-9.png"
+        },
+        {
+          "action": "expectEnabled",
+          "selector": "#run",
+          "outcome": "pass",
+          "expected": "enabled",
+          "observed": "enabled",
+          "screenshot": "ready-1280-step-10.png"
+        },
+        {
+          "action": "click",
+          "selector": "#run",
+          "outcome": "pass"
+        },
+        {
+          "action": "expectTextExact",
+          "selector": "#output",
+          "outcome": "pass",
+          "expected": "Queued locally: Brochure.",
+          "observed": "Queued locally: Brochure.",
+          "screenshot": "ready-1280-step-12.png"
+        }
+      ]
+    }
+  ]
+}

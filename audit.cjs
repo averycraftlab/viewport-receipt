@@ -21,6 +21,7 @@ async function audit(file, options = {}) {
     target = pathToFileURL(absolute).href;
   }
   if (isURL && options.actions) throw new Error('Explicit action scripts are only supported for offline local HTML fixtures.');
+  if (options.actionReview && (!options.actions || !options.screens)) throw new Error('--action-review requires --actions and a screenshot directory.');
   const widths = options.widths || [360, 1280];
   const browser = await chromium.launch({
     headless: true,
@@ -28,16 +29,17 @@ async function audit(file, options = {}) {
   });
   const report = {target: isURL ? new URL(target).origin + new URL(target).pathname : path.basename(file), browser: browser.version(), viewports: []};
   try {
-    const context = await browser.newContext({ serviceWorkers: 'block', offline: !isURL });
-    await context.routeWebSocket('**/*', ws => ws.close());
-    // Review trusted local files only; do not send network requests.
-    await context.route('**/*', route => {
-      const u = new URL(route.request().url());
-      return (['file:', 'data:', 'blob:', 'about:'].includes(u.protocol) ||
-        (isURL && u.origin === new URL(target).origin && ['GET','HEAD'].includes(route.request().method()))) ? route.continue() : route.abort();
-    });
-    const page = await context.newPage();
     for (const width of widths) {
+      // Each viewport starts in an independent browser context.
+      const context = await browser.newContext({ serviceWorkers: 'block', offline: !isURL });
+      await context.routeWebSocket('**/*', ws => ws.close());
+      // Review trusted local files only; do not send network requests.
+      await context.route('**/*', route => {
+        const u = new URL(route.request().url());
+        return (['file:', 'data:', 'blob:', 'about:'].includes(u.protocol) ||
+        (isURL && u.origin === new URL(target).origin && ['GET','HEAD'].includes(route.request().method()))) ? route.continue() : route.abort();
+      });
+      const page = await context.newPage();
       await page.setViewportSize({ width, height: 800 });
       await page.goto(target, { waitUntil:'load', timeout:10000 });
       await page.evaluate(() => document.fonts.ready);
@@ -123,25 +125,55 @@ async function audit(file, options = {}) {
       }
       if (options.actions) {
         entry.functional = [];
-        for (const step of options.actions) {
+        const assertion = new Set(['expectText','expectTextExact','expectEnabled','expectDisabled']);
+        for (const [index, step] of options.actions.entries()) {
+          const result = {action:step.action,selector:step.selector,outcome:'pass'};
+          const isAssertion = assertion.has(step.action);
+          if (options.actionReview && isAssertion) {
+            result.expected = step.action === 'expectEnabled' ? 'enabled' : step.action === 'expectDisabled' ? 'disabled' : step.value;
+          }
           try {
             const locator = page.locator(step.selector);
             if (step.action === 'click') await locator.click({timeout:2000});
             else if (step.action === 'check') await locator.check({timeout:2000});
             else if (step.action === 'fill') await locator.fill(step.value,{timeout:2000});
-            else if (step.action === 'expectText') {
+            else if (isAssertion) {
               await locator.waitFor({state:'visible',timeout:2000});
-              const observed=await locator.innerText({timeout:2000});
-              if (!observed.includes(step.value)) throw new Error('Expected substring not observed.');
+              // Bring the asserted target into the viewport before reading and capturing it.
+              if (options.actionReview) await locator.scrollIntoViewIfNeeded({timeout:2000});
+              if (step.action === 'expectText' || step.action === 'expectTextExact') {
+                const observed = await locator.innerText({timeout:2000});
+                if (options.actionReview) result.observed = observed;
+                if (step.action === 'expectText') {
+                  if (!observed.includes(step.value)) throw new Error('Expected substring not observed.');
+                } else {
+                  const normalize = value => value.replace(/\s+/g,' ').trim();
+                  if (normalize(observed) !== normalize(step.value)) throw new Error('Expected whole text not observed.');
+                }
+              } else {
+                const observed = (await locator.isDisabled({timeout:2000})) ? 'disabled' : 'enabled';
+                const expected = step.action === 'expectDisabled' ? 'disabled' : 'enabled';
+                if (options.actionReview) result.observed = observed;
+                if (observed !== expected) throw new Error('Expected '+expected+' control, observed '+observed+'.');
+              }
             } else throw new Error('Unknown action');
-            entry.functional.push({action:step.action,selector:step.selector,outcome:'pass'});
           } catch (error) {
-            entry.functional.push({action:step.action,selector:step.selector,outcome:'fail',message: error.message.split('\n')[0]});
-            break;
+            result.outcome = 'fail';
+            result.message = error.message.split('\n')[0];
           }
+          // Evidence is optional; capture all assertions, and the first failed action.
+          // A failed assertion is not silently converted to a pass when taking its image.
+          if (options.actionReview && (isAssertion || result.outcome === 'fail')) {
+            const filename = path.basename(file,path.extname(file))+'-'+width+'-step-'+(index+1)+'.png';
+            await page.screenshot({path:path.join(options.screens,filename),fullPage:false,animations:'allow'});
+            result.screenshot = filename;
+          }
+          entry.functional.push(result);
+          if (result.outcome === 'fail') break;
         }
       }
       report.viewports.push(entry);
+      await context.close();
     }
   } finally { await browser.close(); }
   return report;
@@ -157,7 +189,7 @@ async function main() {
     return;
   }
   if (!args.length || args.includes('--help') || (args.length === 1 && args[0] === '-h')) {
-    console.log('Usage: viewport-receipt <local.html|http://localhost:PORT> [--screens DIR] [--output report.json] [--brief repair.md] [--allow-remote] [--actions trusted-flow.json] [--fail-on-major]\n       viewport-receipt copy-proof contract.json --out DIR\n       viewport-receipt copy-review baseline.json revision.json --out NEW_DIR\n       viewport-receipt pdf-proof contract.json --out NEW_DIR');
+    console.log('Usage: viewport-receipt <local.html|http://localhost:PORT> [--screens DIR] [--output report.json] [--brief repair.md] [--allow-remote] [--actions trusted-flow.json] [--action-review review.html] [--fail-on-major]\n       viewport-receipt copy-proof contract.json --out DIR\n       viewport-receipt copy-review baseline.json revision.json --out NEW_DIR\n       viewport-receipt pdf-proof contract.json --out NEW_DIR');
     return;
   }
   const [file,...flags] = args;
@@ -170,12 +202,14 @@ async function main() {
     else if (flag === '--brief' && flags.length) brief = flags.shift();
     else if (flag === '--actions' && flags.length) {
       options.actions = JSON.parse(await fs.readFile(flags.shift(),'utf8'));
-      if(!Array.isArray(options.actions)||!options.actions.length||options.actions.length>30||options.actions.some(s=>!s||typeof s.selector!=='string'||!s.selector||!['click','check','fill','expectText'].includes(s.action)||(['fill','expectText'].includes(s.action)&&typeof s.value!=='string'))) throw new Error('Invalid action script; expected an array of 1–30 explicit steps.');
+      if(!Array.isArray(options.actions)||!options.actions.length||options.actions.length>30||options.actions.some(s=>!s||typeof s.selector!=='string'||!s.selector||!['click','check','fill','expectText','expectTextExact','expectEnabled','expectDisabled'].includes(s.action)||(['fill','expectText','expectTextExact'].includes(s.action)&&typeof s.value!=='string'))) throw new Error('Invalid action script; expected an array of 1–30 explicit steps.');
     }
+    else if (flag === '--action-review' && flags.length) options.actionReview = flags.shift();
     else if (flag === '--allow-remote') options.allowRemote=true;
     else if (flag === '--fail-on-major') fail=true;
     else throw new Error('Invalid option: '+flag);
   }
+  if (options.actionReview && (!options.actions || new Set([output,brief,options.actionReview].map(f=>path.resolve(f))).size!==3 || !/\.html?$/i.test(options.actionReview))) throw new Error('--action-review needs --actions, an HTML path, and distinct report/brief paths.');
   const report = await audit(file, options);
   const json = JSON.stringify(report,null,2)+'\n';
   if (output) { await fs.mkdir(path.dirname(output),{recursive:true}); await fs.writeFile(output,json); }
@@ -194,6 +228,7 @@ async function main() {
       ...(v.functional ? ['### Explicit fixture checks',...v.functional.map(s=>`- ${s.outcome.toUpperCase()}: ${s.action} ${s.selector}`)] : ['Behavior not tested.']), ''
     ])
   ].join('\n')+'\n');
+  if (options.actionReview) await require('./action-review.cjs').writeActionReview(report,options.actions.length,options.screens,options.actionReview);
   if (output) console.log('Report: '+output+'; repair brief: '+brief+'; screenshots: '+options.screens);
   if (report.viewports.some(v=>v.functional?.some(f=>f.outcome==='fail'))) process.exitCode=1;
   if (fail && report.viewports.some(v => v.findings.some(f=>f.severity==='major'))) process.exitCode=1;
