@@ -33,6 +33,17 @@ Download the HTML reports and open them offline. These are real synthetic
 browser runs, not mockups. No AI API key, account, or telemetry is needed
 for the CLI. Scope and limitations are documented below.
 
+### New research previews: behavior, not just pixels
+
+The stable v0.4.1 release is unchanged. These two independently runnable development cases test whether a visually identical interface actually behaves as intended.
+
+| Design decision | Actual measured evidence |
+|---|---|
+| Approval must follow the current Agent task | [Same-screen approval regression](https://github.com/averycraftlab/viewport-receipt/blob/681b2770d004ecf847f99a7939e2eed88e094a4e/docs/agent-approval/README.md): 12/12 steps pass at both widths in the corrected fixture; the deliberate regression fails at step 6. [CI](https://github.com/averycraftlab/viewport-receipt/actions/runs/53120785078). |
+| Keyboard focus must survive dismissal | [Real Radix Dropdown integration](https://github.com/averycraftlab/viewport-receipt/blob/4366a4706e096e13291c71f3a9d0aec57857f7a0/examples/interoperability/radix-dropdown/README.md): pointer checks pass both variants; keyboard checks detect lost focus at step 15. [CI](https://github.com/averycraftlab/viewport-receipt/actions/runs/53126239381). |
+
+Both cases use synthetic local interactions and actual browser captures; the second uses an unmodified published Radix package with a deliberately flawed consumer integration. Neither case establishes production authorization, general accessibility compliance, or an upstream Radix defect. Use the pinned preview source to reproduce them, not the stable tag.
+
 ## Real run: broken → repaired
 
 <table><tr><th>Broken — 360px viewport</th><th>Repaired — 360px viewport</th></tr><tr><td><img src="docs/before/before-360-annotated.png" alt="Audit marks on overflowing booking demo" width="460"></td><td><img src="docs/after/after-360.png" alt="Repaired mobile booking demo" width="250"></td></tr></table>
