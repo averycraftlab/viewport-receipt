@@ -30,6 +30,15 @@ Viewport Receipt 是一套本地优先的设计验收工具，面向使用 AI �
 
 报告为独立 HTML 文件，下载后打开；例子和测试数据均为虚构，不代表客户项目。
 
+## 新增研究预览：验收交互，不只验收截图
+
+正式版仍为 v0.4.1。下面两个开发预览均有实际浏览器截图、可复现代码及通过的 CI：
+
+- **[Agent 授权范围验收](https://github.com/averycraftlab/viewport-receipt/blob/681b2770d004ecf847f99a7939e2eed88e094a4e/docs/agent-approval/README.md)**：同样的首屏，正确版本在 360px 和 1280px 分别通过 12/12 步；故意错误版本在第 6 步暴露未撤销的旧授权。[CI](https://github.com/averycraftlab/viewport-receipt/actions/runs/53120785078)。
+- **[真实 Radix 下拉菜单键盘焦点验收](https://github.com/averycraftlab/viewport-receipt/blob/4366a4706e096e13291c71f3a9d0aec57857f7a0/examples/interoperability/radix-dropdown/README.md)**：两个版本的鼠标检查均通过，但错误的集成方式在第 15 步暴露 Escape 后焦点丢失。[CI](https://github.com/averycraftlab/viewport-receipt/actions/runs/53126239381)。
+
+两例均为本地受控测试；Radix 使用原版公开 npm 组件，故意错误的是使用方的集成代码，不是 Radix 缺陷。结果不代表生产权限、安全或完整无障碍认证。复验请使用链接中的开发预览源码。
+
 ## 复现四个验收场景
 
 多栏 PPT/PDF 有时会把几个相邻标题提取成一行。[真实三栏 PDF 对照案例](docs/multi-column-proof/README.md) 显示默认模式匹配 0/3（标题实际存在）；v0.4.1 可显式指定逐 PDF 的 content-stream 提取模式，同一文件匹配 3/3，受控漏字版仍提示 1 条遗漏。该模式不自动放宽核对规则，也不代表视觉校验。
