@@ -5,6 +5,13 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
+// Explicit navigation/activation keys only. No browser shortcuts, typing, or auto-focus.
+const NAVIGATION_KEYS = new Set(['Tab','Shift+Tab','ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End','Enter','Space','Escape']);
+const observeFocus=locator=>locator.evaluate(el=>{
+  const current=el.ownerDocument.activeElement;
+  return {focused:current===el,active:current?(current.id?'#'+current.id:current.tagName.toLowerCase()):'none'};
+},undefined,{timeout:200});
+
 async function audit(file, options = {}) {
   const isURL = /^https?:\/\//i.test(file);
   let target;
@@ -125,23 +132,48 @@ async function audit(file, options = {}) {
       }
       if (options.actions) {
         entry.functional = [];
-        const assertion = new Set(['expectText','expectTextExact','expectEnabled','expectDisabled']);
+        const assertion = new Set(['expectText','expectTextExact','expectEnabled','expectDisabled','expectFocused']);
         for (const [index, step] of options.actions.entries()) {
           const result = {action:step.action,selector:step.selector,outcome:'pass'};
           const isAssertion = assertion.has(step.action);
+          if (step.action === 'pressKey') result.key = step.value;
           if (options.actionReview && isAssertion) {
-            result.expected = step.action === 'expectEnabled' ? 'enabled' : step.action === 'expectDisabled' ? 'disabled' : step.value;
+            result.expected = step.action === 'expectEnabled' ? 'enabled' : step.action === 'expectDisabled' ? 'disabled' : step.action === 'expectFocused' ? 'focused' : step.value;
           }
           try {
             const locator = page.locator(step.selector);
             if (step.action === 'click') await locator.click({timeout:2000});
             else if (step.action === 'check') await locator.check({timeout:2000});
             else if (step.action === 'fill') await locator.fill(step.value,{timeout:2000});
-            else if (isAssertion) {
+            else if (step.action === 'pressKey') {
+              if (!NAVIGATION_KEYS.has(step.value)) throw new Error('Unsupported navigation key.');
               await locator.waitFor({state:'visible',timeout:2000});
-              // Bring the asserted target into the viewport before reading and capturing it.
-              if (options.actionReview) await locator.scrollIntoViewIfNeeded({timeout:2000});
-              if (step.action === 'expectText' || step.action === 'expectTextExact') {
+              const focus=await observeFocus(locator);
+              if (!focus.focused) {
+                if (options.actionReview) {
+                  result.expected='focused before dispatch';
+                  result.observed='not focused (active: '+focus.active+')';
+                }
+                throw new Error('Key was not sent: declared target is not focused (active: '+focus.active+').');
+              }
+              // Do not use locator.press() or focus(): they can focus the selector and hide a failure.
+              await page.keyboard.press(step.value);
+            } else if (isAssertion) {
+              await locator.waitFor({state:'visible',timeout:2000});
+              // Focus checks must not scroll or change focus just to obtain a screenshot.
+              if (options.actionReview && step.action !== 'expectFocused') await locator.scrollIntoViewIfNeeded({timeout:2000});
+              if (step.action === 'expectFocused') {
+                // Portaled menus may defer restoration until after an animation or task.
+                // Observe only; never focus the target. Wait at most one bounded window.
+                const deadline=Date.now()+2000;
+                let focus=await observeFocus(locator);
+                while(!focus.focused && Date.now()<deadline){
+                  await new Promise(resolve=>setTimeout(resolve,25));
+                  focus=await observeFocus(locator);
+                }
+                if (options.actionReview) result.observed=focus.focused?'focused ('+focus.active+')':'not focused (active: '+focus.active+')';
+                if (!focus.focused) throw new Error('Expected focus not observed (active: '+focus.active+').');
+              } else if (step.action === 'expectText' || step.action === 'expectTextExact') {
                 const observed = await locator.innerText({timeout:2000});
                 if (options.actionReview) result.observed = observed;
                 if (step.action === 'expectText') {
@@ -202,7 +234,7 @@ async function main() {
     else if (flag === '--brief' && flags.length) brief = flags.shift();
     else if (flag === '--actions' && flags.length) {
       options.actions = JSON.parse(await fs.readFile(flags.shift(),'utf8'));
-      if(!Array.isArray(options.actions)||!options.actions.length||options.actions.length>30||options.actions.some(s=>!s||typeof s.selector!=='string'||!s.selector||!['click','check','fill','expectText','expectTextExact','expectEnabled','expectDisabled'].includes(s.action)||(['fill','expectText','expectTextExact'].includes(s.action)&&typeof s.value!=='string'))) throw new Error('Invalid action script; expected an array of 1–30 explicit steps.');
+      if(!Array.isArray(options.actions)||!options.actions.length||options.actions.length>30||options.actions.some(s=>!s||typeof s.selector!=='string'||!s.selector||!['click','check','fill','expectText','expectTextExact','expectEnabled','expectDisabled','pressKey','expectFocused'].includes(s.action)||(['fill','expectText','expectTextExact'].includes(s.action)&&typeof s.value!=='string')||(s.action==='pressKey'&&!NAVIGATION_KEYS.has(s.value)))) throw new Error('Invalid action script; expected an array of 1–30 explicit steps.');
     }
     else if (flag === '--action-review' && flags.length) options.actionReview = flags.shift();
     else if (flag === '--allow-remote') options.allowRemote=true;
@@ -225,7 +257,7 @@ async function main() {
       ...(v.annotated ? [`Annotated evidence: ${v.annotated}`] : []),
       ...v.findings.map((f,i)=>`- **${i+1}. ${f.code} (${f.severity})** — ${f.target}: ${f.evidence} Repair: ${f.repair}`),
       ...(v.findings.length ? [] : ['No findings from the implemented checks.']),
-      ...(v.functional ? ['### Explicit fixture checks',...v.functional.map(s=>`- ${s.outcome.toUpperCase()}: ${s.action} ${s.selector}`)] : ['Behavior not tested.']), ''
+      ...(v.functional ? ['### Explicit fixture checks',...v.functional.map(s=>`- ${s.outcome.toUpperCase()}: ${s.action}${s.key ? ' '+s.key : ''} ${s.selector}`)] : ['Behavior not tested.']), ''
     ])
   ].join('\n')+'\n');
   if (options.actionReview) await require('./action-review.cjs').writeActionReview(report,options.actions.length,options.screens,options.actionReview);

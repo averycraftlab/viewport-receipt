@@ -166,6 +166,8 @@ The browser integration tests exercise the deliberately broken and repaired page
 
 The source preview adds optional `--action-review review.html` to explicit trusted local action scripts. It exports a self-contained, offline HTML view of actual assertion states, expected/observed values, and post-action viewport captures. Open the two saved reports to inspect the failed checkpoint; no AI service is needed. This feature is in development source, not the tagged v0.4.1 release.
 
+The local development interoperability case [Radix keyboard focus](examples/interoperability/radix-dropdown/README.md) validates the actual published third-party menu primitive. It uses a deliberately misconfigured consumer callback to demonstrate a focus regression that the same pointer-only checks miss. New keyboard actions are not in the v0.4.1 release.
+
 ## 中文速览
 
 这是一个无 AI API 依赖的界面验收工具。输入可信的本地 HTML 或本机开发地址，一次执行可以得到手机、桌面两个尺寸的原始截图、编号标注截图、JSON 检查结果，以及可直接交给编程智能体的修复说明。检查结果是可验证线索，并非整体 UX 评分或无障碍认证。

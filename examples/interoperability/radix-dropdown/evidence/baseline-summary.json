@@ -1,0 +1,115 @@
+{
+  "stable": {
+    "commit": "b10a6b71ba2ffa7fc4e3ca014d7bfe642ebbe017",
+    "auditBlobSha": "beb9a261741da84085acf71d10e6299bb6491295",
+    "pointer": {
+      "corrected": {
+        "exitCode": 0,
+        "browser": "158.0.8127.0",
+        "viewports": [
+          {
+            "width": 360,
+            "initialFindings": 0,
+            "pointerResults": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          {
+            "width": 1280,
+            "initialFindings": 0,
+            "pointerResults": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          }
+        ]
+      },
+      "regression": {
+        "exitCode": 0,
+        "browser": "158.0.8127.0",
+        "viewports": [
+          {
+            "width": 360,
+            "initialFindings": 0,
+            "pointerResults": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          {
+            "width": 1280,
+            "initialFindings": 0,
+            "pointerResults": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          }
+        ]
+      }
+    },
+    "keyboardScriptExitCode": 2,
+    "keyboardScriptMessage": "Invalid action script; expected an array of 1\u201330 explicit steps.",
+    "tag": "v0.4.1 audit.cjs has the same blob SHA as stable main"
+  },
+  "preview": {
+    "commit": "681b2770d004ecf847f99a7939e2eed88e094a4e",
+    "auditBlobSha": "85a227e50ee45a2311de9878a9733c1ae3e58611",
+    "pointer": {
+      "corrected": {
+        "exitCode": 0,
+        "browser": "158.0.8127.0",
+        "viewports": [
+          {
+            "width": 360,
+            "initialFindings": 0,
+            "pointerResults": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          {
+            "width": 1280,
+            "initialFindings": 0,
+            "pointerResults": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          }
+        ]
+      },
+      "regression": {
+        "exitCode": 0,
+        "browser": "158.0.8127.0",
+        "viewports": [
+          {
+            "width": 360,
+            "initialFindings": 0,
+            "pointerResults": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          {
+            "width": 1280,
+            "initialFindings": 0,
+            "pointerResults": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          }
+        ]
+      }
+    },
+    "keyboardScriptExitCode": 2,
+    "keyboardScriptMessage": "Invalid action script; expected an array of 1\u201330 explicit steps."
+  }
+}

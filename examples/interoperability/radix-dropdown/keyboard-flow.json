@@ -1,0 +1,18 @@
+[
+ {"action":"pressKey","selector":"body","value":"Tab"},
+ {"action":"expectFocused","selector":"#menu-trigger"},
+ {"action":"pressKey","selector":"#menu-trigger","value":"ArrowDown"},
+ {"action":"expectFocused","selector":"#rename"},
+ {"action":"expectDisabled","selector":"#publish"},
+ {"action":"pressKey","selector":"#rename","value":"ArrowDown"},
+ {"action":"expectFocused","selector":"#export"},
+ {"action":"pressKey","selector":"#export","value":"ArrowRight"},
+ {"action":"expectFocused","selector":"#pdf"},
+ {"action":"pressKey","selector":"#pdf","value":"ArrowDown"},
+ {"action":"expectFocused","selector":"#png"},
+ {"action":"pressKey","selector":"#png","value":"ArrowLeft"},
+ {"action":"expectFocused","selector":"#export"},
+ {"action":"pressKey","selector":"#export","value":"Escape"},
+ {"action":"expectFocused","selector":"#menu-trigger[aria-expanded=false]"},
+ {"action":"expectTextExact","selector":"#outcome","value":"No action selected."}
+]

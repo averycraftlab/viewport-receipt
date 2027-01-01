@@ -36,6 +36,8 @@ Viewport Receipt 是一套本地优先的设计验收工具，面向使用 AI �
 
 开发源码新增可选的 `--action-review review.html` 与精确文本、控件状态断言。它仅针对可信本地 HTML 与显式流程脚本，未接入真实模型或后端；正式 v0.4.1 标签尚不包含这项预览功能。
 
+[真实 Radix 组件的键盘焦点验收](examples/interoperability/radix-dropdown/README.md)进一步验证同一开源菜单组件在鼠标操作均成功的情况下，消费方的一处配置错误可以让 Escape 后焦点丢失。新的开发版用实际 DOM 焦点与真实按键检测，而不是主动聚焦指定元素制造通过。该案例不是 Radix 的产品缺陷。
+
 ## 复现四个验收场景
 
 多栏 PPT/PDF 有时会把几个相邻标题提取成一行。[真实三栏 PDF 对照案例](docs/multi-column-proof/README.md) 显示默认模式匹配 0/3（标题实际存在）；v0.4.1 可显式指定逐 PDF 的 content-stream 提取模式，同一文件匹配 3/3，受控漏字版仍提示 1 条遗漏。该模式不自动放宽核对规则，也不代表视觉校验。

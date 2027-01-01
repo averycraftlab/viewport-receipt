@@ -1,0 +1,49 @@
+{
+  "browser": "158.0.8127.0",
+  "packages": {
+    "radix": "2.3.3",
+    "react": "19.3.1",
+    "reactDom": "19.3.1",
+    "esbuild": "0.28.2"
+  },
+  "exits": {
+    "pointerCorrected": 0,
+    "pointerRegression": 0,
+    "keyboardCorrected": 0,
+    "keyboardRegression": 1
+  },
+  "viewports": [
+    {
+      "width": 360,
+      "initialSha256": "48aeb565d74d12a23f0fda3fbd9cda347edc557a00692f8f124fdccba24e16fc",
+      "initialLayoutFindings": 0,
+      "pointerCorrectedPassed": 3,
+      "pointerRegressionPassed": 3,
+      "keyboardCorrectedPassed": 16,
+      "keyboardRegressionPassed": 14,
+      "failureStep": 15,
+      "remainingNotAttempted": 1,
+      "expected": "focused",
+      "observedCorrected": "focused (#menu-trigger)",
+      "observedRegression": "not focused (active: body)",
+      "correctedFocusScreenshotSha256": "ef1733679920460208f05fa2b140b67935dc73eb231fc6a1742d2f319b20be72",
+      "regressionFocusScreenshotSha256": "f82182dd21a672a80516b87f7e4389e22892ec1365fb5c87f31acf0961a44cb9"
+    },
+    {
+      "width": 1280,
+      "initialSha256": "7b36d1590c3e24c958aad1391b5c75876f4f2b0bc79b97a85003b6a5a2d4c879",
+      "initialLayoutFindings": 0,
+      "pointerCorrectedPassed": 3,
+      "pointerRegressionPassed": 3,
+      "keyboardCorrectedPassed": 16,
+      "keyboardRegressionPassed": 14,
+      "failureStep": 15,
+      "remainingNotAttempted": 1,
+      "expected": "focused",
+      "observedCorrected": "focused (#menu-trigger)",
+      "observedRegression": "not focused (active: body)",
+      "correctedFocusScreenshotSha256": "f7cd05cf0c4824df6e8a212de8cac3d3faeadb5b325c712d58b654298b8e449e",
+      "regressionFocusScreenshotSha256": "6b2c6868cd73841ec3df4e75864222ef2d04fe73b0b514cd3f875f3d98b2dd44"
+    }
+  ]
+}

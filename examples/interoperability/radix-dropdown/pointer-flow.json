@@ -1,0 +1,5 @@
+[
+ {"action":"click","selector":"#menu-trigger"},
+ {"action":"click","selector":"#duplicate"},
+ {"action":"expectText","selector":"#outcome","value":"Selected: Duplicate."}
+]

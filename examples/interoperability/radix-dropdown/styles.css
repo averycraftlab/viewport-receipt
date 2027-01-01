@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;font:16px/1.5 system-ui,sans-serif;color:#172b24;background:#f4f6f2}
+body{margin:0}
+main{width:min(720px,100%);margin:auto;padding:30px 24px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:30px}
+header .mark{display:grid;place-items:center;background:#143a2a;color:#fff;width:36px;height:36px;border-radius:9px;font-size:19px;font-weight:750}
+header p,.eyebrow,.label{font:700 11px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:#3e624e}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,5vw,45px);line-height:1.1;letter-spacing:-.055em;margin:9px 0}
+main>p:not(.eyebrow){color:#43584c;max-width:59ch}
+section{margin-top:23px;border:1px solid #cbd8ca;background:#fff;padding:24px;border-radius:16px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+section h2{font-size:20px;letter-spacing:-.02em}
+section p{font-size:14px;color:#43584c}
+#menu-trigger{display:flex;align-items:center;gap:15px;min-height:42px;background:#1a6140;color:#fff;border:0;border-radius:7px;padding:9px 14px;font-weight:650;font-size:14px}
+#menu-trigger:focus-visible{outline:3px solid #730b78;outline-offset:4px}
+#outcome{grid-column:1/-1;background:#e5eee3;padding:11px 14px;border-radius:8px;color:#274532}
+.dropdown{min-width:190px;max-width:min(240px,var(--radix-dropdown-menu-content-available-width));max-height:var(--radix-dropdown-menu-content-available-height);overflow:auto;background:#fff;border:1px solid #c6d4c5;border-radius:10px;padding:6px;box-shadow:0 8px 18px #132d2525;z-index:5}
+.dropdown.sub{min-width:138px;max-width:var(--radix-dropdown-menu-content-available-width)}
+.label{padding:6px 9px}
+.item{min-height:41px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 9px;border-radius:6px;outline:none;font-size:14px;cursor:default}
+.item span{font-size:12px;color:#4e6255}
+.item[data-highlighted],.item:focus-visible{color:#103c27;background:#dceedd;outline:2px solid #286449;outline-offset:-2px}
+.item[data-disabled]{color:#67776c;opacity:.8}
+.separator{height:1px;background:#dce2d9;margin:4px}
+footer{font-size:12px;color:#43584c;margin-top:18px}
+@media(max-width:420px){main{padding:22px 15px}section{padding:17px;grid-template-columns:1fr}#menu-trigger{justify-content:space-between;width:100%}}
